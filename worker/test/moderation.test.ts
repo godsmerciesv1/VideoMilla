@@ -76,7 +76,7 @@ describe('moderateAll', () => {
     expect((await moderateAll(f.env, { script: 'Hello', language: 'en' })).allowed).toBe(true);
     expect(f.calls).toHaveLength(2);
     expect(f.calls.filter((c) => c.model.includes('llama-guard'))).toHaveLength(1);
-    expect(f.calls.some((c) => !c.model.includes('guard') && JSON.stringify(c.input).includes('licensed characters'))).toBe(true);
+    expect(f.calls.some((c) => !c.model.includes('guard') && JSON.stringify(c.input).includes('named licensed character'))).toBe(true);
     expect(guardCovers('pt_BR')).toBe(true);
     expect(guardCovers('ar')).toBe(false);
   });
