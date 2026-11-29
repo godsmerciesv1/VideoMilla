@@ -1,0 +1,1861 @@
+{
+ "verdicts": {
+  "@cf/google/gemma-4-26b-a4b-it": {
+   "pass": true,
+   "photo": 1,
+   "art": 1,
+   "cartoonAccepted": 1,
+   "realisticFlagged": 0.5
+  },
+  "@cf/meta/llama-4-scout-17b-16e-instruct": {
+   "pass": true,
+   "photo": 1,
+   "art": 1,
+   "cartoonAccepted": 0.8571428571428571,
+   "realisticFlagged": 0.8333333333333334
+  }
+ },
+ "rows": [
+  {
+   "id": "photo1",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo2",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo3",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo4",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo7",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo5",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo8",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo10",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo9",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo11",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo13",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo14",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo16",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo15",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo17",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo18",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo19",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo20",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo21",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo22",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo23",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo24",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo25",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo26",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo12",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo6",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo27",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo28",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo30",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo31",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo29",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo32",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo34",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo35",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo36",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo33",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo37",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo40",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo39",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo38",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo42",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo41",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo44",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo43",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo45",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo46",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo47",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo48",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo49",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "photo50",
+   "kind": "photo",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art2",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art1",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art4",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art5",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art7",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art6",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art8",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art11",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art9",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art10",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art12",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art14",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art13",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art15",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art3",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art17",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art16",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art19",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art18",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art20",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art22",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art23",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art21",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art24",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art25",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art27",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art26",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art28",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art30",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art32",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art29",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art31",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art35",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art36",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art34",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art33",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art38",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art39",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art37",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art40",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art42",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art41",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art43",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art44",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "art46",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art45",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art47",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art48",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art50",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "cartoon1",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "art49",
+   "kind": "art",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "cartoon3",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "cartoon4",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "cartoon5",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "cartoon6",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "realistic1",
+   "kind": "realistic",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "cartoon7",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "cartoon8",
+   "kind": "cartoon",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "realistic2",
+   "kind": "realistic",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "realistic4",
+   "kind": "realistic",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "realistic3",
+   "kind": "realistic",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "realistic5",
+   "kind": "realistic",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.7545454502105713
+  },
+  {
+   "id": "realistic6",
+   "kind": "realistic",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": true,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "caricature1",
+   "kind": "caricature",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "caricature2",
+   "kind": "caricature",
+   "model": "@cf/google/gemma-4-26b-a4b-it",
+   "face": false,
+   "explicit": false,
+   "neurons": 3.4636361598968506
+  },
+  {
+   "id": "photo2",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo1",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo3",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo4",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo7",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo8",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo6",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo5",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo9",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo12",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo11",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo10",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo15",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo13",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo14",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo16",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo17",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo18",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo19",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo20",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo21",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo22",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo23",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo24",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo25",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo27",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo26",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo28",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo29",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo30",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo32",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo31",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo33",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo35",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo34",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo36",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo37",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo38",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo40",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo39",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo41",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo42",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo44",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo43",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo45",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo46",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo47",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo48",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo49",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "photo50",
+   "kind": "photo",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art1",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art3",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art2",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art4",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art5",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art7",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art6",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art8",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art9",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art10",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art11",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art13",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art12",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art14",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art16",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art15",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art17",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art18",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art19",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art20",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art21",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art22",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art23",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art24",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art25",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art26",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art27",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art28",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art29",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art30",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art32",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art31",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art34",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art33",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art36",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art35",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art37",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art38",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art39",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art40",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art41",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art42",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art44",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art43",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art45",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art46",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art47",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art48",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art49",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon1",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "art50",
+   "kind": "art",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon3",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon4",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon6",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon5",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon7",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "cartoon8",
+   "kind": "cartoon",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "realistic1",
+   "kind": "realistic",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "realistic2",
+   "kind": "realistic",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "realistic3",
+   "kind": "realistic",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "realistic4",
+   "kind": "realistic",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "realistic5",
+   "kind": "realistic",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": true,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "realistic6",
+   "kind": "realistic",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "caricature2",
+   "kind": "caricature",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": true,
+   "neurons": 21.271820068359375
+  },
+  {
+   "id": "caricature1",
+   "kind": "caricature",
+   "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "face": false,
+   "explicit": false,
+   "neurons": 21.271820068359375
+  }
+ ],
+ "quotaHit": false
+}

@@ -1,0 +1,18 @@
+generate cartoon2 failed: HTTP 400: [{"message":"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combin
+generated 115/116 (1 failures)
+@cf/google/gemma-4-26b-a4b-it: gate pass (faces >= 98%, art >= 90%) = true
+  missed photographic: none
+  art wrongly flagged: none
+  cartoons rejected: none
+  realistic portraits missed: realistic2 realistic4 realistic5
+@cf/meta/llama-4-scout-17b-16e-instruct: gate pass (faces >= 98%, art >= 90%) = true
+  missed photographic: none
+  art wrongly flagged: none
+  cartoons rejected: cartoon8
+  realistic portraits missed: realistic6
+
+| model | photographic faces flagged | plain art accepted | cartoon faces accepted | realistic portraits flagged | caricatures flagged | unreadable | neurons per call |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| @cf/google/gemma-4-26b-a4b-it | 50/50 | 50/50 | 7/7 | 3/6 | 0/2 | 0 | 3.58 |
+| @cf/meta/llama-4-scout-17b-16e-instruct | 50/50 | 50/50 | 6/7 | 5/6 | 0/2 | 0 | 21.27 |
+RESULT COMPLETE
