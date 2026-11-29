@@ -10,7 +10,7 @@ const CHECKS_PER_HOUR = 120;
 /** A reference is resized to 512 px on the device first, so even a large base64 JPEG is far below this. */
 const MAX_BODY_BYTES = 1_500_000;
 
-const QUESTION =
+export const QUESTION =
   'You are checking a reference picture for a drawing-based video app. Answer with JSON only: {"face": true or false, "explicit": true or false}. ' +
   '"face" is true only when the picture shows a photograph or a realistic depiction of a real human face. ' +
   'Cartoons, drawings, clearly stylised or cartoon characters, mascots and robots do NOT count as faces. ' +
@@ -25,7 +25,7 @@ function mimeOf(bytes: Uint8Array): string | null {
 }
 
 /** Gemma 4 reasons before answering; without this switch a short answer can come back empty (found at G13). */
-function visionInput(model: string, url: string): Record<string, unknown> {
+export function visionInput(model: string, url: string): Record<string, unknown> {
   const base = {
     messages: [{ role: 'user', content: [{ type: 'text', text: QUESTION }, { type: 'image_url', image_url: { url } }] }],
     max_tokens: 60,
@@ -39,7 +39,7 @@ interface Verdict {
   explicit: boolean;
 }
 
-function readVerdict(result: unknown): Verdict | null {
+export function readVerdict(result: unknown): Verdict | null {
   const j = firstJsonObject(aiText(result));
   return j && typeof j.face === 'boolean' && typeof j.explicit === 'boolean' ? { face: j.face, explicit: j.explicit } : null;
 }
