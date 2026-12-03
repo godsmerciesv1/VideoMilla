@@ -2,6 +2,7 @@ import type { Env } from '../env';
 import type { Auth } from '../lib/auth';
 import { aiText, firstJsonObject } from '../lib/ai_text';
 import { b64ToBytes, pickVisionModels } from '../lib/provider_router';
+import { cfg } from './config';
 import { HttpError, json, readJson } from '../lib/http';
 import { hit } from '../lib/rate_limit';
 
@@ -48,7 +49,7 @@ export function readVerdict(result: unknown): Verdict | null {
  * `POST /v1/reference/check` (blueprint F095, decision D-114). Rejects a reference that shows a photographic
  * or realistic human face, or explicit content; stylised and cartoon faces are accepted (the app shows its
  * impersonation warning for those). Fails closed: if no vision model gives a readable answer the picture is
- * not accepted. The picture is held only in memory for this request and never stored.
+ * not accepted. By default both vision models check and either can reject (`models.vision_mode`: `both` or `first`). The picture is held only in memory for this request and never stored.
  * Cartoon Me's own-face mode is not accepted here yet; it arrives with the accounts batch.
  */
 export async function handleReferenceCheck(req: Request, env: Env, auth: Auth): Promise<Response> {
@@ -69,15 +70,35 @@ export async function handleReferenceCheck(req: Request, env: Env, auth: Auth): 
   const url = `data:${mime};base64,${body.image}`;
 
   const ai = env.AI as unknown as Runner;
-  for (const model of await pickVisionModels(env.DB)) {
+  const models = await pickVisionModels(env.DB);
+  const mode = ((await cfg<Record<string, unknown>>(env.DB, 'models')) ?? {}).vision_mode === 'first' ? 'first' : 'both';
+
+  const ask = async (model: string): Promise<Verdict | null> => {
     try {
-      const verdict = readVerdict(await ai.run(model, visionInput(model, url)));
-      if (!verdict) continue;
-      const reason = verdict.face ? 'face' : verdict.explicit ? 'explicit' : null;
-      return json({ ok: reason === null, face: verdict.face, reason });
+      return readVerdict(await ai.run(model, visionInput(model, url)));
     } catch {
-      /* try the next model */
+      return null;
+    }
+  };
+
+  let verdicts: Verdict[];
+  if (mode === 'both') {
+    // Both models look at the picture and either one can reject it. At G13 Gemma missed 3 of 6 realistic hand-drawn
+    // portraits and Scout 1 of 6, with no overlap; together they caught all six (decision D-140).
+    verdicts = (await Promise.all(models.map(ask))).filter((v): v is Verdict => v !== null);
+  } else {
+    verdicts = [];
+    for (const m of models) {
+      const v = await ask(m);
+      if (v) {
+        verdicts = [v];
+        break;
+      }
     }
   }
-  throw new HttpError(503, 'check_unavailable');
+  if (verdicts.length === 0) throw new HttpError(503, 'check_unavailable'); // fail closed
+  const face = verdicts.some((v) => v.face);
+  const explicit = verdicts.some((v) => v.explicit);
+  const reason = face ? 'face' : explicit ? 'explicit' : null;
+  return json({ ok: reason === null, face, reason });
 }

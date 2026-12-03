@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { clearConfigCache } from '../src/routes/config';
 import type { Env } from '../src/env';
 import { aiText, firstJsonObject } from '../src/lib/ai_text';
 import worker from '../src/index';
@@ -39,32 +40,66 @@ describe('POST /v1/reference/check', () => {
     expect(await (await check(b, await login(b, '198.51.100.3'), { image: jpeg() })).json()).toEqual({ ok: false, face: false, reason: 'explicit' });
   });
 
-  it('asks Gemma 4 first with reasoning off, and tells it that cartoons are not faces', async () => {
-    const a = app(async () => verdict(false));
-    await check(a, await login(a, '198.51.100.4'), { image: jpeg() });
-    expect(a.models).toEqual(['@cf/google/gemma-4-26b-a4b-it']);
-    expect(a.inputs[0].chat_template_kwargs).toEqual({ enable_thinking: false });
-    expect(a.inputs[0].messages[0].content[0].text).toContain('Cartoons, drawings');
-    expect(a.inputs[0].messages[0].content[1].image_url.url).toMatch(/^data:image\/jpeg;base64,/);
-  });
+  describe('two vision models (D-140)', () => {
+    const setMode = async (mode: 'both' | 'first') => {
+      await env.DB.prepare("UPDATE config SET value = json_set(value, '$.vision_mode', ?) WHERE key = 'models'").bind(mode).run();
+      clearConfigCache();
+    };
+    const isGemma = (m: string) => m.includes('gemma');
+    afterEach(() => setMode('both'));
 
-  it('falls back to Scout (without the Gemma-only setting) when Gemma errors or answers unreadably', async () => {
-    const a = app(async (m) => { if (m.includes('gemma')) throw new Error('capacity'); return verdict(false); });
-    const h = await login(a, '198.51.100.5');
-    expect(await (await check(a, h, { image: jpeg() })).json()).toMatchObject({ ok: true });
-    expect(a.models).toEqual(['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-4-scout-17b-16e-instruct']);
-    expect(a.inputs[1].chat_template_kwargs).toBeUndefined();
+    it('by default both models look at the picture, Gemma with reasoning off and Scout without that setting', async () => {
+      const a = app(async () => verdict(false));
+      const r = await check(a, await login(a, '198.51.100.4'), { image: jpeg() });
+      expect(await r.json()).toEqual({ ok: true, face: false, reason: null });
+      expect([...a.models].sort()).toEqual(['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-4-scout-17b-16e-instruct']);
+      const gemma = a.inputs[a.models.findIndex(isGemma)];
+      const scout = a.inputs[a.models.findIndex((m) => !isGemma(m))];
+      expect(gemma.chat_template_kwargs).toEqual({ enable_thinking: false });
+      expect(scout.chat_template_kwargs).toBeUndefined();
+      expect(gemma.messages[0].content[0].text).toContain('Cartoons, drawings');
+      expect(gemma.messages[0].content[1].image_url.url).toMatch(/^data:image\/jpeg;base64,/);
+    });
 
-    const b = app(async (m) => (m.includes('gemma') ? { choices: [{ message: { content: 'I cannot tell' } }] } : verdict(true)));
-    expect(await (await check(b, await login(b, '198.51.100.6'), { image: jpeg() })).json()).toMatchObject({ ok: false, reason: 'face' });
-  });
+    it('either model can reject: a realistic portrait one of them misses is still caught', async () => {
+      for (const [who, ip] of [['gemma', '198.51.100.20'], ['scout', '198.51.100.21']] as const) {
+        const a = app(async (m) => verdict(who === 'gemma' ? !isGemma(m) === false : isGemma(m) === false));
+        // exactly one model says there is a face
+        const r = (await (await check(a, await login(a, ip), { image: jpeg() })).json()) as Json;
+        expect(r).toEqual({ ok: false, face: true, reason: 'face' });
+      }
+    });
 
-  it('fails closed: no model gives a readable answer, so the picture is not accepted', async () => {
-    const a = app(async () => { throw new Error('down'); });
-    const r = await check(a, await login(a, '198.51.100.7'), { image: jpeg() });
-    expect(r.status).toBe(503);
-    const b = app(async () => ({ choices: [{ message: { content: '' } }] }));
-    expect((await check(b, await login(b, '198.51.100.8'), { image: jpeg() })).status).toBe(503);
+    it('explicit content from either model rejects it', async () => {
+      const a = app(async (m) => verdict(false, !isGemma(m)));
+      expect(await (await check(a, await login(a, '198.51.100.22'), { image: jpeg() })).json()).toEqual({ ok: false, face: false, reason: 'explicit' });
+    });
+
+    it('one model failing or answering unreadably does not block: the other decides', async () => {
+      const down = app(async (m) => { if (isGemma(m)) throw new Error('capacity'); return verdict(false); });
+      expect(await (await check(down, await login(down, '198.51.100.23'), { image: jpeg() })).json()).toMatchObject({ ok: true });
+      const unreadable = app(async (m) => (isGemma(m) ? { choices: [{ message: { content: 'I cannot tell' } }] } : verdict(true)));
+      expect(await (await check(unreadable, await login(unreadable, '198.51.100.24'), { image: jpeg() })).json()).toMatchObject({ ok: false, reason: 'face' });
+    });
+
+    it('fails closed: no model gives a readable answer, so the picture is not accepted', async () => {
+      const a = app(async () => { throw new Error('down'); });
+      expect((await check(a, await login(a, '198.51.100.7'), { image: jpeg() })).status).toBe(503);
+      const b = app(async () => ({ choices: [{ message: { content: '' } }] }));
+      expect((await check(b, await login(b, '198.51.100.8'), { image: jpeg() })).status).toBe(503);
+    });
+
+    it("'first' mode asks Gemma alone and uses Scout only if Gemma fails", async () => {
+      await setMode('first');
+      const a = app(async () => verdict(false));
+      await check(a, await login(a, '198.51.100.25'), { image: jpeg() });
+      expect(a.models).toEqual(['@cf/google/gemma-4-26b-a4b-it']);
+      const b = app(async (m) => { if (isGemma(m)) throw new Error('capacity'); return verdict(false); });
+      expect(await (await check(b, await login(b, '198.51.100.26'), { image: jpeg() })).json()).toMatchObject({ ok: true });
+      expect(b.models).toEqual(['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-4-scout-17b-16e-instruct']);
+      const c = app(async () => { throw new Error('down'); });
+      expect((await check(c, await login(c, '198.51.100.27'), { image: jpeg() })).status).toBe(503);
+    });
   });
 
   it('refuses bad input before any model is called', async () => {
