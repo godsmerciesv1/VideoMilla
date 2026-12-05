@@ -5,6 +5,7 @@ import { randomBase64Url, randomCode, sha256Hex, timingSafeEqual } from '../src/
 import { HttpError, belowMin, readJson } from '../src/lib/http';
 import { hit } from '../src/lib/rate_limit';
 import { clearConfigCache } from '../src/routes/config';
+import { DEFAULT_SESSIONS_PER_HOUR } from '../src/routes/session';
 
 type Json = Record<string, any>;
 
@@ -110,11 +111,30 @@ describe('session and authentication', () => {
     expect(wa.support_id).not.toBe(wb.support_id);
   });
 
-  it('limits sessions per network address', async () => {
-    let last = 201;
-    for (let i = 0; i < 101; i++) last = (await newSession('android', '198.51.100.9')).res.status;
-    expect(last).toBe(429);
-    expect((await newSession('android', '198.51.100.10')).res.status).toBe(201);
+  it('limits sessions per network address, using the configured number', async () => {
+    await env.DB.prepare("INSERT OR REPLACE INTO config(key, value) VALUES('session_per_hour', '5')").run();
+    clearConfigCache();
+    try {
+      let last = 201;
+      for (let i = 0; i < 6; i++) last = (await newSession('android', '198.51.100.9')).res.status;
+      expect(last).toBe(429);
+      expect((await newSession('android', '198.51.100.10')).res.status).toBe(201);
+    } finally {
+      await env.DB.prepare("DELETE FROM config WHERE key = 'session_per_hour'").run();
+      clearConfigCache();
+    }
+  });
+
+  it('allows 1000 an hour per address when nothing is configured, and ignores a bad setting', async () => {
+    expect(DEFAULT_SESSIONS_PER_HOUR).toBe(1000);
+    await env.DB.prepare("INSERT OR REPLACE INTO config(key, value) VALUES('session_per_hour', '\"lots\"')").run();
+    clearConfigCache();
+    try {
+      for (let i = 0; i < 150; i++) expect((await newSession('android', '198.51.100.20')).res.status).toBe(201);
+    } finally {
+      await env.DB.prepare("DELETE FROM config WHERE key = 'session_per_hour'").run();
+      clearConfigCache();
+    }
   });
 
   it('updates last_seen at most once an hour', async () => {

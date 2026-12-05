@@ -5,12 +5,18 @@ import { HttpError, clientIp, json, readJson } from '../lib/http';
 import { hit } from '../lib/rate_limit';
 import { cfg } from './config';
 
-/** Sessions per network address per hour. Mobile networks share addresses, so this is generous. */
-const SESSIONS_PER_HOUR = 100;
+/**
+ * Default for new devices per network address per hour (config key `session_per_hour`). A new device's wallet is empty
+ * and cannot spend, so this only guards against junk registrations. Many users share one address (mobile carriers,
+ * offices, schools), so it is generous. Paying users are never limited per address (decision D-113).
+ */
+export const DEFAULT_SESSIONS_PER_HOUR = 1000;
 
 /** `POST /v1/session`: register a device, create its anonymous wallet, return its credential. */
 export async function handleSession(req: Request, env: Env): Promise<Response> {
-  const limited = await hit(env.DB, `session:${clientIp(req)}`, SESSIONS_PER_HOUR, 3600);
+  const configured = await cfg<number>(env.DB, 'session_per_hour');
+  const perHour = Number.isInteger(configured) && (configured as number) > 0 ? (configured as number) : DEFAULT_SESSIONS_PER_HOUR;
+  const limited = await hit(env.DB, `session:${clientIp(req)}`, perHour, 3600);
   if (!limited.allowed) throw new HttpError(429, 'rate_limited');
 
   const body = await readJson<{ platform?: unknown }>(req, 1024, true);

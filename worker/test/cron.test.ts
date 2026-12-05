@@ -15,7 +15,8 @@ import { counter, expectConsistent, newWallet, uid, walletRow } from './helpers'
 
 const db = env.DB;
 let queue: FakeQueue;
-const cronApp = (): App => makeApp({ CLIP_JOBS: queue as unknown as Env['CLIP_JOBS'] });
+// Play is not configured here (no service account), so the daily run's Play step is skipped; play.test.ts covers it.
+const cronApp = (): App => makeApp({ CLIP_JOBS: queue as unknown as Env['CLIP_JOBS'], GOOGLE_SA_JSON: '' });
 const sec = () => Math.floor(Date.now() / 1000);
 const MIN = 60_000;
 const HOUR = 3_600_000;

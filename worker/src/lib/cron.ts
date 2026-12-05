@@ -5,6 +5,7 @@ import { computeEffectiveCaps } from './caps_policy';
 import { deleteObjects, listOlderThan, retentionHours } from './clip_store';
 import { releaseDailyAmount, releaseFree } from './free_counter';
 import { refund } from './ledger';
+import { applyVoids } from './play_verifier';
 import { spendCaps } from './provider_router';
 import { settleReferrals } from './referrals';
 import { recordMilestones } from './spend_cap';
@@ -25,6 +26,8 @@ export interface DailyReport {
   milestones: string[];
   capsEffective: { video_usd: number; workers_ai_usd: number } | null;
   referrals: { settled: number; capped: number; voided: number; waiting: number } | null;
+  /** Null when Play is not configured (no service account) or the step failed. */
+  playVoids: { checked: number; voided: number; pages: number } | null;
   tokensCleared: number;
   conversion: { gate_wallets: number; first_buyers: number } | null;
   errors: string[];
@@ -38,7 +41,7 @@ async function counterValue(db: D1Database, key: string): Promise<number> {
  * The daily maintenance run (blueprint 23.9, F106). Every step is capped and idempotent, and one failing step never
  * stops the others; failures are listed in the report. The heartbeat is written last, so a missing heartbeat means
  * the run did not finish. [nowMs] is a parameter so tests can move time.
- * (Applying Play voided purchases is added with the Play verifier in batch `wp`.)
+ * Play refunds and charge-backs are applied by the `play_voids` step (batch `wp`): Google only lists the last 30 days.
  */
 type Step = (name: string, f: () => Promise<void>) => Promise<void>;
 type StaleReport = Pick<DailyReport, 'staleRefunded' | 'clipsReset' | 'clipsRefunded'>;
@@ -112,7 +115,7 @@ export async function runFrequent(env: Env, nowMs: number = Date.now()): Promise
 export async function runDaily(env: Env, nowMs: number = Date.now()): Promise<DailyReport> {
   const db = env.DB;
   const now = Math.floor(nowMs / 1000);
-  const r: DailyReport = { staleRefunded: 0, clipsReset: 0, clipsRefunded: 0, objectsDeleted: 0, milestones: [], capsEffective: null, referrals: null, tokensCleared: 0, conversion: null, errors: [] };
+  const r: DailyReport = { staleRefunded: 0, clipsReset: 0, clipsRefunded: 0, objectsDeleted: 0, milestones: [], capsEffective: null, referrals: null, playVoids: null, tokensCleared: 0, conversion: null, errors: [] };
   const step = async (name: string, f: () => Promise<void>): Promise<void> => {
     try {
       await f();
@@ -146,6 +149,13 @@ export async function runDaily(env: Env, nowMs: number = Date.now()): Promise<Da
     r.capsEffective = { video_usd: eff.video_usd, workers_ai_usd: eff.workers_ai_usd };
   });
 
+  // Refunds and charge-backs from Google Play. Skipped (not failed) when no service account is configured.
+  await step('play_voids', async () => {
+    if (!env.GOOGLE_SA_JSON) return;
+    r.playVoids = await applyVoids(env, nowMs);
+  });
+
+  // After the voids, so a referral voided inside its hold is never settled.
   await step('referrals', async () => {
     r.referrals = await settleReferrals(db, now);
   });

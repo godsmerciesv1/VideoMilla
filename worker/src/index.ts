@@ -9,6 +9,7 @@ import { handleClipFile } from './routes/clip_file';
 import { handleAck, handleClipStatus } from './routes/clip_status';
 import { handleClipSubmit, runClipJob } from './routes/clip_submit';
 import { handlePolarCheckout } from './routes/checkout_polar';
+import { handlePlayPurchase } from './routes/purchase_play';
 import { handleImage } from './routes/image';
 import { handleReferenceCheck } from './routes/reference_check';
 import { handleReport } from './routes/report';
@@ -33,6 +34,7 @@ async function route(req: Request, env: Env, auth: Auth, path: string): Promise<
   if (path === '/v1/clip/status' && req.method === 'GET') return handleClipStatus(req, env, auth);
   if (path === '/v1/clip/file' && req.method === 'GET') return handleClipFile(req, env, auth);
   if (path === '/v1/ack' && req.method === 'POST') return handleAck(req, env, auth);
+  if (path === '/v1/purchase/play' && req.method === 'POST') return handlePlayPurchase(req, env, auth);
   if (path === '/v1/checkout/polar' && req.method === 'POST') return handlePolarCheckout(req, env, auth);
   if (path === '/v1/reference/check' && req.method === 'POST') return handleReferenceCheck(req, env, auth);
   throw new HttpError(404, 'not_found');
