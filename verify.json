@@ -1,0 +1,74 @@
+{
+  "token": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": {
+      "status": "active",
+      "expires_on": null
+    }
+  },
+  "account": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": {
+      "name": "Godsmerciesv1@gmail.com's Account",
+      "type": "standard"
+    }
+  },
+  "workers": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": [
+      "videomilla"
+    ]
+  },
+  "workers_subdomain": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": {
+      "subdomain": "godsmerciesv1"
+    }
+  },
+  "d1": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": [
+      "videomilla-db"
+    ]
+  },
+  "kv": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": [
+      "videomilla-clips-fallback"
+    ]
+  },
+  "queues": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": [
+      "clip-jobs"
+    ]
+  },
+  "r2": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": [
+      "videomilla-clips"
+    ]
+  },
+  "workers_ai": {
+    "http": 200,
+    "ok": true,
+    "errors": [],
+    "data": "ok"
+  }
+}
