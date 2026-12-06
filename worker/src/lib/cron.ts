@@ -164,6 +164,12 @@ export async function runDaily(env: Env, nowMs: number = Date.now()): Promise<Da
     const t = await db.prepare('DELETE FROM auth_tokens WHERE expires_at < ?').bind(now - 86400).run();
     await db.prepare('DELETE FROM email_quota WHERE window < ?').bind(new Date(nowMs - 40 * 86400 * 1000).toISOString().slice(0, 7)).run();
     r.tokensCleared = t.meta.changes ?? 0;
+    // Cloudflare Email Service includes 3,000 sends a month on the paid plan; note the day it is passed (blueprint 52.8).
+    const month = new Date(nowMs).toISOString().slice(0, 7);
+    const cf = await db.prepare("SELECT count FROM email_quota WHERE provider = 'cloudflare' AND window = ?").bind(month).first<{ count: number }>();
+    if ((cf?.count ?? 0) > 3000) {
+      await db.prepare("INSERT INTO heartbeats(job, last_run) VALUES('cloudflare_email_over_3000', ?1) ON CONFLICT(job) DO UPDATE SET last_run = ?1").bind(now).run();
+    }
   });
 
   await step('conversion_summary', async () => {

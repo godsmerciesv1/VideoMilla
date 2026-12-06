@@ -19,6 +19,16 @@ export interface Env {
   /** Mixed into every stored hash so a leaked database cannot be checked against guesses. */
   PEPPER: string;
 
+  /**
+   * Cloudflare Email Service binding (`[[send_email]]`). Not declared in wrangler.toml until the sending domain is
+   * onboarded (gate G16), so it is optional: without it the router uses Brevo only.
+   */
+  SEND_EMAIL?: { send(message: { to: string; from: string | { email: string; name?: string }; subject: string; html?: string; text?: string; replyTo?: string }): Promise<{ messageId?: string }> };
+  /** The sender of login emails, for example `login@<domain>`. Set at G16 with the domain; sending is impossible without it. */
+  EMAIL_FROM?: string;
+  /** Where replies to a login email go (the support address). Kept out of the code so the address is not committed. */
+  EMAIL_REPLY_TO?: string;
+
   WEB_ORIGIN: string;
   APP_ORIGIN: string;
   SITE_ORIGIN: string;

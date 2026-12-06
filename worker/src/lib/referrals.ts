@@ -155,3 +155,60 @@ export async function voidReferral(db: D1Database, purchaseRef: string): Promise
   ]);
   return (res[0]?.meta.changes ?? 0) === 1;
 }
+
+export type ApplyResult = 'applied' | 'invalid' | 'already_referred' | 'has_purchase' | 'self';
+
+const CODE_PATTERN = /^[A-HJ-NP-Z2-9]{8}$/;
+
+/** True for something shaped like a referral code (eight symbols from the look-alike-free alphabet). Existence is not revealed here. */
+export const isReferralCodeShape = (code: string): boolean => CODE_PATTERN.test(code);
+
+/**
+ * Records who referred an account (blueprint 53.1). Only an account that is not already referred and whose wallet
+ * has never had a purchase can take a code. No self-referral: the referrer must be a different account, with a
+ * different wallet, and none of the referrer's devices may be the device the code is typed on. The code is looked up
+ * and the account updated in one conditional statement, so two codes at once cannot both stick.
+ * Anything wrong with the code itself is simply `invalid`, whether it never existed or belongs to a deleted account.
+ */
+export async function applyReferralCode(db: D1Database, i: { accountId: string; walletId: string; deviceId: string; code: string }): Promise<ApplyResult> {
+  if (!CODE_PATTERN.test(i.code)) return 'invalid';
+  const referrer = await db.prepare('SELECT id, wallet_id FROM accounts WHERE referral_code = ? AND deleted = 0').bind(i.code).first<{ id: string; wallet_id: string }>();
+  if (!referrer) return 'invalid';
+  if (referrer.id === i.accountId || referrer.wallet_id === i.walletId) return 'self';
+  const sameDevice = await db.prepare('SELECT 1 AS x FROM devices WHERE id = ? AND wallet_id = ?').bind(i.deviceId, referrer.wallet_id).first();
+  if (sameDevice) return 'self';
+
+  const r = await db
+    .prepare(
+      `UPDATE accounts SET referred_by = ?1
+        WHERE id = ?2 AND deleted = 0 AND referred_by IS NULL
+          AND NOT EXISTS (SELECT 1 FROM purchases WHERE wallet_id = ?3)`,
+    )
+    .bind(referrer.id, i.accountId, i.walletId)
+    .run();
+  if ((r.meta.changes ?? 0) === 1) return 'applied';
+  const now = await db.prepare('SELECT referred_by FROM accounts WHERE id = ?').bind(i.accountId).first<{ referred_by: string | null }>();
+  return now?.referred_by ? 'already_referred' : 'has_purchase';
+}
+
+export interface ReferralSummary {
+  code: string;
+  referred: number;
+  pending_credits: number;
+  settled_credits: number;
+  applied: boolean;
+}
+
+/** What the Account screen shows: the code, how many people used it, and the bonus credits pending and paid. */
+export async function referralSummary(db: D1Database, account: { id: string; referral_code: string; referred_by: string | null }): Promise<ReferralSummary> {
+  const r = await db
+    .prepare(
+      `SELECT COUNT(*) AS n,
+              COALESCE(SUM(CASE WHEN state = 'pending' THEN referrer_bonus END), 0) AS pending,
+              COALESCE(SUM(CASE WHEN state = 'settled' THEN referrer_bonus END), 0) AS settled
+         FROM referrals WHERE referrer_account = ?`,
+    )
+    .bind(account.id)
+    .first<{ n: number; pending: number; settled: number }>();
+  return { code: account.referral_code, referred: r?.n ?? 0, pending_credits: r?.pending ?? 0, settled_credits: r?.settled ?? 0, applied: account.referred_by !== null };
+}
