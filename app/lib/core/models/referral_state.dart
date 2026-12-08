@@ -16,10 +16,10 @@ class ReferralState {
   /// Reads `GET /referral`.
   factory ReferralState.fromJson(Map<String, dynamic> json) => ReferralState(
         code: readStringOrNull(json['code']),
-        referredCount: readInt(json['referred_count']),
+        referredCount: readInt(json['referred'] ?? json['referred_count']),
         pendingCredits: readInt(json['pending_credits']),
         settledCredits: readInt(json['settled_credits']),
-        appliedCode: readStringOrNull(json['applied_code']),
+        appliedCode: readStringOrNull(json['applied_code']) ?? (json['applied'] == true ? '' : null),
       );
 
   /// This account's own code to share.

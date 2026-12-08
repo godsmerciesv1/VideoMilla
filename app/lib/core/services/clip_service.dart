@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../errors/app_error.dart';
 import '../models/clip.dart';
+import '../models/project.dart';
 
 /// One animated clip to make from an approved picture.
 @immutable
@@ -61,6 +62,9 @@ abstract interface class ClipGenerator {
   /// so the server can re-check the confirmation rules.
   Future<List<ClipJob>> submit(
     List<ClipRequest> requests, {
+    required String projectId,
+    required AspectOption aspect,
+    required String language,
     required int n,
     required int k,
     bool confirmHigh = false,
@@ -70,7 +74,7 @@ abstract interface class ClipGenerator {
   Future<List<ClipStatus>> status(List<String> keys);
 
   /// Downloads the finished MP4 (resuming a broken download) and returns an opaque media reference.
-  Future<String> download(String key);
+  Future<String> download(String key, {required String projectId});
 
   /// Tells the server the clip was saved, so it can be deleted early.
   Future<void> ack(String key);

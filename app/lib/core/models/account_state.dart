@@ -31,9 +31,9 @@ class AccountState {
       signedIn: readBool(json['signed_in'], true),
       email: readStringOrNull(json['email']),
       method: methodName == null ? null : enumFromName(AuthMethod.values, methodName, orElse: AuthMethod.email),
-      deviceCount: readInt(json['device_count']),
+      deviceCount: readInt(json['devices'] ?? json['device_count']),
       referralCode: readStringOrNull(json['referral_code']),
-      cartoonMeAttested: readBool(json['adult_attested']),
+      cartoonMeAttested: readBool(json['cartoon_me_attested'] ?? json['adult_attested']),
     );
   }
 

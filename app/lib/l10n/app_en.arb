@@ -36,6 +36,7 @@
   "errorPersistence": "Your changes may not be saved on this device.",
   "errorCorrupt": "This project couldn't be opened.",
   "errorBadCode": "That code isn't right. Check it and try again.",
+  "errorUpdateRequired": "Please update VideoMilla to keep using it.",
   "errorSession": "You were signed out. Sign in to see your credits.",
   "errorUnsupportedBrowser": "This browser can't render videos. Use a recent Chrome or Edge, or export your pictures and audio instead."
 }
