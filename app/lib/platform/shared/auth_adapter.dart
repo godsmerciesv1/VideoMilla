@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_initializing_formals
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/models/account_state.dart';
 import 'package:videomilla/core/models/json_helpers.dart';

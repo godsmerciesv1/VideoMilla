@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_initializing_formals
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -5,7 +6,6 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:videomilla/core/errors/app_error.dart';
-import 'package:videomilla/core/models/json_helpers.dart';
 import 'package:videomilla/core/models/sound_choice.dart';
 import 'package:videomilla/core/services/project_store.dart';
 import 'package:videomilla/core/services/sound_service.dart';
@@ -20,11 +20,9 @@ class PickedAudio {
 
 /// Opens the system file picker for an audio file. The only place the picker plugin is used.
 Future<PickedAudio?> pickAudioFile() async {
-  final result = await FilePicker.platform.pickFiles(type: FileType.audio, withData: true);
-  final file = result?.files.single;
-  final bytes = file?.bytes;
-  if (file == null || bytes == null) return null;
-  return PickedAudio(name: file.name, bytes: bytes);
+  final file = await FilePicker.pickFile(type: FileType.audio);
+  if (file == null) return null;
+  return PickedAudio(name: file.name, bytes: await file.readAsBytes());
 }
 
 /// The largest user audio file accepted (a background loop does not need more).

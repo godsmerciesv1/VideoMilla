@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/models/generation_job.dart';
 import 'package:videomilla/core/models/json_helpers.dart';
+import 'package:videomilla/core/models/project.dart';
 import 'package:videomilla/core/services/image_service.dart';
 import 'package:videomilla/platform/shared/wire.dart';
 import 'package:videomilla/platform/shared/worker_client.dart';

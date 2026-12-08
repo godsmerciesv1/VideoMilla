@@ -66,7 +66,7 @@ class AssistAdapter implements AssistService {
         'script': script,
         'language': language,
         'project_id': projectId,
-        if (targetLengthS != null) 'target_length_s': targetLengthS,
+        'target_length_s': ?targetLengthS,
         if (tone != null && tone.trim().isNotEmpty) 'tone': tone.trim(),
       },
       key,
