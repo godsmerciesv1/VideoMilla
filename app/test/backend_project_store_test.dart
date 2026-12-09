@@ -92,8 +92,8 @@ void main() {
       final s = await opened();
       await s.saveProject(project('a'));
       await s.saveProject(project('b'));
-      await s.saveShot('a', Shot(id: 's1', sceneId: 'sc', order: 0, durationMs: 4000, visual: 'v'));
-      await s.saveShot('b', Shot(id: 's1', sceneId: 'sc', order: 0, durationMs: 4000, visual: 'v'));
+      await s.saveShot('a', const Shot(id: 's1', sceneId: 'sc', order: 0, durationMs: 4000, visual: 'v'));
+      await s.saveShot('b', const Shot(id: 's1', sceneId: 'sc', order: 0, durationMs: 4000, visual: 'v'));
       await s.saveScenes('a', <Scene>[const Scene(id: 'x', order: 0)]);
       final ref = await s.putMedia('a', 'pic.jpg', Uint8List.fromList(<int>[1, 2, 3]));
       final other = await s.putMedia('b', 'pic.jpg', Uint8List.fromList(<int>[9]));

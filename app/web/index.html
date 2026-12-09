@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; connect-src 'self' https:; worker-src 'self' blob:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="VideoMilla turns a sentence, a script or a drawing into a narrated, captioned video.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VideoMilla">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>VideoMilla</title>
+  <style>
+    /* The loading state uses the design tokens: bgPrimary and accent, in light and dark. */
+    html, body { margin: 0; height: 100%; background: #F2F2F7; }
+    #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #F2F2F7; }
+    #boot i { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #D8D8E0; border-top-color: #4338CA; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-color-scheme: dark) {
+      html, body, #boot { background: #000000; }
+      #boot i { border-color: #38383D; border-top-color: #8F89FF; }
+    }
+    @media (prefers-reduced-motion: reduce) { #boot i { animation: none; } }
+    noscript { display: block; padding: 24px; font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #111114; }
+  </style>
+</head>
+<body>
+  <div id="boot" aria-hidden="true"><i></i></div>
+  <noscript>VideoMilla needs JavaScript to run. Please turn it on and reload.</noscript>
+  <script src="js/audio_mix.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

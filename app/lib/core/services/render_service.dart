@@ -36,9 +36,12 @@ abstract interface class RenderService {
   /// Checked before offering Render. When unsupported, the app offers the image-and-audio export.
   Future<RenderSupport> probe();
 
-  /// Throws [AppError.renderFailed] on failure. [resumeFrom] is the first unfinished checkpoint.
+  /// Throws [AppError.renderFailed] on failure. [projectId] says where the finished MP4 and the checkpoints are kept,
+  /// so deleting the project deletes them. [resumeFrom] is the first unfinished checkpoint (a hint: the renderer
+  /// also looks at what it has stored).
   Future<RenderResult> render(
     RenderSpec spec, {
+    required String projectId,
     void Function(RenderProgress progress)? onProgress,
     int resumeFrom = 0,
   });
