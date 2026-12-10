@@ -1,0 +1,135 @@
+
+> videomilla-api@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/VideoMilla/VideoMilla/worker[39m
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/clips.test.ts [2m([22m[2m38 tests[22m[2m)[22m[33m 2079[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/auth.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 2489[2mms[22m[39m
+     [33m[2m✓[22m[39m 60 guesses at once get at most five checks [33m 335[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an eleventh device without using up the code, and works after a slot is freed [33m 411[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/google_signin.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 959[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/ai_routes.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 1356[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/play.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 4766[2mms[22m[39m
+     [33m[2m✓[22m[39m the same token 60 times at once is credited once [33m 617[2mms[22m[39m
+     [33m[2m✓[22m[39m limits a wallet to 60 purchase calls an hour [33m 430[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/account.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 742[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/cron.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1145[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/ledger.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 1945[2mms[22m[39m
+     [33m[2m✓[22m[39m 300 simultaneous spends against a balance of 100: exactly 100 succeed [33m 625[2mms[22m[39m
+     [33m[2m✓[22m[39m the balance never goes negative and the ledger always equals the balance [33m 598[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/polar.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 453[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/image.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 1256[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/schemas.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/email_router.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1489[2mms[22m[39m
+     [33m[2m✓[22m[39m 400 simultaneous emails with a limit of 50 send exactly 50 through Brevo [33m 1027[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/referral.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 658[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/core.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 3005[2mms[22m[39m
+     [33m[2m✓[22m[39m allows 1000 an hour per address when nothing is configured, and ignores a bad setting [33m 609[2mms[22m[39m
+     [33m[2m✓[22m[39m starts a new window when the old one ends [33m 2108[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/tts.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 473[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/providers.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/moderation.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/reference_check.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 627[2mms[22m[39m
+     [33m[2m✓[22m[39m limits a wallet to 120 checks an hour [33m 443[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/provider_router.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 693[2mms[22m[39m
+     [33m[2m✓[22m[39m base64 round trips large byte arrays [33m 349[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/protocol.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3113[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 11: failures, duplicates, abandoned requests and cron runs never break the money [33m 912[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2026: failures, duplicates, abandoned requests and cron runs never break the money [33m 1020[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 90210: failures, duplicates, abandoned requests and cron runs never break the money [33m 960[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/google_tts.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 467[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/email_templates.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/blocklist.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/idempotency.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+
+
+ [32m✓[39m test/spend_cap.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 172[2mms[22m[39m
+ [32m✓[39m test/report.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 193[2mms[22m[39m
+ [32m✓[39m test/tokens.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m      Tests [22m [1m[32m496 passed[39m[22m[90m (496)[39m
+[2m   Start at [22m 10:20:06
+[2m   Duration [22m 21.76s[2m (transform 1.02s, setup 7.57s, import 1.11s, tests 28.39s, environment 6ms)[22m
+
