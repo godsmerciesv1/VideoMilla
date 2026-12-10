@@ -16,7 +16,7 @@ RenderSpec spec({int segments = 7, SoundChoice? sound, String language = 'en'}) 
       segments: <RenderSegment>[
         for (var i = 0; i < segments; i++)
           i == 1
-              ? RenderSegment(shotId: 's1', kind: SegmentKind.clip, path: 'p/s1.mp4', startMs: 4000, durationMs: 5000, motion: MotionKind.animate)
+              ? const RenderSegment(shotId: 's1', kind: SegmentKind.clip, path: 'p/s1.mp4', startMs: 4000, durationMs: 5000, motion: MotionKind.animate)
               : still('s$i', i == 0 ? 0 : 4000 + (i - 1) * 4000 + (i > 1 ? 1000 : 0), 4000, MotionKind.zoomIn),
       ],
       audioEvents: const <AudioEvent>[AudioEvent(path: 'a/n.mp3', offsetMs: 0, durationMs: 3500, kind: AudioKind.narration)],

@@ -104,7 +104,7 @@ class WebRenderer implements RenderService, RenderHost {
     final bytes = <String, Uint8List>{};
     for (final ref in refs) {
       final b = await _store.readMedia(ref);
-      if (b == null || b.isEmpty) throw AppError.renderFailed(detail: 'missing_media');
+      if (b == null || b.isEmpty) throw const AppError.renderFailed(detail: 'missing_media');
       bytes[ref] = b;
     }
     final key = _fingerprint(plan, bytes);
