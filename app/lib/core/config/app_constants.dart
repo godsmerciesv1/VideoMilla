@@ -22,6 +22,10 @@ abstract final class AppConstants {
   /// Empty until the API is deployed; set by the workflows.
   static const String apiBase = String.fromEnvironment('API_BASE');
 
+  /// The web OAuth client ID that Google sign-in on Android needs to issue an ID token (build define
+  /// GOOGLE_SERVER_CLIENT_ID). Empty until the Google Cloud project exists.
+  static const String googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+
   static const String webAppUrl = appBase;
   static const String privacyUrl = '$siteBase/privacy.html';
   static const String termsUrl = '$siteBase/terms.html';

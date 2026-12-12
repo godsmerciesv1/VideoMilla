@@ -1,0 +1,220 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:videomilla/core/errors/app_error.dart';
+import 'package:videomilla/core/logic/native_render_spec.dart';
+import 'package:videomilla/core/models/render_spec.dart';
+import 'package:videomilla/core/services/render_service.dart';
+import 'package:videomilla/platform/android/render_bridge.dart';
+
+/// Free space the renderer wants before it starts (intermediate files plus the final video).
+const int minFreeBytesToRender = 200 * 1024 * 1024;
+
+/// The Android renderer (blueprint F132): writes the native spec, hands it to the foreground service through
+/// the bridge, maps the service's events to progress, and resumes from the checkpoint files a stopped render
+/// left behind. The encoding itself is Kotlin (Media3), added in batch n2 and proven at gate G15.
+class NativeRenderer implements RenderService {
+  NativeRenderer({
+    required RenderBridge bridge,
+    required RenderHost host,
+    required String? Function(String ref) mediaPath,
+    required Future<Directory> Function() cacheDir,
+    this.fontFamily = 'sans-serif',
+    this.fontPaths = const <String>[],
+    this.soundRefFor,
+  })  : _bridge = bridge,
+        _host = host,
+        _mediaPath = mediaPath,
+        _cacheDir = cacheDir;
+
+  final RenderBridge _bridge;
+  final RenderHost _host;
+  final String? Function(String ref) _mediaPath;
+  final Future<Directory> Function() _cacheDir;
+  final String fontFamily;
+  final List<String> fontPaths;
+
+  /// The media reference of the cached library track for a [RenderSpec] that uses one.
+  final String? Function(RenderSpec spec)? soundRefFor;
+
+  Completer<RenderResult>? _active;
+  String? _activeProject;
+
+  /// The media reference the finished video is stored under, so deleting the project deletes it.
+  static String outputRef(String projectId) => '$projectId/render.mp4';
+
+  @override
+  Future<RenderSupport> probe() async {
+    try {
+      return await _bridge.hasHardwareEncoder() ? RenderSupport.supported : RenderSupport.noEncoder;
+    } on Object {
+      return RenderSupport.noEncoder;
+    }
+  }
+
+  Future<Directory> _projectDir(String projectId) async {
+    final root = await _cacheDir();
+    return Directory('${root.path}/render/${_safe(projectId)}');
+  }
+
+  static String _safe(String s) => s.replaceAll(RegExp('[^A-Za-z0-9_-]'), '_');
+
+  String _requirePath(String ref) {
+    final path = _mediaPath(ref);
+    if (path == null) throw const AppError.renderFailed(detail: 'media_unavailable');
+    return path;
+  }
+
+  @override
+  Future<RenderResult> render(
+    RenderSpec spec, {
+    required String projectId,
+    void Function(RenderProgress progress)? onProgress,
+    int resumeFrom = 0,
+  }) async {
+    if (_active != null) throw const AppError.renderFailed(detail: 'already_rendering');
+    if (await probe() != RenderSupport.supported) throw const AppError.renderFailed(detail: 'no_encoder');
+    if (await _bridge.freeBytes() < minFreeBytesToRender) throw const AppError.storageFull(detail: 'render');
+
+    final dir = await _projectDir(projectId);
+    final silenceDir = Directory('${(await _cacheDir()).path}/render/silence');
+    final outRef = outputRef(projectId);
+
+    final NativeSpec native;
+    try {
+      native = toNativeSpec(
+        spec,
+        resolve: _requirePath,
+        silencePath: (ms) => '${silenceDir.path}/silence_$ms.wav',
+        outputPath: _requirePath(outRef),
+        checkpointDir: dir.path,
+        soundRef: soundRefFor?.call(spec),
+        fontFamily: fontFamily,
+        fontPaths: fontPaths,
+      );
+    } on NativeSpecException catch (e) {
+      throw AppError.renderFailed(detail: e.message);
+    }
+    final problems = native.validate();
+    if (problems.isNotEmpty) throw AppError.renderFailed(detail: problems.first);
+    final missing = await _missingFiles(native);
+    if (missing > 0) throw AppError.renderFailed(detail: 'missing_media:$missing');
+
+    await dir.create(recursive: true);
+    await File(native.outputPath).parent.create(recursive: true);
+    await _writeSilences(silenceDir, native.silenceDurationsMs);
+    final specFile = File('${dir.path}/spec.json');
+    final text = jsonEncode(native.toJson());
+    final fingerprint = sha256.convert(utf8.encode(text)).toString();
+    final shaFile = File('${dir.path}/spec.sha');
+    final previous = await shaFile.exists() ? await shaFile.readAsString() : '';
+    if (previous != fingerprint) {
+      await _deleteCheckpoints(dir); // a different video: the old pieces do not belong to it
+      await shaFile.writeAsString(fingerprint, flush: true);
+    }
+    await specFile.writeAsString(text, flush: true);
+    final done = await _firstMissingGroup(dir, native.groups.length);
+
+    final completer = Completer<RenderResult>();
+    _active = completer;
+    _activeProject = projectId;
+    var groupsDone = done;
+    StreamSubscription<RenderEvent>? sub;
+    try {
+      sub = _bridge.events.listen((e) {
+        if (completer.isCompleted) return;
+        switch (e) {
+          case GroupDone(:final index):
+            groupsDone = index + 1 > groupsDone ? index + 1 : groupsDone;
+            onProgress?.call(RenderProgress(fraction: groupsDone / native.groups.length, segmentsDone: groupsDone));
+          case RenderProgressEvent(:final fraction):
+            onProgress?.call(RenderProgress(fraction: fraction, segmentsDone: groupsDone));
+          case RenderDone(:final durationMs):
+            onProgress?.call(RenderProgress(fraction: 1, phase: RenderPhase.joining, segmentsDone: native.groups.length));
+            completer.complete(RenderResult(path: outRef, durationMs: durationMs > 0 ? durationMs : spec.totalMs));
+          case RenderErrorEvent(:final code):
+            completer.completeError(AppError.renderFailed(detail: code.isEmpty ? 'native_error' : code));
+          case RenderTimeout():
+            completer.completeError(const AppError.renderFailed(detail: 'service_timeout'));
+        }
+      });
+      onProgress?.call(RenderProgress(fraction: native.groups.isEmpty ? 0 : done / native.groups.length, phase: RenderPhase.preparing, segmentsDone: done));
+      await _host.keepAlive();
+      await _bridge.startRender(specFile.path);
+      final result = await completer.future;
+      await _deleteCheckpoints(dir);
+      return result;
+    } on AppError {
+      rethrow;
+    } on Object catch (e) {
+      throw AppError.renderFailed(detail: 'bridge:${e.runtimeType}');
+    } finally {
+      await sub?.cancel();
+      _active = null;
+      _activeProject = null;
+      try {
+        await _host.release();
+      } on Object {
+        // The service may already be gone; nothing more to release.
+      }
+    }
+  }
+
+  @override
+  Future<void> cancel() async {
+    final completer = _active;
+    final project = _activeProject;
+    try {
+      await _bridge.cancel();
+    } on Object {
+      // Nothing to cancel natively.
+    }
+    if (completer != null && !completer.isCompleted) completer.completeError(const AppError.renderFailed(detail: 'canceled'));
+    if (project != null) {
+      final dir = await _projectDir(project);
+      if (await dir.exists()) await _deleteCheckpoints(dir);
+    }
+  }
+
+  Future<int> _missingFiles(NativeSpec spec) async {
+    final paths = <String>{
+      for (final g in spec.groups) ...<String>[
+        for (final s in g.segments) s.path,
+        for (final a in g.audio)
+          if (a.kind == 'voice') a.path,
+      ],
+      if (spec.sound != null) spec.sound!.path,
+    };
+    var missing = 0;
+    for (final p in paths) {
+      if (!await File(p).exists()) missing++;
+    }
+    return missing;
+  }
+
+  Future<void> _writeSilences(Directory dir, Set<int> durations) async {
+    await dir.create(recursive: true);
+    for (final ms in durations) {
+      final file = File('${dir.path}/silence_$ms.wav');
+      if (!await file.exists()) await file.writeAsBytes(silenceWav(ms), flush: true);
+    }
+  }
+
+  Future<int> _firstMissingGroup(Directory dir, int groups) async {
+    for (var i = 0; i < groups; i++) {
+      final f = File('${dir.path}/grp_$i.mp4');
+      if (!await f.exists() || await f.length() == 0) return i;
+    }
+    return groups;
+  }
+
+  Future<void> _deleteCheckpoints(Directory dir) async {
+    if (!await dir.exists()) return;
+    await for (final e in dir.list()) {
+      final name = e.uri.pathSegments.where((s) => s.isNotEmpty).last;
+      if (e is File && (name.startsWith('grp_') || name == 'spec.json')) await e.delete();
+    }
+  }
+}
