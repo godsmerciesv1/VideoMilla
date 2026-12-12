@@ -61,10 +61,10 @@ class SecureKvBackend implements KvBackend {
   }
 
   @override
-  Future<Uint8List?> getBytes(String store, String key) => throw UnsupportedError('secure storage holds text only');
+  Future<Uint8List?> getBytes(String store, String key) async => throw UnsupportedError('secure storage holds text only');
 
   @override
-  Future<void> putBytes(String store, String key, Uint8List value) => throw UnsupportedError('secure storage holds text only');
+  Future<void> putBytes(String store, String key, Uint8List value) async => throw UnsupportedError('secure storage holds text only');
 }
 
 /// The device credential and the signed-in flag in the Android keystore (blueprint F134). Nothing else secret is

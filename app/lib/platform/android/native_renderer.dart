@@ -17,17 +17,14 @@ const int minFreeBytesToRender = 200 * 1024 * 1024;
 /// left behind. The encoding itself is Kotlin (Media3), added in batch n2 and proven at gate G15.
 class NativeRenderer implements RenderService {
   NativeRenderer({
-    required RenderBridge bridge,
-    required RenderHost host,
-    required String? Function(String ref) mediaPath,
-    required Future<Directory> Function() cacheDir,
+    required this._bridge,
+    required this._host,
+    required this._mediaPath,
+    required this._cacheDir,
     this.fontFamily = 'sans-serif',
     this.fontPaths = const <String>[],
     this.soundRefFor,
-  })  : _bridge = bridge,
-        _host = host,
-        _mediaPath = mediaPath,
-        _cacheDir = cacheDir;
+  });
 
   final RenderBridge _bridge;
   final RenderHost _host;
@@ -41,6 +38,8 @@ class NativeRenderer implements RenderService {
 
   Completer<RenderResult>? _active;
   String? _activeProject;
+  bool _busy = false;
+  bool _cancelRequested = false;
 
   /// The media reference the finished video is stored under, so deleting the project deletes it.
   static String outputRef(String projectId) => '$projectId/render.mp4';
@@ -74,7 +73,23 @@ class NativeRenderer implements RenderService {
     void Function(RenderProgress progress)? onProgress,
     int resumeFrom = 0,
   }) async {
-    if (_active != null) throw const AppError.renderFailed(detail: 'already_rendering');
+    if (_busy) throw const AppError.renderFailed(detail: 'already_rendering');
+    _busy = true; // set before the first await, so two quick calls cannot both start
+    _cancelRequested = false;
+    _activeProject = projectId;
+    try {
+      return await _render(spec, projectId: projectId, onProgress: onProgress);
+    } finally {
+      _busy = false;
+      _activeProject = null;
+    }
+  }
+
+  Future<RenderResult> _render(
+    RenderSpec spec, {
+    required String projectId,
+    void Function(RenderProgress progress)? onProgress,
+  }) async {
     if (await probe() != RenderSupport.supported) throw const AppError.renderFailed(detail: 'no_encoder');
     if (await _bridge.freeBytes() < minFreeBytesToRender) throw const AppError.storageFull(detail: 'render');
 
@@ -117,9 +132,9 @@ class NativeRenderer implements RenderService {
     await specFile.writeAsString(text, flush: true);
     final done = await _firstMissingGroup(dir, native.groups.length);
 
+    if (_cancelRequested) throw const AppError.renderFailed(detail: 'canceled');
     final completer = Completer<RenderResult>();
     _active = completer;
-    _activeProject = projectId;
     var groupsDone = done;
     StreamSubscription<RenderEvent>? sub;
     try {
@@ -153,7 +168,6 @@ class NativeRenderer implements RenderService {
     } finally {
       await sub?.cancel();
       _active = null;
-      _activeProject = null;
       try {
         await _host.release();
       } on Object {
@@ -164,6 +178,7 @@ class NativeRenderer implements RenderService {
 
   @override
   Future<void> cancel() async {
+    if (_busy) _cancelRequested = true; // also stops a render that is still preparing
     final completer = _active;
     final project = _activeProject;
     try {

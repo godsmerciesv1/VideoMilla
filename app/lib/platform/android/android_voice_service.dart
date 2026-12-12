@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/logic/native_render_spec.dart' show wavDurationMs;
 import 'package:videomilla/core/models/voice_option.dart';
 import 'package:videomilla/core/services/project_store.dart';
@@ -83,15 +82,12 @@ String _norm(String locale) => locale.replaceAll('_', '-').toLowerCase();
 /// has no voice for, or a failure of the phone's engine all go to the [cloud] service. The device voice is free.
 class AndroidVoiceService implements VoiceService {
   AndroidVoiceService({
-    required DeviceTts tts,
-    required VoiceService cloud,
-    required ProjectStore store,
-    required Future<Directory> Function() tempDir,
+    required this._tts,
+    required this._cloud,
+    required this._store,
+    required this._tempDir,
     this.deviceTimeout = const Duration(seconds: 30),
-  })  : _tts = tts,
-        _cloud = cloud,
-        _store = store,
-        _tempDir = tempDir;
+  });
 
   final DeviceTts _tts;
   final VoiceService _cloud;

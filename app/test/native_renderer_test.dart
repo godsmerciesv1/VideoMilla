@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/models/render_spec.dart';
-import 'package:videomilla/core/models/shot.dart';
 import 'package:videomilla/core/services/render_service.dart';
 import 'package:videomilla/platform/android/native_renderer.dart';
 import 'package:videomilla/platform/android/render_bridge.dart';
@@ -239,7 +238,9 @@ void main() {
     };
     final first = renderer.render(spec(), projectId: 'p1');
     final firstCheck = expectLater(first, throwsA(isA<AppError>().having((e) => e.detail, 'detail', 'canceled')));
-    await pumpEventQueue();
+    while (bridge.specPaths.isEmpty) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
     await expectLater(renderer.render(spec(), projectId: 'p2'), throwsA(isA<AppError>().having((e) => e.detail, 'detail', 'already_rendering')));
     await renderer.cancel();
     await firstCheck;

@@ -14,7 +14,7 @@ import 'package:videomilla/platform/shared/worker_client.dart';
 /// A purchase that is paid but not yet credited (the app was closed, the network failed, the wallet was not signed
 /// in) stays with Google and is picked up again by [restore], which also runs at launch.
 class BillingAdapter implements PurchaseService {
-  BillingAdapter(this._client, this._store, {required List<CreditPack> Function() packs}) : _packs = packs {
+  BillingAdapter(this._client, this._store, {required this._packs}) {
     _sub = _store.purchases.listen(_onPurchases);
   }
 
