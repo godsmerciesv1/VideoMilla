@@ -59,6 +59,8 @@ class AndroidKvBackend implements KvBackend {
   /// The absolute path of a stored media file, for the native renderer.
   String mediaPath(String ref) => (_media ?? (throw StateError('the backend is not open'))).pathFor(ref);
 
+  MediaFiles? get mediaFiles => _media;
+
   Future<bool> mediaExists(String ref) => (_media ?? (throw StateError('the backend is not open'))).exists(ref);
 
   @override
@@ -102,16 +104,28 @@ class AndroidKvBackend implements KvBackend {
   }
 }
 
+/// How the renderer and the file service reach a stored media file on disk.
+abstract interface class MediaPaths {
+  /// The absolute file path of a media reference, or null when the store is running in memory (no file exists).
+  String? mediaPath(String ref);
+
+  /// The media folder, or null while the store runs in memory.
+  MediaFiles? get mediaFiles;
+}
+
 /// The project store on Android: SQLite plus files, with the shared fallback and warning logic.
-class AndroidProjectStore extends BackendProjectStore {
+class AndroidProjectStore extends BackendProjectStore implements MediaPaths {
   AndroidProjectStore({AndroidKvBackend? backend}) : this._(backend ?? AndroidKvBackend());
 
   AndroidProjectStore._(this._backend) : super(_backend);
 
   final AndroidKvBackend _backend;
 
-  /// The absolute file path of a media reference, or null when the store is running in memory (then no file exists).
+  @override
   String? mediaPath(String ref) => degraded ? null : _backend.mediaPath(ref);
+
+  @override
+  MediaFiles? get mediaFiles => degraded ? null : _backend.mediaFiles;
 
   Future<bool> mediaFileExists(String ref) async => !degraded && await _backend.mediaExists(ref);
 }

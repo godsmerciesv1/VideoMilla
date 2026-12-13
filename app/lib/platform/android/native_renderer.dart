@@ -21,8 +21,7 @@ class NativeRenderer implements RenderService {
     required this._host,
     required this._mediaPath,
     required this._cacheDir,
-    this.fontFamily = 'sans-serif',
-    this.fontPaths = const <String>[],
+    this.fontPathsFor,
     this.soundRefFor,
   });
 
@@ -30,11 +29,13 @@ class NativeRenderer implements RenderService {
   final RenderHost _host;
   final String? Function(String ref) _mediaPath;
   final Future<Directory> Function() _cacheDir;
-  final String fontFamily;
-  final List<String> fontPaths;
+
+  /// Caption font files for a content language, best first (the Kotlin renderer uses the first that loads and the
+  /// system fonts fill any missing glyphs). The font files arrive with batch p7a.
+  final List<String> Function(String language)? fontPathsFor;
 
   /// The media reference of the cached library track for a [RenderSpec] that uses one.
-  final String? Function(RenderSpec spec)? soundRefFor;
+  final Future<String?> Function(RenderSpec spec)? soundRefFor;
 
   Completer<RenderResult>? _active;
   String? _activeProject;
@@ -55,10 +56,11 @@ class NativeRenderer implements RenderService {
 
   Future<Directory> _projectDir(String projectId) async {
     final root = await _cacheDir();
-    return Directory('${root.path}/render/${_safe(projectId)}');
+    return Directory('${root.path}/render/${safeName(projectId)}');
   }
 
-  static String _safe(String s) => s.replaceAll(RegExp('[^A-Za-z0-9_-]'), '_');
+  /// The folder name a project's intermediates use inside the cache.
+  static String safeName(String s) => s.replaceAll(RegExp('[^A-Za-z0-9_-]'), '_');
 
   String _requirePath(String ref) {
     final path = _mediaPath(ref);
@@ -97,6 +99,7 @@ class NativeRenderer implements RenderService {
     final silenceDir = Directory('${(await _cacheDir()).path}/render/silence');
     final outRef = outputRef(projectId);
 
+    final soundRef = await soundRefFor?.call(spec);
     final NativeSpec native;
     try {
       native = toNativeSpec(
@@ -105,9 +108,8 @@ class NativeRenderer implements RenderService {
         silencePath: (ms) => '${silenceDir.path}/silence_$ms.wav',
         outputPath: _requirePath(outRef),
         checkpointDir: dir.path,
-        soundRef: soundRefFor?.call(spec),
-        fontFamily: fontFamily,
-        fontPaths: fontPaths,
+        soundRef: soundRef,
+        fontPaths: fontPathsFor?.call(spec.language) ?? const <String>[],
       );
     } on NativeSpecException catch (e) {
       throw AppError.renderFailed(detail: e.message);

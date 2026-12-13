@@ -10,7 +10,7 @@ on:
         description: 'What to check'
         type: choice
         default: all
-        options: [all, repo, app, worker]
+        options: [all, repo, app, worker, android]
 jobs:
   repo:
     if: ${{ inputs.scope == 'all' || inputs.scope == 'repo' }}
@@ -107,3 +107,59 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "worker check logs for ${{ github.sha }}" || true
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-worker
+
+  android:
+    # Compiles the Kotlin (and the Android build of the plugins) before the Android build files of batch n3 exist.
+    # The Gradle skeleton is generated in a scratch folder by `flutter create` and copied in WITHOUT overwriting
+    # the committed files; nothing generated is committed. Same approach the G3 toolchain run used.
+    if: ${{ inputs.scope == 'all' || inputs.scope == 'android' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        run: |
+          if [ -d app/android/app/src/main/kotlin ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No Kotlin sources yet: skipping"; fi
+      - if: steps.detect.outputs.present == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+      - if: steps.detect.outputs.present == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile Kotlin
+        if: steps.detect.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p ci-out
+          (cd app && flutter pub get) 2>&1 | tee ci-out/android_pub_get.log
+          flutter create --org com.zdmgold --project-name videomilla --platforms android /tmp/skel 2>&1 | tee ci-out/android_create.log
+          cp -rn /tmp/skel/android/. app/android/
+          ls app/android/app/ | tee ci-out/android_files.log
+          GRADLE_FILE=$(ls app/android/app/build.gradle.kts app/android/app/build.gradle 2>/dev/null | head -1)
+          echo "gradle file: $GRADLE_FILE" | tee -a ci-out/android_files.log
+          if [[ "$GRADLE_FILE" == *.kts ]]; then
+            printf '\ndependencies {\n    implementation("androidx.media3:media3-transformer:1.11.1")\n    implementation("androidx.media3:media3-effect:1.11.1")\n    implementation("androidx.media3:media3-common:1.11.1")\n}\n' >> "$GRADLE_FILE"
+          else
+            printf '\ndependencies {\n    implementation "androidx.media3:media3-transformer:1.11.1"\n    implementation "androidx.media3:media3-effect:1.11.1"\n    implementation "androidx.media3:media3-common:1.11.1"\n}\n' >> "$GRADLE_FILE"
+          fi
+          cd app/android
+          ./gradlew :app:compileDebugKotlin --no-daemon --stacktrace 2>&1 | tee ../../ci-out/android_compile.log
+      - name: Publish logs
+        if: always() && steps.detect.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-out && cd ci-out
+          for f in *.log; do [ -f "$f" ] && tail -c 150000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+          echo "commit ${{ github.sha }}" > source.txt
+          git init -q -b ci-logs-android
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "android check logs for ${{ github.sha }}" || true
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-android
