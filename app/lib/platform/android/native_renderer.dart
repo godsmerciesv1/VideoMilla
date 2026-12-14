@@ -116,7 +116,7 @@ class NativeRenderer implements RenderService {
     }
     final problems = native.validate();
     if (problems.isNotEmpty) throw AppError.renderFailed(detail: problems.first);
-    final missing = await _missingFiles(native);
+    final (missing, signature) = await _scan(native);
     if (missing > 0) throw AppError.renderFailed(detail: 'missing_media:$missing');
 
     await dir.create(recursive: true);
@@ -124,12 +124,22 @@ class NativeRenderer implements RenderService {
     await _writeSilences(silenceDir, native.silenceDurationsMs);
     final specFile = File('${dir.path}/spec.json');
     final text = jsonEncode(native.toJson());
-    final fingerprint = sha256.convert(utf8.encode(text)).toString();
+    // The fingerprint covers the spec AND the size and time of every input file, so a picture or voice that was
+    // regenerated under the same name is a different video.
+    final fingerprint = sha256.convert(utf8.encode('$text|$signature')).toString();
     final shaFile = File('${dir.path}/spec.sha');
+    final output = File(native.outputPath);
     final previous = await shaFile.exists() ? await shaFile.readAsString() : '';
     if (previous != fingerprint) {
       await _deleteCheckpoints(dir); // a different video: the old pieces do not belong to it
+      if (await output.exists()) await output.delete(); // and neither does an old finished video
       await shaFile.writeAsString(fingerprint, flush: true);
+    } else if (await output.exists() && await output.length() > 0) {
+      // The service finished this very video while the app was closed (or it was rendered before): reuse it.
+      await _deleteCheckpoints(dir);
+      final total = native.groups.fold<int>(0, (sum, g) => sum + g.durationMs);
+      onProgress?.call(RenderProgress(fraction: 1, phase: RenderPhase.joining, segmentsDone: native.groups.length));
+      return RenderResult(path: outRef, durationMs: total);
     }
     await specFile.writeAsString(text, flush: true);
     final done = await _firstMissingGroup(dir, native.groups.length);
@@ -195,7 +205,8 @@ class NativeRenderer implements RenderService {
     }
   }
 
-  Future<int> _missingFiles(NativeSpec spec) async {
+  /// How many input files are missing, and a signature of the rest (path, size, modified time).
+  Future<(int, String)> _scan(NativeSpec spec) async {
     final paths = <String>{
       for (final g in spec.groups) ...<String>[
         for (final s in g.segments) s.path,
@@ -203,12 +214,20 @@ class NativeRenderer implements RenderService {
           if (a.kind == 'voice') a.path,
       ],
       if (spec.sound != null) spec.sound!.path,
-    };
+    }.toList()
+      ..sort();
     var missing = 0;
+    final parts = <String>[];
     for (final p in paths) {
-      if (!await File(p).exists()) missing++;
+      final f = File(p);
+      if (!await f.exists()) {
+        missing++;
+        continue;
+      }
+      final stat = await f.stat();
+      parts.add('$p:${stat.size}:${stat.modified.millisecondsSinceEpoch}');
     }
-    return missing;
+    return (missing, parts.join(';'));
   }
 
   Future<void> _writeSilences(Directory dir, Set<int> durations) async {

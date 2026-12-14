@@ -60,13 +60,20 @@ class RenderTimeout extends RenderEvent {
   const RenderTimeout();
 }
 
+/// The words the service's notification shows, in the person's language. The brand name is not translated.
+class RenderTexts {
+  const RenderTexts({this.preparing = 'Getting ready', this.rendering = 'Rendering your video'});
+  final String preparing;
+  final String rendering;
+}
+
 /// The only Dart code that knows the channel names. Everything else uses this interface, so the renderer and the
 /// file service can be tested with a fake.
 abstract interface class RenderBridge {
   Stream<RenderEvent> get events;
 
   /// Starts (or resumes) the foreground service that keeps rendering alive.
-  Future<void> startService();
+  Future<void> startService({RenderTexts texts = const RenderTexts()});
   Future<void> stopService();
 
   /// Starts rendering the spec file; the work continues in the service, and progress arrives on [events].
@@ -106,7 +113,8 @@ class MethodChannelRenderBridge implements RenderBridge {
       .asBroadcastStream();
 
   @override
-  Future<void> startService() => _methods.invokeMethod<void>('startService');
+  Future<void> startService({RenderTexts texts = const RenderTexts()}) =>
+      _methods.invokeMethod<void>('startService', <String, Object?>{'preparing': texts.preparing, 'rendering': texts.rendering});
 
   @override
   Future<void> stopService() => _methods.invokeMethod<void>('stopService');

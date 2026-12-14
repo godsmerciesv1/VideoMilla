@@ -39,7 +39,7 @@ class FakeBridge implements RenderBridge {
   Future<int> freeBytes() async => free;
 
   @override
-  Future<void> startService() async {}
+  Future<void> startService({RenderTexts texts = const RenderTexts()}) async {}
 
   @override
   Future<void> stopService() async {}
@@ -247,6 +247,82 @@ void main() {
     expect(bridge.cancels, 1);
     expect(File('${projectDir().path}/grp_0.mp4').existsSync(), isFalse);
     expect(host.released, 1);
+  });
+
+  group('a video that is already finished', () {
+    File output() => File('${media.path}/p1/render.mp4');
+
+    test('is reused when the service finished it while the app was closed', () async {
+      // The service wrote the video, but the app never heard "done" (it was closed).
+      bridge.script = (path, events) async {
+        output().writeAsBytesSync(<int>[1, 2, 3]);
+        events.add(const RenderTimeout());
+      };
+      await expectLater(renderer.render(spec(), projectId: 'p1'), throwsA(isA<AppError>()));
+      expect(bridge.specPaths, hasLength(1));
+
+      final progress = <RenderProgress>[];
+      final result = await renderer.render(spec(), projectId: 'p1', onProgress: progress.add);
+      expect(bridge.specPaths, hasLength(1)); // nothing was started again
+      expect(host.kept, 1);
+      expect(result.path, 'p1/render.mp4');
+      expect(result.durationMs, 13000);
+      expect(progress.last.fraction, 1);
+      expect(File('${projectDir().path}/spec.json').existsSync(), isFalse);
+    });
+
+    test('is reused after a normal success too (re-rendering the same video is free)', () async {
+      bridge.script = (path, events) async {
+        output().writeAsBytesSync(<int>[1, 2, 3]);
+        events.add(const RenderDone(path: 'x', durationMs: 1));
+      };
+      await renderer.render(spec(), projectId: 'p1');
+      await renderer.render(spec(), projectId: 'p1');
+      expect(bridge.specPaths, hasLength(1));
+    });
+
+    test('is NOT reused when a picture was regenerated under the same name', () async {
+      bridge.script = (path, events) async {
+        output().writeAsBytesSync(<int>[1, 2, 3]);
+        events.add(const RenderDone(path: 'x', durationMs: 1));
+      };
+      await renderer.render(spec(), projectId: 'p1');
+
+      File('${media.path}/p1/s1.jpg').writeAsBytesSync(<int>[9, 9, 9, 9, 9]); // same path, new picture
+      var outputAtStart = true;
+      bridge.script = (path, events) async {
+        outputAtStart = output().existsSync();
+        events.add(const RenderDone(path: 'x', durationMs: 1));
+      };
+      await renderer.render(spec(), projectId: 'p1');
+      expect(bridge.specPaths, hasLength(2));
+      expect(outputAtStart, isFalse); // the old video was removed before rendering again
+    });
+
+    test('is NOT reused when the video changed, and the old one is removed', () async {
+      bridge.script = (path, events) async {
+        output().writeAsBytesSync(<int>[1, 2, 3]);
+        events.add(const RenderDone(path: 'x', durationMs: 1));
+      };
+      await renderer.render(spec(), projectId: 'p1');
+
+      var outputAtStart = true;
+      bridge.script = (path, events) async {
+        outputAtStart = output().existsSync();
+        events.add(const RenderErrorEvent(code: 'boom', message: ''));
+      };
+      await expectLater(renderer.render(spec(firstMs: 3500), projectId: 'p1'), throwsA(isA<AppError>()));
+      expect(outputAtStart, isFalse);
+
+      // The failed attempt must not make the OLD video look like the new one.
+      var started = false;
+      bridge.script = (path, events) async {
+        started = true;
+        events.add(const RenderDone(path: 'x', durationMs: 1));
+      };
+      await renderer.render(spec(firstMs: 3500), projectId: 'p1');
+      expect(started, isTrue);
+    });
   });
 
   test('the finished video is stored under the project, so deleting the project deletes it', () {

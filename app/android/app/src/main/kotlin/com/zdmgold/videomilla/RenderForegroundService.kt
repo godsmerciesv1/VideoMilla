@@ -35,14 +35,19 @@ class RenderForegroundService : Service() {
     private var stage = 0
     private val holder = ProgressHolder()
     private var ticker: Runnable? = null
+    private var preparingText = "Getting ready"
+    private var renderingText = "Rendering your video"
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // The words come from the app in the person's language; they are kept for the notifications that follow.
+        intent?.getStringExtra(EXTRA_PREPARING)?.let { preparingText = it }
+        intent?.getStringExtra(EXTRA_RENDERING)?.let { renderingText = it }
         when (intent?.action) {
-            ACTION_KEEP_ALIVE -> enterForeground("Getting ready")
+            ACTION_KEEP_ALIVE -> enterForeground(preparingText)
             ACTION_START -> {
-                enterForeground("Rendering your video")
+                enterForeground(renderingText)
                 val path = intent?.getStringExtra(EXTRA_SPEC)
                 if (path == null) fail("bad_spec", "no spec path") else start(path)
             }
@@ -190,7 +195,7 @@ class RenderForegroundService : Service() {
                     val n = s.groups.size
                     val overall = if (stage < n) (stage + part) / (n + 0.2f) else (n + part * 0.2f) / (n + 0.2f)
                     RenderEvents.emit(mapOf("type" to "progress", "fraction" to overall.toDouble(), "groupIndex" to minOf(stage, n - 1)))
-                    notify("Rendering your video", (overall * 100).toInt())
+                    notify(renderingText, (overall * 100).toInt())
                 }
                 main.postDelayed(this, 500)
             }
@@ -277,6 +282,8 @@ class RenderForegroundService : Service() {
         const val ACTION_START = "com.zdmgold.videomilla.START_RENDER"
         const val ACTION_CANCEL = "com.zdmgold.videomilla.CANCEL_RENDER"
         const val EXTRA_SPEC = "specPath"
+        const val EXTRA_PREPARING = "preparingText"
+        const val EXTRA_RENDERING = "renderingText"
         private const val NOTIF_ID = 4107
         private const val CHANNEL_ID = "render"
     }

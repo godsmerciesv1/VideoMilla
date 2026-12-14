@@ -38,5 +38,10 @@
   "errorBadCode": "That code isn't right. Check it and try again.",
   "errorUpdateRequired": "Please update VideoMilla to keep using it.",
   "errorSession": "You were signed out. Sign in to see your credits.",
-  "errorUnsupportedBrowser": "This browser can't render videos. Use a recent Chrome or Edge, or export your pictures and audio instead."
+  "errorUnsupportedBrowser": "This browser can't render videos. Use a recent Chrome or Edge, or export your pictures and audio instead.",
+
+  "renderNotificationPreparing": "Getting ready",
+  "@renderNotificationPreparing": { "description": "Notification text while the video render is starting (Android)." },
+  "renderNotificationRendering": "Rendering your video",
+  "@renderNotificationRendering": { "description": "Notification text while the video is being rendered (Android)." }
 }

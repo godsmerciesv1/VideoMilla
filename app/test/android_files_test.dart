@@ -18,6 +18,7 @@ class _Bridge implements RenderBridge {
   final StreamController<RenderEvent> controller = StreamController<RenderEvent>.broadcast();
   int started = 0;
   int stopped = 0;
+  RenderTexts? lastTexts;
   int free = 5000;
   Object? galleryError;
   final List<String> gallery = <String>[];
@@ -26,7 +27,10 @@ class _Bridge implements RenderBridge {
   Stream<RenderEvent> get events => controller.stream;
 
   @override
-  Future<void> startService() async => started++;
+  Future<void> startService({RenderTexts texts = const RenderTexts()}) async {
+    started++;
+    lastTexts = texts;
+  }
 
   @override
   Future<void> stopService() async => stopped++;
@@ -88,6 +92,7 @@ void main() {
       await host.keepAlive();
       await host.release();
       expect((bridge.started, bridge.stopped), (1, 1));
+      expect(bridge.lastTexts!.rendering, 'Rendering your video'); // English until the app supplies its own words
       var timeouts = 0;
       final sub = host.timeouts.listen((_) => timeouts++);
       bridge.controller.add(const RenderProgressEvent(fraction: 0.5, groupIndex: 0));
@@ -97,6 +102,14 @@ void main() {
       expect(timeouts, 1);
       await sub.cancel();
     });
+  });
+
+  test('the notification words come from the app when it supplies them', () async {
+    final bridge = _Bridge();
+    final host = ForegroundServiceHost(bridge, texts: () => const RenderTexts(preparing: 'Se prépare', rendering: 'Création de la vidéo'));
+    await host.keepAlive();
+    expect(bridge.lastTexts!.preparing, 'Se prépare');
+    expect(bridge.lastTexts!.rendering, 'Création de la vidéo');
   });
 
   group('file service', () {

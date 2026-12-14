@@ -124,6 +124,7 @@ void main() {
       expect(await bridge.hasHardwareEncoder(), isTrue);
       expect(await bridge.saveToGallery('/m/a.mp4', 'a.mp4'), 'VideoMilla_1.mp4');
       expect(<String>[for (final c in calls) c.method], <String>['startService', 'startRender', 'cancel', 'stopService', 'supportedAbis', 'freeBytes', 'hasHardwareEncoder', 'saveToGallery']);
+      expect(calls[0].arguments, <String, Object?>{'preparing': 'Getting ready', 'rendering': 'Rendering your video'});
       expect(calls[1].arguments, <String, Object?>{'specPath': '/c/spec.json'});
       expect(calls.last.arguments, <String, Object?>{'path': '/m/a.mp4', 'displayName': 'a.mp4'});
     });

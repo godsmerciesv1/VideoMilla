@@ -63,7 +63,12 @@ class RenderPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, EventChanne
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "startService" -> startFg(Intent(RenderForegroundService.ACTION_KEEP_ALIVE), result)
+            "startService" -> startFg(
+                Intent(RenderForegroundService.ACTION_KEEP_ALIVE)
+                    .putExtra(RenderForegroundService.EXTRA_PREPARING, call.argument<String>("preparing"))
+                    .putExtra(RenderForegroundService.EXTRA_RENDERING, call.argument<String>("rendering")),
+                result,
+            )
             "stopService" -> {
                 context.stopService(Intent(context, RenderForegroundService::class.java))
                 result.success(null)
