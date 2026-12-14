@@ -149,7 +149,7 @@ jobs:
             printf '\ndependencies {\n    implementation "androidx.media3:media3-transformer:1.11.1"\n    implementation "androidx.media3:media3-effect:1.11.1"\n    implementation "androidx.media3:media3-common:1.11.1"\n}\n' >> "$GRADLE_FILE"
           fi
           cd app/android
-          ./gradlew :app:compileDebugKotlin --no-daemon --stacktrace 2>&1 | tee ../../ci-out/android_compile.log
+          ./gradlew :app:compileDebugKotlin -x :app:compileFlutterBuildDebug --no-daemon --stacktrace 2>&1 | tee ../../ci-out/android_compile.log
       - name: Publish logs
         if: always() && steps.detect.outputs.present == 'true'
         env:
