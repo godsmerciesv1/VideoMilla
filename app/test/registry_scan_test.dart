@@ -6,7 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// has no Play Billing. The registries cannot be built on the build machine (they need the phone's plugins), so
 /// this scans their source.
 void main() {
-  String read(String path) => File(path).readAsStringSync();
+  // Code only: the doc comments are allowed to explain what is left out.
+  String read(String path) => File(path).readAsLinesSync().where((l) => !l.trimLeft().startsWith('//')).join('\n');
 
   test('the Android registry never builds a web checkout', () {
     final src = read('lib/platform/registry_android.dart');

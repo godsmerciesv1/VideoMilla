@@ -141,7 +141,7 @@ jobs:
           flutter create --org com.zdmgold --project-name videomilla --platforms android /tmp/skel 2>&1 | tee ci-out/android_create.log
           cp -rn /tmp/skel/android/. app/android/
           ls app/android/app/ | tee ci-out/android_files.log
-          GRADLE_FILE=$(ls app/android/app/build.gradle.kts app/android/app/build.gradle 2>/dev/null | head -1)
+          GRADLE_FILE=$(ls app/android/app/build.gradle.kts app/android/app/build.gradle 2>/dev/null | head -1 || true)
           echo "gradle file: $GRADLE_FILE" | tee -a ci-out/android_files.log
           if [[ "$GRADLE_FILE" == *.kts ]]; then
             printf '\ndependencies {\n    implementation("androidx.media3:media3-transformer:1.11.1")\n    implementation("androidx.media3:media3-effect:1.11.1")\n    implementation("androidx.media3:media3-common:1.11.1")\n}\n' >> "$GRADLE_FILE"
