@@ -9,6 +9,7 @@ import 'package:videomilla/core/models/project.dart';
 import 'package:videomilla/core/models/scene.dart';
 import 'package:videomilla/core/models/series.dart';
 import 'package:videomilla/core/models/shot.dart';
+import 'package:videomilla/core/models/voice_option.dart';
 import 'package:videomilla/core/services/clip_service.dart';
 import 'package:videomilla/core/services/image_service.dart';
 import 'package:videomilla/core/services/project_store.dart';
@@ -16,9 +17,9 @@ import 'package:videomilla/core/services/remote_config_service.dart';
 import 'package:videomilla/core/services/render_service.dart';
 import 'package:videomilla/core/services/structure_service.dart';
 import 'package:videomilla/core/services/voice_service.dart';
-import 'package:videomilla/core/models/voice_option.dart';
 import 'package:videomilla/platform/shared/backend_project_store.dart';
 import 'package:videomilla/platform/shared/kv_backend.dart';
+
 
 Future<BackendProjectStore> openStore() async {
   final s = BackendProjectStore(MemoryKvBackend());
