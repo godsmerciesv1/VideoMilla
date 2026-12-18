@@ -248,18 +248,15 @@ void main() {
       expect(await c.open('nope'), isFalse);
     });
 
-    test('autosave happens after a pause', () {
-      fakeAsync((async) {
-        final timed = CurrentProjectProvider(store, debounce: const Duration(milliseconds: 400));
-        timed.createNew().then((_) {});
-        async.flushMicrotasks();
-        timed.update((x) => x.copyWith(title: 'Saved later'));
-        async.elapse(const Duration(milliseconds: 300));
-        expect(timed.view.value.dirty, isTrue);
-        async.elapse(const Duration(milliseconds: 200));
-        async.flushMicrotasks();
-        expect(timed.view.value.dirty, isFalse);
-      });
+    test('autosave happens after a pause', () async {
+      final timed = CurrentProjectProvider(store, debounce: const Duration(milliseconds: 30));
+      await timed.createNew();
+      timed.update((x) => x.copyWith(title: 'Saved later'));
+      expect(timed.view.value.dirty, isTrue);
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      expect(timed.view.value.dirty, isFalse);
+      expect((await store.getProject(timed.project!.id))!.title, 'Saved later');
+      timed.dispose();
     });
 
     test('the shape cannot change once it is locked', () async {
