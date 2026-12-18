@@ -63,10 +63,9 @@ int _score(Shot s, int index, int count) {
   return score;
 }
 
-/// The AI's pick: the top [recommended] shots by score (first shot +3, last +1,
-/// a shot with one speaker line +2, a shot the structuring step marked as action +2).
-/// Ties go to the earlier shot. The result is in shot order.
-List<String> autoSelect(List<Shot> shots) {
+/// Every shot id, best candidate for animation first: by score (first shot +3, last +1, a shot with one speaker
+/// line +2, a shot the structuring step marked as action +2), ties to the earlier shot.
+List<String> rankShots(List<Shot> shots) {
   final ordered = List<Shot>.of(shots)..sort((a, b) => a.order.compareTo(b.order));
   final scored = <({Shot shot, int score, int index})>[
     for (var i = 0; i < ordered.length; i++) (shot: ordered[i], score: _score(ordered[i], i, ordered.length), index: i),
@@ -74,8 +73,14 @@ List<String> autoSelect(List<Shot> shots) {
       final byScore = b.score.compareTo(a.score);
       return byScore != 0 ? byScore : a.index.compareTo(b.index);
     });
-  final picked = scored.take(recommended(ordered.length)).toList()..sort((a, b) => a.index.compareTo(b.index));
-  return <String>[for (final e in picked) e.shot.id];
+  return <String>[for (final e in scored) e.shot.id];
+}
+
+/// The AI's pick: the top [recommended] shots of [rankShots]. The result is in shot order.
+List<String> autoSelect(List<Shot> shots) {
+  final ordered = List<Shot>.of(shots)..sort((a, b) => a.order.compareTo(b.order));
+  final top = rankShots(shots).take(recommended(ordered.length)).toSet();
+  return <String>[for (final s in ordered) if (top.contains(s.id)) s.id];
 }
 
 /// Longest line audio that can be lip-synced (a talking shot).
