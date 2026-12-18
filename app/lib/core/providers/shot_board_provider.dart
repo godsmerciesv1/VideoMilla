@@ -190,9 +190,16 @@ class ShotBoardProvider {
     if (project == null) return;
     final errors = Map<String, AppError>.of(view.value.errors);
     final changes = <String, ShotState>{};
-    for (final j in jobs) {
-      if (j.kind != JobKind.picture || !j.key.startsWith('$project:') || j.shotId == null) continue;
+    // Only the newest attempt of a shot counts: an older failed one must not override a newer one that went through.
+    final mine = <GenerationJob>[for (final j in jobs) if (j.kind == JobKind.picture && j.key.startsWith('$project:') && j.shotId != null) j];
+    final latest = <String, int>{};
+    for (final j in mine) {
+      final a = attemptOfKey(j.key);
+      if (a >= (latest[j.shotId!] ?? -1)) latest[j.shotId!] = a;
+    }
+    for (final j in mine) {
       final id = j.shotId!;
+      if (attemptOfKey(j.key) != latest[id]) continue;
       switch (j.status) {
         case JobStatus.queued:
           changes[id] = ShotState.reserved;

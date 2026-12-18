@@ -20,3 +20,6 @@ class JobAttempts {
 /// The project a request key belongs to: keys are `<projectId>:<shotId>:<kind>:<attempt>` and a project id has no
 /// colon, so a resumed job can find its project without any screen being open.
 String projectIdOfKey(String key) => key.split(':').first;
+
+/// The attempt number at the end of a request key (`<projectId>:<shotId>:<kind>:<attempt>`), or 0.
+int attemptOfKey(String key) => int.tryParse(key.split(':').last) ?? 0;

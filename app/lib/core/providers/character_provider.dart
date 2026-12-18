@@ -383,8 +383,14 @@ class CharacterProvider {
     if (project == null) return;
     final pending = <String, Set<int>>{};
     final failed = <String, Map<int, AppError>>{};
-    for (final j in jobs) {
-      if (j.kind != JobKind.portrait || !j.key.startsWith('$project:')) continue;
+    final mine = <GenerationJob>[for (final j in jobs) if (j.kind == JobKind.portrait && j.key.startsWith('$project:') && j.shotId != null) j];
+    final latest = <String, int>{}; // newest attempt per portrait: an older failed one must not hide a newer success
+    for (final j in mine) {
+      final a = attemptOfKey(j.key);
+      if (a >= (latest[j.shotId!] ?? -1)) latest[j.shotId!] = a;
+    }
+    for (final j in mine) {
+      if (attemptOfKey(j.key) != latest[j.shotId!]) continue;
       final m = RegExp(r'^(.*)-p([0-3])$').firstMatch(j.shotId ?? '');
       if (m == null) continue;
       final c = m.group(1)!;

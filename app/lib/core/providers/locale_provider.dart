@@ -35,7 +35,7 @@ String? matchSupportedLanguage(String tag) {
 
 @immutable
 class LocaleView {
-  const LocaleView({this.uiLanguage, this.contentLanguage = 'en'});
+  const LocaleView({this.uiLanguage, this.contentLanguage = 'en', this.systemLanguage = 'en'});
 
   /// The chosen app language, or null to follow the phone.
   final String? uiLanguage;
@@ -43,50 +43,56 @@ class LocaleView {
   /// The language scripts, narration and captions are written in.
   final String contentLanguage;
 
-  LocaleView copyWith({String? uiLanguage, bool clearUi = false, String? contentLanguage}) => LocaleView(
+  /// What the phone reports (a language tag such as `pt-BR`).
+  final String systemLanguage;
+
+  LocaleView copyWith({String? uiLanguage, bool clearUi = false, String? contentLanguage, String? systemLanguage}) => LocaleView(
         uiLanguage: clearUi ? null : (uiLanguage ?? this.uiLanguage),
         contentLanguage: contentLanguage ?? this.contentLanguage,
+        systemLanguage: systemLanguage ?? this.systemLanguage,
       );
 
   @override
-  bool operator ==(Object other) => other is LocaleView && other.uiLanguage == uiLanguage && other.contentLanguage == contentLanguage;
+  bool operator ==(Object other) =>
+      other is LocaleView && other.uiLanguage == uiLanguage && other.contentLanguage == contentLanguage && other.systemLanguage == systemLanguage;
 
   @override
-  int get hashCode => Object.hash(uiLanguage, contentLanguage);
+  int get hashCode => Object.hash(uiLanguage, contentLanguage, systemLanguage);
 }
 
 /// The app language and the content language (blueprint F148).
 class LocaleProvider {
-  LocaleProvider(this._store, {String systemLanguageTag = 'en'}) : _system = systemLanguageTag;
+  LocaleProvider(this._store, {String systemLanguageTag = 'en'}) : view = ValueNotifier<LocaleView>(LocaleView(systemLanguage: systemLanguageTag));
 
   final ProjectStore _store;
-  String _system;
   static const String uiKey = 'ui_language';
   static const String contentKey = 'content_language';
 
-  final ValueNotifier<LocaleView> view = ValueNotifier<LocaleView>(const LocaleView());
+  final ValueNotifier<LocaleView> view;
 
   /// The language the app is shown in: the choice, else the phone's language, else English.
-  String get effectiveUi => view.value.uiLanguage ?? matchSupportedLanguage(_system) ?? 'en';
+  String get effectiveUi => view.value.uiLanguage ?? matchSupportedLanguage(view.value.systemLanguage) ?? 'en';
 
   bool get isRtl => isRightToLeft(effectiveUi);
 
   /// Tells the provider what the phone's language is (it can change while the app runs).
   void setSystemLanguage(String tag) {
-    _system = tag;
-    view.value = view.value.copyWith(); // listeners re-read [effectiveUi]
+    view.value = view.value.copyWith(systemLanguage: tag); // listeners re-read [effectiveUi]
   }
 
   Future<void> load() async {
     try {
       final ui = await _store.readMeta(uiKey);
       final content = await _store.readMeta(contentKey);
+      final system = view.value.systemLanguage;
       view.value = LocaleView(
         uiLanguage: supportedLanguages.contains(ui) ? ui : null,
-        contentLanguage: supportedLanguages.contains(content) ? content! : (matchSupportedLanguage(_system) ?? 'en'),
+        contentLanguage: supportedLanguages.contains(content) ? content! : (matchSupportedLanguage(system) ?? 'en'),
+        systemLanguage: system,
       );
     } on Object {
-      view.value = LocaleView(contentLanguage: matchSupportedLanguage(_system) ?? 'en');
+      final system = view.value.systemLanguage;
+      view.value = LocaleView(contentLanguage: matchSupportedLanguage(system) ?? 'en', systemLanguage: system);
     }
   }
 
