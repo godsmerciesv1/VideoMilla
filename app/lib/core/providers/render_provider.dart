@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/logic/render_plan.dart';
+import 'package:videomilla/core/models/project.dart';
 import 'package:videomilla/core/models/sound_choice.dart';
 import 'package:videomilla/core/models/style_preset.dart';
 import 'package:videomilla/core/providers/current_project_provider.dart';

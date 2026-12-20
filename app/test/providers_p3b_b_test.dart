@@ -7,7 +7,6 @@ import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/logic/series_compile.dart';
 import 'package:videomilla/core/models/app_config.dart';
 import 'package:videomilla/core/models/character_profile.dart';
-import 'package:videomilla/core/models/clip.dart';
 import 'package:videomilla/core/models/project.dart';
 import 'package:videomilla/core/models/render_spec.dart';
 import 'package:videomilla/core/models/series.dart';
@@ -318,7 +317,7 @@ void main() {
           structure: FakeStructure(),
           image: FakeImages(),
           voice: FakeVoice(store),
-          clips: FakeClips(),
+          clips: FakeClips(store),
           render: FakeRender(),
           renderHost: FakeHost(),
           files: FakeFilesOnStore(store),

@@ -20,6 +20,7 @@ import 'package:videomilla/core/providers/sound_provider.dart';
 import 'package:videomilla/core/providers/voice_provider.dart';
 import 'package:videomilla/core/providers/wallet_provider.dart';
 import 'package:videomilla/core/services/assist_service.dart';
+import 'package:videomilla/core/services/auth_service.dart';
 import 'package:videomilla/core/services/purchase_service.dart';
 import 'package:videomilla/core/services/web_checkout_service.dart';
 
@@ -531,9 +532,9 @@ void main() {
     });
 
     test('the web lists the Polar packs without a price and starts a checkout', () async {
-      remote.config = AppConfig(
-        flags: const <String, bool>{'purchases_enabled': true},
-        packsPolar: const <CreditPack>[
+      remote.config = const AppConfig(
+        flags: <String, bool>{'purchases_enabled': true},
+        packsPolar: <CreditPack>[
           CreditPack(productId: 'x350', credits: 350, channel: Channel.polar),
           CreditPack(productId: 'x160', credits: 160, channel: Channel.polar),
         ],

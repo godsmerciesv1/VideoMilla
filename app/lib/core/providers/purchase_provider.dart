@@ -74,20 +74,16 @@ class PurchaseProvider {
   PurchaseProvider({
     PurchaseService? purchase,
     WebCheckoutService? webCheckout,
-    required WalletProvider wallet,
-    required FlagsProvider flags,
-    required ProjectStore store,
-    required Future<bool> Function() requireSignIn,
+    required this._wallet,
+    required this._flags,
+    required this._store,
+    required this._requireSignIn,
     Future<void> Function(Duration)? sleep,
     this.pollEvery = const Duration(seconds: 3),
     this.maxPolls = 10,
   })  : assert((purchase == null) != (webCheckout == null), 'exactly one purchase path'),
         _purchase = purchase,
         _web = webCheckout,
-        _wallet = wallet,
-        _flags = flags,
-        _store = store,
-        _requireSignIn = requireSignIn,
         _sleep = sleep ?? Future<void>.delayed {
     _sub = _purchase?.updates.listen(_onUpdate);
   }
