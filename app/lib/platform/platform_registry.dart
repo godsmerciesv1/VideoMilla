@@ -19,7 +19,13 @@ import 'package:videomilla/platform/shared/worker_client.dart';
 
 /// What the registry needs from the outside: the build-time addresses and the app version.
 class PlatformDeps {
-  const PlatformDeps({required this.apiBase, required this.siteBase, required this.version, this.googleClientId = ''});
+  const PlatformDeps({
+    required this.apiBase,
+    required this.siteBase,
+    required this.version,
+    this.googleClientId = '',
+    this.renderNotificationTexts,
+  });
 
   final String apiBase;
   final String siteBase;
@@ -27,6 +33,10 @@ class PlatformDeps {
 
   /// The Google OAuth client id for sign-in (the web app needs it; empty until the Google Cloud project exists).
   final String googleClientId;
+
+  /// The words of the Android render notification in the current language (the app wires its localized strings
+  /// here). English when unset. Ignored on the web.
+  final ({String preparing, String rendering}) Function()? renderNotificationTexts;
 }
 
 /// Every service the app uses, built for one platform (blueprint F144). Screens and providers see only the

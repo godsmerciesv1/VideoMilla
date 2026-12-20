@@ -36,7 +36,13 @@ PlatformServices build(PlatformDeps deps) {
   final bridge = MethodChannelRenderBridge();
   final remote = RemoteConfigAdapter(client, store);
   final sound = SoundAdapter(store, siteBase: deps.siteBase);
-  final host = ForegroundServiceHost(bridge);
+  final host = ForegroundServiceHost(
+    bridge,
+    texts: () {
+      final t = deps.renderNotificationTexts?.call();
+      return t == null ? const RenderTexts() : RenderTexts(preparing: t.preparing, rendering: t.rendering);
+    },
+  );
 
   final cloudVoice = CloudVoiceService(
     client,
