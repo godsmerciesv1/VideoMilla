@@ -296,6 +296,7 @@ void main() {
 
     test('compile with nothing finished, or a render failure, says so', () async {
       await setUpSeries();
+      await store.deleteShot('p1', 's2');
       await store.saveShots('p1', <Shot>[mkShot('s1')]);
       final s = (await sp.createFromProject('p1'))!;
       expect(await sp.compile(s.id), isNull);
