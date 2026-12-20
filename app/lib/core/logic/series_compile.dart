@@ -1,12 +1,14 @@
 import 'package:videomilla/core/models/render_spec.dart';
+import 'package:videomilla/core/models/sound_choice.dart';
 
 /// Joins the render plans of finished episodes into one plan, in order (blueprint Section 5.9: finished episodes
 /// compile into one MP4 on the device at no cost). Each episode's segments, audio and captions are moved later by
 /// the length of everything before it. The episodes of a series share the bible's shape, so the output size, frame
 /// rate, language and grade come from the first plan; plans of another size are refused.
 ///
-/// There is no background sound in a compile: the sound was chosen per episode at its own render.
-RenderSpec joinRenderPlans(List<RenderSpec> plans) {
+/// Background sound: each episode chose its own at its own render and that choice is not kept, so a compile has none
+/// unless the person picks one for the whole video. [sound] is that one choice, laid under the whole joined video.
+RenderSpec joinRenderPlans(List<RenderSpec> plans, {SoundChoice? sound}) {
   if (plans.isEmpty) throw ArgumentError('nothing to join');
   final first = plans.first;
   final segments = <RenderSegment>[];
@@ -52,5 +54,6 @@ RenderSpec joinRenderPlans(List<RenderSpec> plans) {
     grade: first.grade,
     language: first.language,
     captionStyle: first.captionStyle,
+    sound: (sound == null || sound.isNone) ? null : sound,
   );
 }

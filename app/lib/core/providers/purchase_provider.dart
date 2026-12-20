@@ -8,17 +8,29 @@ import 'package:videomilla/core/providers/wallet_provider.dart';
 import 'package:videomilla/core/services/project_store.dart';
 import 'package:videomilla/core/services/purchase_service.dart';
 import 'package:videomilla/core/services/web_checkout_service.dart';
+import 'package:videomilla/utils/formatters.dart';
 
-/// A pack as shown to the person. [priceLabel] is the store's own localized price on Android. On the web it is null:
-/// the checkout page shows the price.
+/// A pack as shown to the person. [priceLabel] is the store's own localized price on Android. On the web the price is
+/// the amount Polar will charge ([priceAmount] in cents), formatted for the person's language by [priceLabelFor]; it
+/// is null when Polar did not answer, and then the checkout page shows the price.
 @immutable
 class PackOffer {
-  const PackOffer({required this.productId, required this.credits, required this.channel, this.priceLabel});
+  const PackOffer({required this.productId, required this.credits, required this.channel, this.priceLabel, this.priceAmount, this.priceCurrency});
 
   final String productId;
   final int credits;
   final Channel channel;
   final String? priceLabel;
+  final int? priceAmount;
+  final String? priceCurrency;
+
+  /// What to print on the pack card, or null when there is no price to show.
+  String? priceLabelFor(String? locale) {
+    if (priceLabel != null) return priceLabel;
+    final a = priceAmount;
+    final c = priceCurrency;
+    return (a == null || c == null) ? null : formatPrice(a, c, locale: locale);
+  }
 }
 
 enum PurchasePhase {
@@ -114,7 +126,7 @@ class PurchaseProvider {
         final products = await p.products();
         offers = <PackOffer>[for (final x in products) PackOffer(productId: x.productId, credits: x.credits, channel: Channel.play, priceLabel: x.priceLabel)];
       } else {
-        offers = <PackOffer>[for (final x in _flags.config.value.packsPolar) PackOffer(productId: x.productId, credits: x.credits, channel: Channel.polar)];
+        offers = <PackOffer>[for (final x in _flags.config.value.packsPolar) PackOffer(productId: x.productId, credits: x.credits, channel: Channel.polar, priceAmount: x.priceAmount, priceCurrency: x.priceCurrency)];
       }
       offers.sort((a, b) => a.credits.compareTo(b.credits));
       view.value = view.value.copyWith(packs: offers);

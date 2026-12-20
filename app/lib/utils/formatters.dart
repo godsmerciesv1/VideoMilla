@@ -33,3 +33,14 @@ String formatCreditsNumber(int credits, {String? locale}) =>
 
 /// A short date in the locale, for example `Nov 6, 2026`.
 String formatDate(DateTime date, {String? locale}) => DateFormat.yMMMd(locale).format(date);
+
+/// A price from its amount in the smallest currency unit (4.99 dollars is 499), in the person's language. The number
+/// of decimals follows the currency (a yen has none).
+String formatPrice(int minorUnits, String currency, {String? locale}) {
+  final f = NumberFormat.simpleCurrency(locale: locale, name: currency.toUpperCase());
+  var divisor = 1;
+  for (var i = 0; i < (f.decimalDigits ?? 2); i++) {
+    divisor *= 10;
+  }
+  return f.format(minorUnits / divisor);
+}

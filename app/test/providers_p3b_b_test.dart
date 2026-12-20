@@ -190,6 +190,13 @@ void main() {
       expect(j.segments.last.path, 'j3');
     });
 
+    test('one sound can be laid under the whole joined video; none means none', () {
+      const rain = SoundChoice(source: SoundSource.library, trackId: 'rain', volume: 30);
+      expect(joinRenderPlans(<RenderSpec>[plan(1), plan(2)], sound: rain).sound?.trackId, 'rain');
+      expect(joinRenderPlans(<RenderSpec>[plan(1)]).sound, isNull);
+      expect(joinRenderPlans(<RenderSpec>[plan(1)], sound: const SoundChoice()).sound, isNull);
+    });
+
     test('nothing to join, or a different size, is refused', () {
       expect(() => joinRenderPlans(<RenderSpec>[]), throwsArgumentError);
       expect(() => joinRenderPlans(<RenderSpec>[plan(1), plan(2, w: 1280)]), throwsArgumentError);
@@ -202,13 +209,15 @@ void main() {
     late FakeRender render;
     late FakeHost host;
     late SeriesProvider sp;
+    late FakeFilesOnStore files;
 
     Future<void> setUpSeries() async {
       store = await openStore();
       assist = FakeAssist();
       render = FakeRender();
       host = FakeHost();
-      sp = SeriesProvider(store, assist, render, host, _style, newId: SeqIds().call, now: () => DateTime.utc(2026, 12, 4));
+      files = FakeFilesOnStore(store);
+      sp = SeriesProvider(store, assist, render, host, files, _style, newId: SeqIds().call, now: () => DateTime.utc(2026, 12, 4));
       final ref = await store.putMedia('p1', 'portrait_m_0.jpg', Uint8List.fromList(<int>[9, 9]));
       await store.saveProject(mkProject(id: 'p1', style: StyleId.comic, title: 'Fox'));
       await store.saveCharacters('p1', <CharacterProfile>[
@@ -292,6 +301,25 @@ void main() {
       expect(host.released, 1);
       expect(sp.view.value.busy, isFalse);
       expect(sp.view.value.compiledPath, out);
+    });
+
+    test('compile takes one background sound for the whole video', () async {
+      await setUpSeries();
+      final s = (await sp.createFromProject('p1'))!;
+      await sp.compile(s.id, sound: const SoundChoice(source: SoundSource.library, trackId: 'rain'));
+      expect(render.lastSpec!.sound?.trackId, 'rain');
+      await sp.compile(s.id);
+      expect(render.lastSpec!.sound, isNull);
+    });
+
+    test('deleting a series also deletes its compiled video folder, and leaves the episodes', () async {
+      await setUpSeries();
+      final s = (await sp.createFromProject('p1'))!;
+      final ref = await store.putMedia(SeriesProvider.compileFolder(s.id), 'final.mp4', Uint8List.fromList(<int>[1, 2, 3]));
+      expect(await store.readMedia(ref), isNotNull);
+      await sp.delete(s.id);
+      expect(await store.readMedia(ref), isNull);
+      expect(await store.getProject('p1'), isNotNull);
     });
 
     test('compile with nothing finished, or a render failure, says so', () async {

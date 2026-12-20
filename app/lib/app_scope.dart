@@ -115,7 +115,7 @@ class AppProviders {
     a.render = RenderProvider(s.store, s.render, s.renderHost, s.files, a.current, deps.styles);
     a.report = ReportProvider(s.report);
     a.assist = AssistProvider(s.assist, a.current);
-    a.series = SeriesProvider(s.store, s.assist, s.render, s.renderHost, deps.styles);
+    a.series = SeriesProvider(s.store, s.assist, s.render, s.renderHost, s.files, deps.styles);
     a.samples = SamplesProvider(deps.fetchText, deps.siteBase, a.current);
 
     a._connect();

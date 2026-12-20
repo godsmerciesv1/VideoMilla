@@ -1,5 +1,6 @@
 import type { Env } from '../env';
 import { json } from '../lib/http';
+import { addDisplayPrices } from '../lib/polar_prices';
 
 type ConfigMap = Record<string, unknown>;
 
@@ -49,5 +50,8 @@ export async function handleConfig(env: Env): Promise<Response> {
   const all = await loadConfig(env.DB);
   const out: ConfigMap = { version: all.config_version ?? 0 };
   for (const k of CLIENT_KEYS) if (k in all) out[k] = all[k];
+  // The web packs also carry the price Polar will charge, so the app can show it before the person taps Buy.
+  const base = typeof all.polar_api_base === 'string' ? all.polar_api_base : 'https://api.polar.sh/v1';
+  if ('packs_polar' in out) out.packs_polar = await addDisplayPrices(out.packs_polar, base, env.POLAR_ACCESS_TOKEN);
   return json(out);
 }

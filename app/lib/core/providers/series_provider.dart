@@ -8,6 +8,7 @@ import 'package:videomilla/core/models/character_profile.dart';
 import 'package:videomilla/core/models/project.dart';
 import 'package:videomilla/core/models/render_spec.dart';
 import 'package:videomilla/core/models/series.dart';
+import 'package:videomilla/core/models/sound_choice.dart';
 import 'package:videomilla/core/providers/render_provider.dart';
 import 'package:videomilla/core/services/assist_service.dart';
 import 'package:videomilla/core/services/project_store.dart';
@@ -46,7 +47,7 @@ class SeriesView {
 /// Series: a saved bible plus linked episodes (blueprint F164). Series live on the device. A new episode inherits
 /// the bible, reusing an approved character costs nothing, and finished episodes compile into one video for free.
 class SeriesProvider {
-  SeriesProvider(this._store, this._assist, this._render, this._host, this._style, {String Function()? newId, DateTime Function()? now})
+  SeriesProvider(this._store, this._assist, this._render, this._host, this._files, this._style, {String Function()? newId, DateTime Function()? now})
       : _newId = newId ?? (() => const Uuid().v4()),
         _now = now ?? DateTime.now;
 
@@ -54,6 +55,7 @@ class SeriesProvider {
   final AssistService _assist;
   final RenderService _render;
   final RenderHost _host;
+  final FileService _files;
   final StyleLoader _style;
   final String Function() _newId;
   final DateTime Function() _now;
@@ -223,17 +225,27 @@ class SeriesProvider {
     return false;
   }
 
+  /// The folder name a series' compiled video is kept under.
+  static String compileFolder(String seriesId) => 'series_$seriesId';
+
+  /// Deletes the series and its compiled video. The episodes are separate projects and stay until deleted themselves.
   Future<void> delete(String seriesId) async {
     try {
       await _store.deleteSeries(seriesId);
+      try {
+        await _files.deleteProject(compileFolder(seriesId));
+      } on Object {
+        // Nothing was compiled, or it is already gone.
+      }
       view.value = view.value.copyWith(series: <Series>[for (final s in view.value.series) if (s.id != seriesId) s]);
     } on Object catch (e) {
       view.value = view.value.copyWith(error: AppError.persistence(detail: '$e'));
     }
   }
 
-  /// Joins the episodes into one video on the device, at no cost. Returns the finished video's media reference.
-  Future<String?> compile(String seriesId) async {
+  /// Joins the episodes into one video on the device, at no cost. [sound] is one background sound for the whole video
+  /// (none by default). Returns the finished video's media reference.
+  Future<String?> compile(String seriesId, {SoundChoice? sound}) async {
     if (view.value.busy) return null;
     final s = await _get(seriesId);
     if (s == null) return null;
@@ -251,12 +263,12 @@ class SeriesProvider {
         if (plan.segments.isNotEmpty) plans.add(plan);
       }
       if (plans.isEmpty) throw const AppError.renderFailed(detail: 'no_episodes_to_compile');
-      final spec = joinRenderPlans(plans);
+      final spec = joinRenderPlans(plans, sound: sound);
       await _host.keepAlive();
       hosting = true;
       final result = await _render.render(
         spec,
-        projectId: 'series_${s.id}',
+        projectId: compileFolder(s.id),
         onProgress: (p) => view.value = view.value.copyWith(compileFraction: p.fraction.clamp(0.0, 1.0).toDouble()),
       );
       view.value = view.value.copyWith(busy: false, clearCompile: true, compiledPath: result.path);

@@ -553,6 +553,22 @@ void main() {
       expect(await store.readMeta(PurchaseProvider.baselineKey), '10');
     });
 
+    test('the web pack card shows the price Polar will charge, in the person\'s language', () async {
+      remote.config = const AppConfig(
+        flags: <String, bool>{'purchases_enabled': true},
+        packsPolar: <CreditPack>[
+          CreditPack(productId: 'x160', credits: 160, channel: Channel.polar, priceAmount: 499, priceCurrency: 'usd'),
+          CreditPack(productId: 'x350', credits: 350, channel: Channel.polar),
+        ],
+      );
+      await flags.refresh();
+      final store = await openStore();
+      final p = PurchaseProvider(webCheckout: FakeWebCheckout(), wallet: wallet, flags: flags, store: store, requireSignIn: () async => true);
+      await p.load();
+      expect(p.view.value.packs[0].priceLabelFor('en'), '\$4.99');
+      expect(p.view.value.packs[1].priceLabelFor('en'), isNull);
+    });
+
     test('back from the checkout after a restart: the saved balance shows the credit arrived', () async {
       final web = FakeWebCheckout();
       final store = await openStore();
