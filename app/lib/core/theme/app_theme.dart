@@ -61,3 +61,9 @@ AppTheme buildTheme(Brightness brightness) => AppTheme.build(brightness);
 Duration motionDuration(BuildContext context, Duration normal) {
   return MediaQuery.disableAnimationsOf(context) ? Duration.zero : normal;
 }
+
+/// A hairline: one physical pixel, never thinner than half a logical pixel.
+double hairline(BuildContext context) {
+  final dpr = MediaQuery.devicePixelRatioOf(context);
+  return dpr <= 0 ? 1.0 : (1 / dpr).clamp(0.5, 1.0).toDouble();
+}

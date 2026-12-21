@@ -43,5 +43,14 @@
   "renderNotificationPreparing": "Getting ready",
   "@renderNotificationPreparing": { "description": "Notification text while the video render is starting (Android)." },
   "renderNotificationRendering": "Rendering your video",
-  "@renderNotificationRendering": { "description": "Notification text while the video is being rendered (Android)." }
+  "@renderNotificationRendering": { "description": "Notification text while the video is being rendered (Android)." },
+  "actionBack": "Back",
+  "textCut": "Cut",
+  "textCopy": "Copy",
+  "textPaste": "Paste",
+  "textSelectAll": "Select all",
+  "loadingLabel": "Loading",
+  "codeFieldLabel": "Six-digit code",
+  "@actionBack": { "description": "Label of the back button in the navigation bar." },
+  "@codeFieldLabel": { "description": "Accessibility label of the field where the sign-in code is typed." }
 }

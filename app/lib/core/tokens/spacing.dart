@@ -17,4 +17,13 @@ class AppSpace {
 
   /// Minimum touch target on both axes.
   double get minTarget => 48;
+
+  /// Height of a button or a field row.
+  double get control => 52;
+
+  /// The widest a bottom sheet gets on a wide screen.
+  double get sheetMaxWidth => 560;
+
+  /// The widest the content column gets on a wide screen.
+  double get contentMaxWidth => 960;
 }
