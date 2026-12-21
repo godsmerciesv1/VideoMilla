@@ -741,14 +741,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.1.0"
-  phosphor_flutter:
+  phosphoricons_flutter:
     dependency: "direct main"
     description:
-      name: phosphor_flutter
-      sha256: "8a14f238f28a0b54842c5a4dc20676598dd4811fcba284ed828bd5a262c11fde"
+      name: phosphoricons_flutter
+      sha256: "8ed6ec1a9915500f41abffa02f4fdb813749d178a3cd60b6911275c955199997"
       url: "https://pub.dev"
     source: hosted
-    version: "2.1.0"
+    version: "1.1.0"
   platform:
     dependency: transitive
     description:
