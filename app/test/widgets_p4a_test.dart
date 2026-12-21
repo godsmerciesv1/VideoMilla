@@ -65,7 +65,7 @@ void main() {
 
     testWidgets('disabled and loading buttons ignore taps', (tester) async {
       var taps = 0;
-      await pumpApp(tester, Column(children: <Widget>[PrimaryButton(label: 'Off', onPressed: null), PrimaryButton(label: 'Busy', onPressed: () => taps++, loading: true)]));
+      await pumpApp(tester, Column(children: <Widget>[const PrimaryButton(label: 'Off', onPressed: null), PrimaryButton(label: 'Busy', onPressed: () => taps++, loading: true)]));
       await tester.tap(find.text('Off'));
       expect(find.byType(ButtonSpinner), findsOneWidget);
       await tester.tap(find.byType(ButtonSpinner));
@@ -111,7 +111,7 @@ void main() {
     });
 
     testWidgets('a card without a tap handler is not a button; a card with a child shows the child', (tester) async {
-      await pumpApp(tester, Column(children: <Widget>[const AppCard(label: 'Static', value: '3'), AppCard(label: 'Custom', child: const Text('inside'))]));
+      await pumpApp(tester, const Column(children: <Widget>[AppCard(label: 'Static', value: '3'), AppCard(label: 'Custom', child: Text('inside'))]));
       expect(find.text('inside'), findsOneWidget);
       expect(find.text('Static'), findsOneWidget);
     });
@@ -128,7 +128,7 @@ void main() {
     testWidgets('chips keep their label and tone colours', (tester) async {
       await pumpApp(tester, const AppChip(label: 'Approved', icon: AppIconAlias.check, tone: ChipTone.success));
       expect(find.text('Approved'), findsOneWidget);
-      final c = AppColors.light;
+      const c = AppColors.light;
       expect(AppChip.foreground(c, ChipTone.success), c.success);
       expect(AppChip.foreground(c, ChipTone.neutral), c.textSecondary);
       expect(AppChip.foreground(c, ChipTone.error), c.error);
@@ -430,7 +430,7 @@ void main() {
               SecondaryButton(label: 'Cancel', onPressed: () {}),
               const ErrorState(error: AppError.offline()),
               const SizedBox(height: 300, child: EmptyState(icon: AppIconAlias.create, title: 'Nothing here yet', subtitle: 'Create your first project')),
-              CodeField(autofocus: false),
+              const CodeField(autofocus: false),
               AppTextField(controller: TextEditingController(), hint: 'Hint'),
             ],
           ),
