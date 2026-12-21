@@ -38,6 +38,7 @@ void main() {
       await pumpApp(tester, const AppIcon(AppIconAlias.chevron));
       expect(find.descendant(of: find.byType(AppIcon), matching: find.byType(Transform)), findsNothing);
       await pumpApp(tester, const AppIcon(AppIconAlias.chevron), direction: TextDirection.rtl);
+      // Mirrored exactly once: by the app, or by the glyph itself when it already mirrors, never twice.
       expect(find.descendant(of: find.byType(AppIcon), matching: find.byType(Transform)), findsOneWidget);
     });
 
@@ -264,6 +265,7 @@ void main() {
       await pumpApp(tester, bar());
       final plain = tester.getSize(find.byType(BottomActionBar)).height;
       await pumpApp(tester, bar(), padding: const EdgeInsets.only(bottom: 34));
+      await tester.pumpAndSettle();
       expect(tester.getSize(find.byType(BottomActionBar)).height, plain + 34);
     });
   });

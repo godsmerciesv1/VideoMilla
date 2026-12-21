@@ -6,6 +6,7 @@ import 'package:videomilla/core/tokens/icon_sizes.dart';
 import 'package:videomilla/core/tokens/icons.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_icon.dart';
+import 'package:videomilla/widgets/empty_state.dart' show CenteredScroll;
 import 'package:videomilla/widgets/pressable.dart';
 import 'package:videomilla/widgets/primary_button.dart';
 
@@ -131,6 +132,6 @@ class ErrorState extends StatelessWidget {
       ],
     );
     final padded = Padding(padding: EdgeInsetsDirectional.all(t.space.s32), child: ConstrainedBox(constraints: BoxConstraints(maxWidth: t.space.sheetMaxWidth), child: body));
-    return treatment == Treatment.screen ? Center(child: padded) : padded;
+    return treatment == Treatment.screen ? CenteredScroll(child: padded) : padded;
   }
 }

@@ -19,13 +19,16 @@ class AppIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final data = AppIcons.of(alias);
     final icon = Icon(
-      AppIcons.of(alias),
+      data,
       size: size,
       color: color ?? AppTheme.of(context).colors.textPrimary,
       semanticLabel: semanticLabel,
     );
-    return mirrors(alias, Directionality.of(context)) ? Transform.flip(flipX: true, child: icon) : icon;
+    // A glyph that already mirrors itself in right-to-left (`matchTextDirection`) must not be flipped a second time.
+    final flip = mirrors(alias, Directionality.of(context)) && !data.matchTextDirection;
+    return flip ? Transform.flip(flipX: true, child: icon) : icon;
   }
 }
 
