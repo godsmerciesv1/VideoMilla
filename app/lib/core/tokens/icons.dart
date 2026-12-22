@@ -28,6 +28,11 @@ enum AppIconAlias {
   offline,
   animate,
   pan,
+  clock,
+  copy,
+  music,
+  pause,
+  upload,
 }
 
 /// The only file that imports the icon package. Every glyph is Phosphor Bold.
@@ -84,6 +89,16 @@ abstract final class AppIcons {
         return PhosphorIconsBold.filmStrip;
       case AppIconAlias.pan:
         return PhosphorIconsBold.arrowsOutLineHorizontal;
+      case AppIconAlias.clock:
+        return PhosphorIconsBold.clock;
+      case AppIconAlias.copy:
+        return PhosphorIconsBold.copy;
+      case AppIconAlias.music:
+        return PhosphorIconsBold.musicNotes;
+      case AppIconAlias.pause:
+        return PhosphorIconsBold.pause;
+      case AppIconAlias.upload:
+        return PhosphorIconsBold.uploadSimple;
     }
   }
 

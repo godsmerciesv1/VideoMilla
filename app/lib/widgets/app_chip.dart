@@ -8,11 +8,14 @@ enum ChipTone { neutral, accent, success, warning, error }
 
 /// A small labelled pill for status and metadata (blueprint F170). Status is never colour alone: pass an icon.
 class AppChip extends StatelessWidget {
-  const AppChip({super.key, required this.label, this.icon, this.tone = ChipTone.neutral});
+  const AppChip({super.key, required this.label, this.icon, this.tone = ChipTone.neutral, this.color});
 
   final String label;
   final AppIconAlias? icon;
   final ChipTone tone;
+
+  /// Draws the chip in this colour instead of the tone's (the status colours).
+  final Color? color;
 
   static const double _tintAlpha = 0.12;
   static const double _iconSize = 14;
@@ -35,8 +38,8 @@ class AppChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppTheme.of(context);
-    final fg = foreground(t.colors, tone);
-    final bg = tone == ChipTone.neutral ? t.colors.bgTertiary : Color.alphaBlend(fg.withValues(alpha: _tintAlpha), t.colors.bgSecondary);
+    final fg = color ?? foreground(t.colors, tone);
+    final bg = (tone == ChipTone.neutral && color == null) ? t.colors.bgTertiary : Color.alphaBlend(fg.withValues(alpha: _tintAlpha), t.colors.bgSecondary);
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: t.space.s8 + t.space.s2, vertical: t.space.s4),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(t.radii.chip)),

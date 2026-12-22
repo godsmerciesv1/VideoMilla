@@ -455,7 +455,7 @@ void main() {
 
     test('no raw colours, font sizes, left or right insets, or Material and Cupertino', () {
       final banned = <String, RegExp>{
-        'raw colour': RegExp(r'Color\(0x|Colors\.'),
+        'raw colour': RegExp(r'Color\(0x|(?<![A-Za-z])Colors\.'),
         'raw font size': RegExp(r'fontSize:'),
         'left or right inset': RegExp(r'EdgeInsets\.(only|fromLTRB)|Alignment\.(centerLeft|centerRight|topLeft|topRight|bottomLeft|bottomRight)|Positioned\((left|right):'),
         'Material or Cupertino': RegExp(r'package:flutter/(material|cupertino)\.dart'),

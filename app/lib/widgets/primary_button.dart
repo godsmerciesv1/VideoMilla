@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/core/tokens/icons.dart';
 import 'package:videomilla/widgets/app_icon.dart';
+import 'package:videomilla/widgets/loading_indicator.dart';
 import 'package:videomilla/widgets/pressable.dart';
 
 enum ButtonTone { accent, destructive }
@@ -103,63 +104,12 @@ class _ButtonBase extends StatelessWidget {
   }
 }
 
-/// The small spinner inside a loading button. It stands still when Reduce Motion is on.
-class ButtonSpinner extends StatefulWidget {
+/// The small spinner inside a loading button.
+class ButtonSpinner extends StatelessWidget {
   const ButtonSpinner({super.key, required this.color});
 
   final Color color;
 
   @override
-  State<ButtonSpinner> createState() => _ButtonSpinnerState();
-}
-
-class _ButtonSpinnerState extends State<ButtonSpinner> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppTheme.of(context);
-    final size = t.space.s24;
-    return Semantics(
-      liveRegion: true,
-      child: SizedBox(width: size, height: size, child: RotationTransition(turns: _c, child: CustomPaint(painter: _ArcPainter(widget.color, t.space.s2 + t.space.s2 / 2)))),
-    );
-  }
-}
-
-class _ArcPainter extends CustomPainter {
-  _ArcPainter(this.color, this.stroke);
-
-  final Color color;
-  final double stroke;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(rect.deflate(stroke / 2), 0, 4.2, false, paint);
-  }
-
-  @override
-  bool shouldRepaint(_ArcPainter old) => old.color != color || old.stroke != stroke;
+  Widget build(BuildContext context) => AppSpinner(color: color);
 }

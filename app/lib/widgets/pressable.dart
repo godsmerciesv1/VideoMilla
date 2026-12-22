@@ -30,6 +30,8 @@ class Pressable extends StatefulWidget {
     this.style = PressStyle.opacity,
     this.focusRadius = 16,
     this.constrain = true,
+    this.toggled,
+    this.selected,
   });
 
   final Widget Function(BuildContext context, bool pressed) builder;
@@ -44,6 +46,12 @@ class Pressable extends StatefulWidget {
 
   /// Apply the 48 by 48 minimum target. Turn off only inside something that already is one.
   final bool constrain;
+
+  /// Makes it a switch for screen readers (on or off) instead of a button.
+  final bool? toggled;
+
+  /// Marks it as the chosen one of a group (a segment).
+  final bool? selected;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -85,7 +93,9 @@ class _PressableState extends State<Pressable> {
     );
     return Semantics(
       container: true,
-      button: true,
+      button: widget.toggled == null,
+      toggled: widget.toggled,
+      selected: widget.selected,
       enabled: _enabled,
       label: widget.label,
       onTap: widget.onTap,
