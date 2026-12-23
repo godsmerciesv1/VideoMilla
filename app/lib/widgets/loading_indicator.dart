@@ -127,6 +127,8 @@ class _AppProgressBarState extends State<AppProgressBar> with SingleTickerProvid
         child: ClipRRect(
           borderRadius: radius,
           child: Container(
+            // The track always spans the width it is given, whatever the progress; it needs a bounded width.
+            width: double.infinity,
             height: _height,
             color: t.colors.bgTertiary,
             child: v != null
