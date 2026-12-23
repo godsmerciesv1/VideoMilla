@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -266,8 +265,8 @@ void main() {
       final data = tester.getSemantics(find.bySemanticsLabel('Animated shots'));
       expect(data.value, contains('7 of 10'));
       expect(data.value, contains('Far more than recommended'));
-      tester.semantics.increase(find.bySemanticsLabel('Animated shots'));
-      tester.semantics.decrease(find.bySemanticsLabel('Animated shots'));
+      tester.semantics.increase(find.semantics.byLabel('Animated shots'));
+      tester.semantics.decrease(find.semantics.byLabel('Animated shots'));
       await tester.pump();
       expect(seen, <int>[8, 7]);
       handle.dispose();
@@ -474,7 +473,7 @@ void main() {
       await tester.tapAt(Offset(r.left + r.width * 0.5, r.center.dy));
       await tester.pump();
       expect(player.log.last, 'seek 10000');
-      tester.semantics.increase(find.bySemanticsLabel('Video position'));
+      tester.semantics.increase(find.semantics.byLabel('Video position'));
       await tester.pump();
       expect(player.log.last, 'seek 10000');
       handle.dispose();

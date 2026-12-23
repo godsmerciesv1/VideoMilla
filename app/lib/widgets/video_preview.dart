@@ -6,8 +6,8 @@ import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/utils/formatters.dart';
 import 'package:videomilla/widgets/app_icon.dart';
 import 'package:videomilla/widgets/loading_indicator.dart';
-import 'package:videomilla/widgets/preview_player.dart';
 import 'package:videomilla/widgets/pressable.dart';
+import 'package:videomilla/widgets/preview_player.dart';
 
 /// Plays a video with play and pause, a scrub bar and the time (blueprint F189). An optional [caption] is shown over
 /// the picture the way the burned-in captions will look. [uri] is a `file:` address on Android and a `blob:` address
