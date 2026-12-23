@@ -115,7 +115,7 @@ class _VideoPreviewState extends State<VideoPreview> {
                 SizedBox(width: t.space.s8),
                 Text(formatDuration(s.position), style: t.text.footnote),
                 SizedBox(width: t.space.s8),
-                Expanded(child: _Scrubber(fraction: fraction, label: l.previewPosition, valueText: formatDuration(s.position), enabled: s.initialized, onSeek: (f) => _player.seekTo(Duration(milliseconds: (f * total).round())), onSkip: (d) => _player.seekTo(_clamp(s.position + d, s.duration)))),
+                Expanded(child: _Scrubber(fraction: fraction, label: l.previewPosition, valueText: formatDuration(s.position), increasedText: formatDuration(_clamp(s.position + _skip, s.duration)), decreasedText: formatDuration(_clamp(s.position - _skip, s.duration)), enabled: s.initialized, onSeek: (f) => _player.seekTo(Duration(milliseconds: (f * total).round())), onSkip: (d) => _player.seekTo(_clamp(s.position + d, s.duration)))),
                 SizedBox(width: t.space.s8),
                 Text(formatDuration(s.duration), style: t.text.footnote),
               ],
@@ -133,11 +133,13 @@ class _VideoPreviewState extends State<VideoPreview> {
 }
 
 class _Scrubber extends StatelessWidget {
-  const _Scrubber({required this.fraction, required this.label, required this.valueText, required this.enabled, required this.onSeek, required this.onSkip});
+  const _Scrubber({required this.fraction, required this.label, required this.valueText, required this.increasedText, required this.decreasedText, required this.enabled, required this.onSeek, required this.onSkip});
 
   final double fraction;
   final String label;
   final String valueText;
+  final String increasedText;
+  final String decreasedText;
   final bool enabled;
   final ValueChanged<double> onSeek;
   final ValueChanged<Duration> onSkip;
@@ -150,6 +152,8 @@ class _Scrubber extends StatelessWidget {
       slider: true,
       label: label,
       value: valueText,
+      increasedValue: increasedText,
+      decreasedValue: decreasedText,
       onIncrease: enabled ? () => onSkip(_VideoPreviewState.skip) : null,
       onDecrease: enabled ? () => onSkip(-_VideoPreviewState.skip) : null,
       child: ExcludeSemantics(

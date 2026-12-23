@@ -136,8 +136,10 @@ class _RedoButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppTheme.of(context);
     return Semantics(
+      container: true,
       button: true,
       label: label,
+      onTap: onTap,
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,

@@ -242,11 +242,10 @@ void main() {
       final seen = <int>[];
       await pumpApp(tester, Center(child: host(seen.add, start: 5, pageStep: 3)));
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-      await tester.sendKeyEvent(LogicalKeyboardKey.pageUp);
-      await tester.sendKeyEvent(LogicalKeyboardKey.home);
-      await tester.sendKeyEvent(LogicalKeyboardKey.end);
+      for (final key in <LogicalKeyboardKey>[LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.pageUp, LogicalKeyboardKey.home, LogicalKeyboardKey.end]) {
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+      }
       expect(seen, <int>[6, 5, 8, 0, 10]);
     });
 
@@ -266,6 +265,7 @@ void main() {
       expect(data.value, contains('7 of 10'));
       expect(data.value, contains('Far more than recommended'));
       tester.semantics.increase(find.semantics.byLabel('Animated shots'));
+      await tester.pump();
       tester.semantics.decrease(find.semantics.byLabel('Animated shots'));
       await tester.pump();
       expect(seen, <int>[8, 7]);
@@ -470,12 +470,16 @@ void main() {
       await tester.pump();
       final bar = find.byType(AppProgressBar);
       final r = tester.getRect(bar);
-      await tester.tapAt(Offset(r.left + r.width * 0.5, r.center.dy));
+      await tester.tapAt(Offset(r.left + r.width * 0.75, r.center.dy));
       await tester.pump();
-      expect(player.log.last, 'seek 10000');
+      expect(player.log.last, 'seek 15000');
+      // The fake stays at 5 s, so a skip of 5 s forward lands on 10 s and back on 0 s.
       tester.semantics.increase(find.semantics.byLabel('Video position'));
       await tester.pump();
       expect(player.log.last, 'seek 10000');
+      tester.semantics.decrease(find.semantics.byLabel('Video position'));
+      await tester.pump();
+      expect(player.log.last, 'seek 0');
       handle.dispose();
     });
 
@@ -633,7 +637,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Loop'), findsOneWidget);
       expect(provider.choice.isNone, isTrue);
-      expect(find.textContaining("You're offline"), findsOneWidget);
+      // The error shows in the sheet and in the picker behind it, both reading the same provider.
+      expect(find.textContaining("You're offline"), findsWidgets);
     });
   });
 
