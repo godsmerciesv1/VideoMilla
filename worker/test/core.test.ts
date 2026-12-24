@@ -249,6 +249,10 @@ describe('rate limiter', () => {
   });
 
   it('starts a new window when the old one ends', async () => {
+    // The window is one clock second. Start early in a second, so the two quick calls below cannot straddle a
+    // second boundary (which would correctly start a new window and make this test fail by chance).
+    const into = Date.now() % 1000;
+    if (into > 600) await new Promise((r) => setTimeout(r, 1000 - into + 20));
     await hit(env.DB, 'rl:d', 1, 1);
     expect((await hit(env.DB, 'rl:d', 1, 1)).allowed).toBe(false);
     await new Promise((r) => setTimeout(r, 2100));
