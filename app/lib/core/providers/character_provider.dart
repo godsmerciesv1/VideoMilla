@@ -207,6 +207,7 @@ class CharacterProvider {
     final c = byId(id);
     if (c == null) return false;
     if (ageBand != null && !_allowed(ageBand)) return false;
+    if (ageBand != null && ageBand.isMinor && c.templateId == selfTemplateId) return false;
     final looks = (ageBand != null && ageBand != c.ageBand) ||
         (build != null && build != c.build) ||
         (hair != null && hair != c.hair) ||
@@ -347,7 +348,15 @@ class CharacterProvider {
       final b = await _store.readMedia(r);
       if (b != null) refs.add(b);
     }
-    if (index > 0 && profile.portraitPaths.isNotEmpty && profile.portraitPaths[0].isNotEmpty) {
+    if (profile.templateId == selfTemplateId) {
+      // The photo is never kept, so a redone Cartoon Me portrait follows the other cartoon portraits.
+      for (var i = 0; i < profile.portraitPaths.length && refs.length < 4; i++) {
+        final p = profile.portraitPaths[i];
+        if (i == index || p.isEmpty) continue;
+        final b = await _store.readMedia(p);
+        if (b != null) refs.add(b);
+      }
+    } else if (index > 0 && profile.portraitPaths.isNotEmpty && profile.portraitPaths[0].isNotEmpty) {
       final first = await _store.readMedia(profile.portraitPaths[0]); // later portraits follow the first one
       if (first != null) refs.add(first);
     }
@@ -375,6 +384,57 @@ class CharacterProvider {
       await _store.saveCharacters(projectId, updated);
       if (_projectId == projectId) view.value = view.value.copyWith(characters: updated);
     });
+  }
+
+  // ---- Cartoon Me ----
+
+  static const String selfTemplateId = 'self';
+  int _selfAttempt = 0;
+
+  /// Makes the four Cartoon Me portraits from one prepared photo (blueprint Section 55). The photo is only held in
+  /// memory: it is not queued, not stored, and not reachable after this returns. Portraits that succeed are kept;
+  /// pass [characterId] to make only the missing ones. Returns the character, or null when nothing was made.
+  Future<CharacterProfile?> makeSelfSheet(Uint8List photo, {required String name, String? characterId, void Function(int done)? onProgress}) async {
+    final project = _current.project;
+    if (project == null || !project.styleId.isCartoon) return null;
+    var c = characterId == null ? null : byId(characterId);
+    if (c == null) {
+      if (view.value.characters.length >= AppConstants.maxCharacters) return null;
+      final raw = _newId();
+      c = CharacterProfile(id: 'c${raw.length > 8 ? raw.substring(0, 8) : raw}', name: name, ageBand: AgeBand.adult, templateId: selfTemplateId);
+    }
+    final paths = <String>[for (var i = 0; i < portraitCount; i++) i < c.portraitPaths.length ? c.portraitPaths[i] : ''];
+    view.value = view.value.copyWith(clearError: true);
+    _selfAttempt++;
+    final session = _newId().replaceAll(RegExp('[^A-Za-z0-9]'), '');
+    final tag = '${session.length > 8 ? session.substring(0, 8) : session}$_selfAttempt';
+    for (var i = 0; i < portraitCount; i++) {
+      if (paths[i].isNotEmpty) continue;
+      try {
+        final bytes = await _images.generate(ImageRequest(
+          prompt: portraitPrompts[i],
+          styleId: project.styleId,
+          width: 448,
+          height: 448,
+          key: '${project.id}:${c.id}-p$i:self:$tag',
+          projectId: project.id,
+          kind: JobKind.portrait,
+          characters: <CharacterProfile>[c],
+          references: <Uint8List>[photo],
+          selfMode: true,
+        ));
+        paths[i] = await _store.putMedia(project.id, 'portrait_${c.id}_$i.jpg', bytes);
+        onProgress?.call(paths.where((p) => p.isNotEmpty).length);
+      } on AppError catch (e) {
+        view.value = view.value.copyWith(error: e);
+        break; // a refusal or a limit applies to the rest too
+      }
+    }
+    if (paths.every((p) => p.isEmpty)) return null;
+    final made = c.copyWith(portraitPaths: paths, approved: false);
+    final list = view.value.characters;
+    await _lock.run(() => _save(list.any((x) => x.id == made.id) ? <CharacterProfile>[for (final x in list) x.id == made.id ? made : x] : <CharacterProfile>[...list, made]));
+    return made;
   }
 
   void _onJobs(List<GenerationJob> jobs) {

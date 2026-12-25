@@ -136,6 +136,14 @@ class FakeReferral implements ReferralService {
 }
 
 class FakeAuth implements AuthService {
+  bool attested = false;
+
+  @override
+  Future<void> attestAdult() async {
+    _check();
+    attested = true;
+  }
+
   AccountState current = const AccountState.anonymous();
   final List<String> emails = <String>[];
   final List<String> codes = <String>[];

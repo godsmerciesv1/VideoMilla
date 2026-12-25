@@ -46,4 +46,7 @@ abstract interface class AuthService {
   Future<List<SignedInDevice>> devices();
 
   Future<void> removeDevice(String id);
+
+  /// Cartoon Me: records "this is my own face and I am 18 or older" on the account.
+  Future<void> attestAdult();
 }

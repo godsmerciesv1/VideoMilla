@@ -48,6 +48,45 @@ void main() {
 
   setUp(() => setUpProject());
 
+  group('Cartoon Me', () {
+    final photo = Uint8List.fromList(<int>[9, 9, 9]);
+
+    test('four self-mode portraits from the one photo, which is not stored', () async {
+      final c = (await chars.makeSelfSheet(photo, name: 'Me'))!;
+      expect(CharacterProvider.hasSheet(c), isTrue);
+      expect(images.requests, hasLength(4));
+      expect(images.requests.every((r) => r.selfMode && r.references.single == photo), isTrue);
+      expect(images.requests.map((r) => r.key).toSet(), hasLength(4));
+      expect(c.approved, isFalse);
+      expect(await chars.update(c.id, ageBand: AgeBand.child), isFalse);
+    });
+
+    test('a refusal makes nothing', () async {
+      images.failWith = const AppError.moderation(detail: 'selfie_minor');
+      expect(await chars.makeSelfSheet(photo, name: 'Me'), isNull);
+      expect(images.requests, hasLength(1));
+      expect(chars.view.value.error?.detail, 'selfie_minor');
+      expect(chars.view.value.characters, isEmpty);
+    });
+
+    test('not offered outside the cartoon styles', () async {
+      await setUpProject(style: StyleId.cinematic);
+      expect(await chars.makeSelfSheet(photo, name: 'Me'), isNull);
+      expect(images.requests, isEmpty);
+    });
+  });
+
+  test('a reference is not even read when the person chooses Stop', () async {
+    var prepared = 0;
+    final refs = ReferenceProvider(store, images, (b) async {
+      prepared++;
+      return b;
+    });
+    expect(await refs.add(Uint8List(3), projectId: 'p1', confirmRights: () async => false), ReferenceOutcome.declined);
+    expect(prepared, 0);
+    expect(refs.view.value.refs, isEmpty);
+  });
+
   group('templates', () {
     test('bad entries are skipped and the fields are read', () {
       final t = parseTemplates(templatesJson);
@@ -212,33 +251,33 @@ void main() {
     });
 
     test('a clean picture is kept', () async {
-      expect(await refs.add(raw, projectId: 'p1'), ReferenceOutcome.added);
+      expect(await refs.add(raw, projectId: 'p1', confirmRights: () async => true), ReferenceOutcome.added);
       expect(refs.view.value.refs.single, 'p1/ref_id0.jpg');
       expect(await store.readMedia(refs.view.value.refs.single), <int>[1, 2, 3]);
     });
 
     test('at most four', () async {
       for (var i = 0; i < 4; i++) {
-        await refs.add(raw, projectId: 'p1');
+        await refs.add(raw, projectId: 'p1', confirmRights: () async => true);
       }
-      expect(await refs.add(raw, projectId: 'p1'), ReferenceOutcome.full);
+      expect(await refs.add(raw, projectId: 'p1', confirmRights: () async => true), ReferenceOutcome.full);
       expect(refs.view.value.refs, hasLength(4));
     });
 
     test('a face, a refusal, a failed check and a bad file are all thrown away', () async {
       images.verdict = const ReferenceVerdict(face: true, ok: false);
-      expect(await refs.add(raw, projectId: 'p1'), ReferenceOutcome.faceFound);
+      expect(await refs.add(raw, projectId: 'p1', confirmRights: () async => true), ReferenceOutcome.faceFound);
       images.verdict = const ReferenceVerdict(face: false, ok: false);
-      expect(await refs.add(raw, projectId: 'p1'), ReferenceOutcome.notAllowed);
+      expect(await refs.add(raw, projectId: 'p1', confirmRights: () async => true), ReferenceOutcome.notAllowed);
       images.checkFails = true;
-      expect(await refs.add(raw, projectId: 'p1'), ReferenceOutcome.checkFailed);
+      expect(await refs.add(raw, projectId: 'p1', confirmRights: () async => true), ReferenceOutcome.checkFailed);
       final bad = ReferenceProvider(store, images, (b) async => throw const FormatException('x'));
-      expect(await bad.add(raw, projectId: 'p1'), ReferenceOutcome.notAnImage);
+      expect(await bad.add(raw, projectId: 'p1', confirmRights: () async => true), ReferenceOutcome.notAnImage);
       expect(refs.view.value.refs, isEmpty);
     });
 
     test('removing one deletes its file', () async {
-      await refs.add(raw, projectId: 'p1');
+      await refs.add(raw, projectId: 'p1', confirmRights: () async => true);
       final ref = refs.view.value.refs.single;
       await refs.remove(ref);
       expect(refs.view.value.refs, isEmpty);

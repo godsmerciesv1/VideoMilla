@@ -87,6 +87,11 @@ class AuthAdapter implements AuthService {
   }
 
   @override
+  Future<void> attestAdult() async {
+    await _client.postJson('/me/attest-adult', <String, dynamic>{'confirm': true}, retries: 0);
+  }
+
+  @override
   Future<void> removeDevice(String id) async {
     await _client.postJson('/me/devices/remove', <String, dynamic>{'device_id': id}, retries: 0);
   }

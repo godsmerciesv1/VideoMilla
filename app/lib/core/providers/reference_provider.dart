@@ -12,6 +12,9 @@ typedef ReferencePreparer = Future<Uint8List> Function(Uint8List raw);
 enum ReferenceOutcome {
   added,
 
+  /// The person chose Stop on the rights warning.
+  declined,
+
   /// Already four references.
   full,
 
@@ -58,8 +61,11 @@ class ReferenceProvider {
   /// Starts from references that are already saved (for example a character's).
   void load(List<String> refs) => view.value = ReferenceView(refs: List<String>.of(refs).take(maxReferences).toList());
 
-  Future<ReferenceOutcome> add(Uint8List raw, {required String projectId}) async {
+  /// [confirmRights] shows the rights and impersonation warning (decision D-229). It runs every time, before the
+  /// picture is read or sent anywhere.
+  Future<ReferenceOutcome> add(Uint8List raw, {required String projectId, required Future<bool> Function() confirmRights}) async {
     if (view.value.refs.length >= maxReferences) return _finish(ReferenceOutcome.full);
+    if (!await confirmRights()) return _finish(ReferenceOutcome.declined);
     view.value = view.value.copyWith(busy: true, clearLast: true);
     final Uint8List prepared;
     try {

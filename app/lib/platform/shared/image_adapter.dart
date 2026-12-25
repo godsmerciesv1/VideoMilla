@@ -55,6 +55,6 @@ class ImageAdapter implements ImageService {
       timeout: WorkerTimeouts.standard,
       retries: 1,
     );
-    return ReferenceVerdict(face: readBool(json['face']), ok: readBool(json['ok']), faceCount: readIntOrNull(json['face_count']));
+    return ReferenceVerdict(face: readBool(json['face']), ok: readBool(json['ok']), faceCount: readIntOrNull(json['face_count']), reason: json['reason'] as String?);
   }
 }

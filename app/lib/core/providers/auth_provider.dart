@@ -221,6 +221,20 @@ class AuthProvider {
     }
   }
 
+  /// Cartoon Me consent. True once the server has recorded it.
+  Future<bool> attestAdult() async {
+    try {
+      await _service.attestAdult();
+      view.value = view.value.copyWith(account: view.value.account.copyWith(cartoonMeAttested: true));
+      return true;
+    } on AppError catch (e) {
+      view.value = view.value.copyWith(error: e);
+    } on Object catch (e) {
+      view.value = view.value.copyWith(error: AppError.offline(detail: '$e'));
+    }
+    return false;
+  }
+
   Future<bool> removeDevice(String id) async {
     try {
       await _service.removeDevice(id);

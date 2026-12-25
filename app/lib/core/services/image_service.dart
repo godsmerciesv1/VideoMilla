@@ -45,7 +45,7 @@ class ImageRequest {
 /// Result of the reference-picture check.
 @immutable
 class ReferenceVerdict {
-  const ReferenceVerdict({required this.face, required this.ok, this.faceCount});
+  const ReferenceVerdict({required this.face, required this.ok, this.faceCount, this.reason});
 
   /// A human face was found.
   final bool face;
@@ -53,6 +53,9 @@ class ReferenceVerdict {
   /// The picture may be used (for a normal reference: no face; for Cartoon Me: exactly one face).
   final bool ok;
   final int? faceCount;
+
+  /// Why the picture was refused (`no_face`, `many_faces`, `minor`, `explicit`, `face`), or null.
+  final String? reason;
 }
 
 /// Pictures and reference checks, over the Worker (`POST /image`, `POST /reference/check`).
