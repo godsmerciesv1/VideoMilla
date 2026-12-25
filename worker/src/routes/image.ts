@@ -1,14 +1,15 @@
 import type { Env } from '../env';
 import type { Auth } from '../lib/auth';
+import { checkSelfie, releaseSelfPortrait, requireAttested, takeSelfPortrait } from '../lib/cartoon_me';
 import { releaseDaily, takeDaily } from '../lib/free_counter';
 import { HttpError, json } from '../lib/http';
 import { isValidKey } from '../lib/idempotency';
 import { runPaid } from '../lib/job';
 import { moderateAll } from '../lib/moderation';
 import { composeImagePrompt, type PromptCharacter } from '../lib/prompts';
-import { b64ToBytes, pickImageModels, spendCaps } from '../lib/provider_router';
+import { b64ToBytes, bytesToB64, pickImageModels, spendCaps } from '../lib/provider_router';
 import { releaseSpend, reserveSpend } from '../lib/spend_cap';
-import { allowedStyles, isAgeBand, isStyleId, styleVerdict, type StyleId } from '../lib/style_rules';
+import { allowedStyles, isAgeBand, isCartoon, isStyleId, styleVerdict, type StyleId } from '../lib/style_rules';
 import { creditCosts, fairUseFor } from '../lib/wallet_info';
 
 /** Expected spend for a 720p klein 4B picture (about 150 neurons), in millionths of a dollar. Generous. */
@@ -103,7 +104,7 @@ async function renderOnce(env: Env, model: string, prompt: string, w: number, h:
  * final prompt (no text in the picture; Realistic Scenes never shows people). Order: validate, children-and-styles
  * rule, moderate, then the paid job. A picture costs 1 credit and is refunded if it fails; the picture provider's
  * own safety filter refusing a request is a plain "output flagged" with nothing charged (decision D-106).
- * Reference pictures are held only in memory; nothing is stored. Cartoon Me's own-face mode arrives with accounts.
+ * Reference pictures are held only in memory; nothing is stored. `self_mode` is Cartoon Me (Section 55).
  */
 export async function handleImage(req: Request, env: Env, auth: Auth): Promise<Response> {
   const key = req.headers.get('X-Idempotency-Key') ?? '';
@@ -118,7 +119,6 @@ export async function handleImage(req: Request, env: Env, auth: Auth): Promise<R
   if (aspect !== '9:16' && aspect !== '16:9') throw new HttpError(400, 'invalid_aspect');
   const visual = short(meta.visual, 600);
   if (!visual) throw new HttpError(400, 'invalid_visual');
-  if (meta.self_mode) throw new HttpError(400, 'self_mode_unavailable');
   if (typeof meta.project_id !== 'string' || !PROJECT_ID.test(meta.project_id)) throw new HttpError(400, 'invalid_project');
   const projectId = meta.project_id;
   const language = typeof meta.language === 'string' && /^[a-z]{2,3}(_[A-Za-z]{2,4})?$/.test(meta.language) ? meta.language : 'en';
@@ -132,6 +132,19 @@ export async function handleImage(req: Request, env: Env, auth: Auth): Promise<R
   if (refs.length > MAX_REFS) throw new HttpError(400, 'too_many_references');
   for (const r of refs) if (r.length > MAX_REF_BYTES || !imageMime(r)) throw new HttpError(400, 'invalid_reference');
 
+  // Cartoon Me: a cartoon-style portrait of the signed-in adult from one photo. The photo is checked here
+  // too, so a changed app cannot skip the check.
+  let selfAccount: string | null = null;
+  if (meta.self_mode === true) {
+    const account = await requireAttested(env, auth);
+    if (!isCartoon(style) || kind !== 'portrait' || ages[0] === 'child' || ages[0] === 'teen') throw new HttpError(400, 'style_not_allowed');
+    const photo = refs[0];
+    if (refs.length !== 1 || !photo) throw new HttpError(400, 'invalid_reference');
+    const reason = await checkSelfie(env, bytesToB64(photo), imageMime(photo)!);
+    if (reason) throw new HttpError(422, `selfie_${reason}`);
+    selfAccount = account.id;
+  }
+
   const moderated = [visual, ...characters.map((c) => [c.name, c.outfit, c.signature, c.hair].filter(Boolean).join(' '))].join('\n');
   if (!(await moderateAll(env, { script: moderated, language })).allowed) throw new HttpError(422, 'moderation_blocked');
 
@@ -139,6 +152,7 @@ export async function handleImage(req: Request, env: Env, auth: Auth): Promise<R
   const cost = kind === 'portrait' ? (costs.portrait ?? 1) : (costs.picture ?? 1);
   const [w, h] = kind === 'portrait' ? [448, 448] : aspect === '9:16' ? [720, 1280] : [1280, 720];
   let dailyTaken = false;
+  let selfTaken = false;
 
   return runPaid(
     env,
@@ -159,14 +173,23 @@ export async function handleImage(req: Request, env: Env, auth: Auth): Promise<R
           }
           dailyTaken = true;
         }
+        if (selfAccount) {
+          if (!(await takeSelfPortrait(env.DB, selfAccount))) {
+            if (dailyTaken) await releaseDaily(env.DB, 'pic', auth.walletId);
+            dailyTaken = false;
+            throw new HttpError(429, 'cartoon_me_limit');
+          }
+          selfTaken = true;
+        }
         return cost;
       },
       undo: async () => {
         if (dailyTaken) await releaseDaily(env.DB, 'pic', auth.walletId);
+        if (selfTaken && selfAccount) await releaseSelfPortrait(env.DB, selfAccount);
       },
     },
     async (charged) => {
-      const prompt = composeImagePrompt({ style, visual, characters, kind });
+      const prompt = composeImagePrompt({ style, visual, characters, kind, selfMode: selfAccount !== null });
       const { primary, fallback } = await pickImageModels(env.DB);
       let result: { b64: string; mime: string };
       try {

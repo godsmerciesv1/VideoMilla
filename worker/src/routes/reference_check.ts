@@ -1,6 +1,7 @@
 import type { Env } from '../env';
 import type { Auth } from '../lib/auth';
 import { aiText, firstJsonObject } from '../lib/ai_text';
+import { checkSelfie, requireAttested } from '../lib/cartoon_me';
 import { b64ToBytes, pickVisionModels } from '../lib/provider_router';
 import { cfg } from './config';
 import { HttpError, json, readJson } from '../lib/http';
@@ -50,14 +51,15 @@ export function readVerdict(result: unknown): Verdict | null {
  * or realistic human face, or explicit content; stylised and cartoon faces are accepted (the app shows its
  * impersonation warning for those). Fails closed: if no vision model gives a readable answer the picture is
  * not accepted. By default both vision models check and either can reject (`models.vision_mode`: `both` or `first`). The picture is held only in memory for this request and never stored.
- * Cartoon Me's own-face mode is not accepted here yet; it arrives with the accounts batch.
+ * `mode: self` is Cartoon Me (Section 55): exactly one adult face, and only for a signed-in, attested account.
  */
 export async function handleReferenceCheck(req: Request, env: Env, auth: Auth): Promise<Response> {
   const limited = await hit(env.DB, `refcheck:${auth.walletId}`, CHECKS_PER_HOUR, 3600);
   if (!limited.allowed) throw new HttpError(429, 'rate_limited');
 
   const body = await readJson<{ image?: unknown; mode?: unknown }>(req, MAX_BODY_BYTES);
-  if (body.mode !== undefined && body.mode !== 'reference') throw new HttpError(400, 'invalid_mode');
+  const self = body.mode === 'self';
+  if (body.mode !== undefined && body.mode !== 'reference' && !self) throw new HttpError(400, 'invalid_mode');
   if (typeof body.image !== 'string' || body.image.length < 16) throw new HttpError(400, 'invalid_image');
   let bytes: Uint8Array;
   try {
@@ -67,6 +69,11 @@ export async function handleReferenceCheck(req: Request, env: Env, auth: Auth): 
   }
   const mime = mimeOf(bytes);
   if (!mime) throw new HttpError(400, 'invalid_image');
+  if (self) {
+    await requireAttested(env, auth);
+    const reason = await checkSelfie(env, body.image, mime);
+    return json({ ok: reason === null, face: reason !== 'no_face', reason });
+  }
   const url = `data:${mime};base64,${body.image}`;
 
   const ai = env.AI as unknown as Runner;

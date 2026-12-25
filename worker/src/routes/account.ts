@@ -1,6 +1,7 @@
 import type { Env } from '../env';
 import type { Auth } from '../lib/auth';
 import { accountByWallet, deleteAccount, deleteAnonymousWallet, removeDevice, signOut } from '../lib/accounts';
+import { requireCartoonMeAccount } from '../lib/cartoon_me';
 import { HttpError, json, readJson } from '../lib/http';
 import { hit } from '../lib/rate_limit';
 import { referralSummary } from '../lib/referrals';
@@ -23,6 +24,15 @@ export async function handleMe(env: Env, auth: Auth): Promise<Response> {
     devices: devices?.n ?? 0,
     cartoon_me_attested: account?.adult_attested_at != null,
   });
+}
+
+/** `POST /v1/me/attest-adult`: "This is my own face and I am 18 or older". Stores only the time, on the account. */
+export async function handleAttestAdult(req: Request, env: Env, auth: Auth): Promise<Response> {
+  const account = await requireCartoonMeAccount(env, auth);
+  const body = await readJson<{ confirm?: unknown }>(req, 256);
+  if (body.confirm !== true) throw new HttpError(400, 'confirmation_required');
+  await env.DB.prepare('UPDATE accounts SET adult_attested_at = COALESCE(adult_attested_at, ?) WHERE id = ?').bind(Math.floor(Date.now() / 1000), account.id).run();
+  return json({ attested: true });
 }
 
 /** Most ledger rows an export lists, newest first. */

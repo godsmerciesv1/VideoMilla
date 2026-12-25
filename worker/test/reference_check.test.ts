@@ -108,7 +108,7 @@ describe('POST /v1/reference/check', () => {
     expect((await check(a, h, {})).status).toBe(400);
     expect((await check(a, h, { image: 'short' })).status).toBe(400);
     expect((await check(a, h, { image: btoa('this is plain text, not a picture at all') })).status).toBe(400);
-    expect((await check(a, h, { image: jpeg(), mode: 'self' })).status).toBe(400);
+    expect((await check(a, h, { image: jpeg(), mode: 'portrait' })).status).toBe(400);
     expect((await a.call('/v1/reference/check', { method: 'POST', body: '{}' })).status).toBe(401);
     expect(a.models).toHaveLength(0);
   });

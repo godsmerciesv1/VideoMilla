@@ -9,7 +9,7 @@ import { handleClipFile } from './routes/clip_file';
 import { handleAck, handleClipStatus } from './routes/clip_status';
 import { handleClipSubmit, runClipJob } from './routes/clip_submit';
 import { handlePolarCheckout } from './routes/checkout_polar';
-import { handleDeleteMe, handleDevices, handleExport, handleMe, handleRemoveDevice, handleSignOut } from './routes/account';
+import { handleAttestAdult, handleDeleteMe, handleDevices, handleExport, handleMe, handleRemoveDevice, handleSignOut } from './routes/account';
 import { handleEmailRequest, handleEmailVerify } from './routes/auth_email';
 import { handleGoogleSignIn } from './routes/auth_google';
 import { handlePlayPurchase } from './routes/purchase_play';
@@ -42,6 +42,7 @@ async function route(req: Request, env: Env, auth: Auth, path: string): Promise<
   if (path === '/v1/auth/email/verify' && req.method === 'POST') return handleEmailVerify(req, env, auth);
   if (path === '/v1/auth/google' && req.method === 'POST') return handleGoogleSignIn(req, env, auth);
   if (path === '/v1/auth/signout' && req.method === 'POST') return handleSignOut(env, auth);
+  if (path === '/v1/me/attest-adult' && req.method === 'POST') return handleAttestAdult(req, env, auth);
   if (path === '/v1/me' && req.method === 'GET') return handleMe(env, auth);
   if (path === '/v1/me' && req.method === 'DELETE') return handleDeleteMe(env, auth);
   if (path === '/v1/me/export' && req.method === 'GET') return handleExport(env, auth);

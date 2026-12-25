@@ -149,12 +149,6 @@ describe('POST /v1/image', () => {
       await img(app, await account(app, 5), { style: 'photoreal_story', characters: [tom] });
       expect(imageCalls(app)[0]!.input.form.prompt).toContain('fictional adult');
     });
-    it("the own-face mode is not available yet", async () => {
-      const app = makeApp();
-      const r = await img(app, await account(app, 5), { self_mode: true });
-      expect(r.status).toBe(400);
-      expect(((await r.json()) as Json).error).toBe('self_mode_unavailable');
-    });
   });
 
   describe('money', () => {
