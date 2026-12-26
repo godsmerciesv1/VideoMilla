@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:videomilla/core/models/clip.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
-import 'package:videomilla/core/models/clip.dart';
+import 'package:videomilla/widgets/preview_player.dart';
 import 'package:videomilla/widgets/primary_button.dart';
 import 'package:videomilla/widgets/status_chip.dart';
 import 'package:videomilla/widgets/video_preview.dart';
-import 'package:videomilla/widgets/preview_player.dart';
 
 /// One finished clip with Keep and Reject and what it cost (blueprint F201). [uri] is the playable address the
 /// screen resolved from the clip's stored file.

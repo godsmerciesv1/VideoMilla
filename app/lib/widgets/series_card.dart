@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/core/theme/app_theme.dart';
-import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/core/models/series.dart';
 import 'package:videomilla/core/tokens/icons.dart';
+import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_card.dart';
 
 /// A series on Home (blueprint F198): title, how many episodes, and the latest summary.

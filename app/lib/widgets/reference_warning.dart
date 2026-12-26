@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_dialog.dart';
 

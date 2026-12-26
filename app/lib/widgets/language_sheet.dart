@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/core/theme/app_theme.dart';
-import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/core/config/language_names.dart';
 import 'package:videomilla/core/providers/locale_provider.dart';
+import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/core/tokens/icons.dart';
+import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_icon.dart';
 import 'package:videomilla/widgets/app_sheet.dart';
 import 'package:videomilla/widgets/pressable.dart';

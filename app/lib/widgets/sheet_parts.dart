@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
-import 'package:videomilla/l10n/app_localizations.dart';
 
 /// The title every sheet in this folder starts with.
 class SheetTitle extends StatelessWidget {

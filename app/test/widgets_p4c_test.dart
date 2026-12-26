@@ -126,7 +126,7 @@ void main() {
   });
 
   test('palette colours are read from hex; bad entries are skipped', () {
-    expect(StylePickerTile.swatch('#FF6B4A'), Color.fromARGB(255, 255, 107, 74));
+    expect(StylePickerTile.swatch('#FF6B4A'), const Color.fromARGB(255, 255, 107, 74));
     expect(StylePickerTile.swatch('FF6B4A'), isNull);
     expect(StylePickerTile.swatch('#zzzzzz'), isNull);
   });

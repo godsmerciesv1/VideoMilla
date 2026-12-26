@@ -1,8 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/core/theme/app_theme.dart';
-import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/models/character_profile.dart';
 import 'package:videomilla/core/models/project.dart';
@@ -11,6 +9,8 @@ import 'package:videomilla/core/providers/character_provider.dart';
 import 'package:videomilla/core/providers/current_project_provider.dart';
 import 'package:videomilla/core/providers/flags_provider.dart';
 import 'package:videomilla/core/providers/reference_provider.dart';
+import 'package:videomilla/core/theme/app_theme.dart';
+import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_sheet.dart';
 import 'package:videomilla/widgets/auth_sheet.dart';
 import 'package:videomilla/widgets/character_sheet_grid.dart';

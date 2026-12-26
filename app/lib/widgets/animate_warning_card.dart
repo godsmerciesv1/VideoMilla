@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/core/theme/app_theme.dart';
-import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/core/logic/animation_planner.dart';
 import 'package:videomilla/core/models/motion_plan.dart';
+import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/core/tokens/icons.dart';
+import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_icon.dart';
 import 'package:videomilla/widgets/app_switch.dart';
 import 'package:videomilla/widgets/primary_button.dart';

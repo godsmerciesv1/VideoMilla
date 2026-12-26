@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/core/theme/app_theme.dart';
-import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/core/providers/auth_provider.dart';
 import 'package:videomilla/core/providers/flags_provider.dart';
+import 'package:videomilla/core/theme/app_theme.dart';
+import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/widgets/app_sheet.dart';
 import 'package:videomilla/widgets/app_text_field.dart';
 import 'package:videomilla/widgets/code_field.dart';
