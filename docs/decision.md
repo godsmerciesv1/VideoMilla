@@ -139,7 +139,7 @@ Where entries below replaced each other, this is what governs now.
 | L-23 | Found in p4b: (a) **Nothing yet turns a stored media reference into an address the player can open** (`file:` on Android, a `blob:` address from the stored bytes on the web) or plays an audio preview. The screens and the app shell (p5, p6a) must supply this resolver, and `networkUrl` with a `file:` address has not been tried on the phone; (b) `video_player`'s web part has not been compiled yet, the web build does that (p6a); (c) nothing in p4b has been seen on a phone: the slider by touch and with TalkBack, the snackbar position, the preview, and how the cards look are judged on your Redmi A5 (D-047); (d) the shot card's cost badge shows the number with a coin icon and no word; (e) the SoundPicker shows the file name of the person's own audio from its path | Open |
 | L-24 | `POST /image` accepts reference pictures without running a face check, so a changed app could send a photo of a real person straight to it. A blanket check would also reject the realistic cast portraits of Photoreal Story | **Accepted risk** (owner, 2026-12-26): left as it is |
 | L-25 | Cartoon Me is unproven: (a) the face-count and age question has never been run against the real models; (b) the screen that picks the photo must delete the picker's cached copy (`p5a`); (c) not tried in a browser or on a phone | Open: (a) before the flag is turned on |
-| L-26 | Phone gates passed their latest safe point without being run: G1 (before `a2`), G15 (before `n1`), G8 (before `wd`). Both renderers and the video providers are unproven | Open |
+| L-26 | Phone gates passed their latest safe point without being run: G1 (before `a2`), G15 (before `n1`), G8 (before `wd`). The web renderer and the video providers are unproven (G15 passed on 2026-12-26) | Open |
 
 ## Phase 2: Models (batch m1)
 
@@ -490,7 +490,7 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | Gate | State | Latest safe point | Needs |
 | --- | --- | --- | --- |
 | G3, G5, G13 | Passed | - | - |
-| G15 Android render | **Main checks passed** (D-237). Open: background run not confirmed; background sound and colour grade not tested | Before release | One Home-button confirmation, then a later APK with sound and grade |
+| G15 Android render | **Passed on the Redmi A5** (D-237, D-238). Not covered: background sound and colour grade; other Android versions | - | A later APK with sound and grade |
 | G1 browser render | **Not run, overdue** | Was before `a2` | The Mediabunny bundle (`p7a`, can be brought forward) and the phone |
 | G2 style and character | Not run, overdue | Was before `wb` | Workers AI and the owner's judgement |
 | G8 video providers | Not run, overdue | Was before `wd` | Provider keys and money |
@@ -508,3 +508,4 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | D-235 | **No monthly Cartoon Me limit.** Config `cartoon_me.portraits_per_30_days` can bring one back. Changes D-230 and blueprint Section 55.2 | Owner: the user pays for each portrait |
 | D-236 | **Cartoon Me has one switch per platform:** `cartoon_me_enabled` (Android, on only after Google approves) and `cartoon_me_web_enabled` (web, on at launch once the adult check passes with the real models). Each app receives only its own | Owner decision |
 | D-237 | **G15 second run on the Redmi A5:** all 11 writing systems draw captions; every picture moves; beeps and picture changes within 25 ms; the clip is cut to length (15.06 s); a closed app resumed with 9 of 10 groups done; render speed 0.56x real time for 33 s and 90 s (limit 6x, target 3x). ABI arm64-v8a, hardware encoder. Urdu is drawn with the phone's font, not yet Noto Nastaliq (`p7a`). Readability by native speakers is G7 | Owner's videos and screenshots, APK from 2c67b7c |
+| D-238 | **G15 background run confirmed:** Home pressed at about 40% of a 90 s render; after two minutes it was finished, in 48.5 s (normal speed). Pressing Back closed the screen; the render screen (`p5a`) must keep the running video and show its progress on return | Owner's test |
