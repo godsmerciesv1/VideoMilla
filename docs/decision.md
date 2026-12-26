@@ -497,3 +497,7 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | G6 ledger on real D1 | Local simulator only | Before deployment | A deployment (G4) |
 | G4, G7, G9 to G12, G14, G16 | Not run | As in the blueprint | Deployment and accounts |
 
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-233 | **G15 test APK built** (run 51898100555, branch `g15-spike`, commit 0becdfd). A throwaway harness (`lib/main_g15.dart`, not on `main`) drives the real Android renderer: captions in 11 scripts, a 90 s render, and a clip segment. Installed as a separate app id (`…videomilla.g15`). `.github/workflows/g15_apk.yml` is on `main` so it can be rebuilt by hand. It uses the phone's system fonts (bundled fonts arrive in `p7a`) and does not test background sound | Owner asked for G15 before more is built on the renderer. G15 stays **not passed** until run on the Redmi A5 |
