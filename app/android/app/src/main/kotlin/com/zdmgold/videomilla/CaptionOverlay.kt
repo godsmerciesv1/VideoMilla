@@ -26,13 +26,14 @@ class CaptionOverlay(
     private val style: String,
     private val rtl: Boolean,
     private val baseTypeface: Typeface,
+    private val startUs: Long,
 ) : BitmapOverlay() {
     private val empty: Bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
     private var cachedIndex = -1
     private var cached: Bitmap = empty
 
     override fun getBitmap(presentationTimeUs: Long): Bitmap {
-        val t = presentationTimeUs / 1000
+        val t = (presentationTimeUs - startUs) / 1000 // cue times count from the segment's own start
         val index = captions.indexOfFirst { t >= it.startMs && t < it.endMs }
         if (index < 0) return empty
         if (index != cachedIndex) {

@@ -28,7 +28,15 @@ object CompositionBuilder {
     fun group(spec: RenderSpec, g: Group): Composition {
         val typeface = CaptionOverlay.loadTypeface(spec.fontPaths)
         val sequences = ArrayList<EditedMediaItemSequence>()
-        sequences.add(EditedMediaItemSequence.Builder(g.segments.map { segmentItem(spec, it, typeface) }).build())
+        // Effects are given the time since the start of the group, not of their own picture or clip, so each
+        // segment is told where it starts. Without this only the first segment of a group moves and has captions.
+        var startsAtUs = 0L
+        val video = g.segments.map { s ->
+            val item = segmentItem(spec, s, typeface, startsAtUs)
+            startsAtUs += s.durationMs * 1000
+            item
+        }
+        sequences.add(EditedMediaItemSequence.Builder(video).build())
 
         val voices = g.audio.map { audioItem(it) }
         if (voices.isNotEmpty()) sequences.add(EditedMediaItemSequence.Builder(voices).build())
@@ -47,13 +55,13 @@ object CompositionBuilder {
         return Composition.Builder(EditedMediaItemSequence.Builder(items).build()).build()
     }
 
-    private fun segmentItem(spec: RenderSpec, s: Segment, typeface: android.graphics.Typeface): EditedMediaItem {
+    private fun segmentItem(spec: RenderSpec, s: Segment, typeface: android.graphics.Typeface, startUs: Long): EditedMediaItem {
         val video = ArrayList<Effect>()
         video.add(Presentation.createForWidthAndHeight(spec.width, spec.height, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
-        if (s.isStill) video.add(zoom(s))
+        if (s.isStill) video.add(zoom(s, startUs))
         gradeEffect(spec.gradeMatrix)?.let { video.add(it) }
         if (s.captions.isNotEmpty()) {
-            val overlay: TextureOverlay = CaptionOverlay(s.captions, spec.width, spec.height, spec.captionStyle, spec.rtl, typeface)
+            val overlay: TextureOverlay = CaptionOverlay(s.captions, spec.width, spec.height, spec.captionStyle, spec.rtl, typeface, startUs)
             video.add(OverlayEffect(ImmutableList.of(overlay)))
         }
 
@@ -61,7 +69,10 @@ object CompositionBuilder {
         val mediaItem = if (s.isStill) {
             MediaItem.Builder().setUri(uri).setImageDurationMs(s.durationMs).build()
         } else {
-            MediaItem.fromUri(uri)
+            // A clip plays for its planned length only, so the voices stay in step with the pictures.
+            MediaItem.Builder().setUri(uri)
+                .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setEndPositionMs(s.durationMs).build())
+                .build()
         }
         val builder = EditedMediaItem.Builder(mediaItem)
             .setFrameRate(spec.fps)
@@ -71,10 +82,10 @@ object CompositionBuilder {
     }
 
     /** Slow zoom or pan: scale and sideways shift as a function of the presentation time. */
-    private fun zoom(s: Segment): Effect {
+    private fun zoom(s: Segment, startUs: Long): Effect {
         val duration = s.durationMs.toFloat()
         return MatrixTransformation { presentationTimeUs ->
-            val t = (presentationTimeUs / 1000f / duration).coerceIn(0f, 1f)
+            val t = ((presentationTimeUs - startUs) / 1000f / duration).coerceIn(0f, 1f)
             val scale = s.scale0 + (s.scale1 - s.scale0) * t
             val shift = (s.x0 + (s.x1 - s.x0) * t) * 2f // normalized coordinates span 2 across the width
             Matrix().apply {

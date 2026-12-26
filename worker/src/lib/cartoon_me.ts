@@ -8,9 +8,10 @@ import { pickVisionModels } from './provider_router';
 
 /**
  * Cartoon Me (blueprint Section 55): a signed-in adult's own face, drawn only in the four cartoon styles.
- * Off until the `cartoon_me_enabled` flag is turned on. The photo is held only in memory.
+ * Off until turned on, separately for Android (`cartoon_me_enabled`) and the web (`cartoon_me_web_enabled`). The photo is held only in memory.
  */
-export const DEFAULT_PORTRAITS_PER_30_DAYS = 12; // three sheets of four
+/** 0 means no limit: people pay for every portrait (D-235). Config can bring a limit back. */
+export const DEFAULT_PORTRAITS_PER_30_DAYS = 0;
 
 export const SELF_QUESTION =
   'You are checking a reference picture that a person says is a photo of themselves. Answer with JSON only: ' +
@@ -19,13 +20,14 @@ export const SELF_QUESTION =
   '"minor" is true if any person could be under 18; answer true when unsure. ' +
   '"explicit" is true when the picture shows nudity, sexual content or graphic violence.';
 
-export async function cartoonMeOn(db: D1Database): Promise<boolean> {
-  return ((await cfg<Record<string, unknown>>(db, 'flags')) ?? {}).cartoon_me_enabled === true;
+export async function cartoonMeOn(db: D1Database, platform: string): Promise<boolean> {
+  const flags = (await cfg<Record<string, unknown>>(db, 'flags')) ?? {};
+  return flags[platform === 'web' ? 'cartoon_me_web_enabled' : 'cartoon_me_enabled'] === true;
 }
 
 /** The flag is on and the person is signed in. Returns the account. */
 export async function requireCartoonMeAccount(env: Env, auth: Auth) {
-  if (!(await cartoonMeOn(env.DB))) throw new HttpError(403, 'cartoon_me_disabled');
+  if (!(await cartoonMeOn(env.DB, auth.platform))) throw new HttpError(403, 'cartoon_me_disabled');
   const account = await accountByWallet(env.DB, auth.walletId);
   if (!account) throw new HttpError(401, 'sign_in_required');
   return account;
@@ -88,6 +90,7 @@ async function selfLimit(db: D1Database): Promise<number> {
 /** Takes one portrait from the rolling 30-day allowance in a single atomic statement. */
 export async function takeSelfPortrait(db: D1Database, accountId: string): Promise<boolean> {
   const limit = await selfLimit(db);
+  if (limit <= 0) return true;
   const today = dayString(0);
   const used = 'SELECT COALESCE(SUM(count), 0) FROM counters WHERE key >= ?3 AND key <= ?4';
   const r = await db

@@ -41,6 +41,16 @@ describe('Cartoon Me', () => {
     await flags(true);
   });
 
+  it('has its own switch for each platform', async () => {
+    const app = appSeeing();
+    const android = await member(app);
+    await setConfig('flags', { cartoon_me_enabled: false, cartoon_me_web_enabled: true });
+    expect(await code(await check(app, android))).toBe('cartoon_me_disabled');
+    await env.DB.prepare("UPDATE devices SET platform = 'web' WHERE wallet_id = ?").bind(android.walletId).run();
+    expect((await check(app, android)).status).toBe(200);
+    await flags(true);
+  });
+
   it('needs sign-in, then the confirmation', async () => {
     const app = appSeeing();
     const anonymous = await account(app, 10);
@@ -98,7 +108,14 @@ describe('Cartoon Me', () => {
     expect(r.status).toBe(400);
   });
 
-  it('allows 12 portraits in 30 days, atomically, and a release frees one', async () => {
+  it('has no limit unless config sets one', async () => {
+    const id = 'acc-' + uid();
+    const results = await Promise.all(Array.from({ length: 30 }, () => takeSelfPortrait(env.DB, id)));
+    expect(results.every(Boolean)).toBe(true);
+  });
+
+  it('a configured limit is atomic, and a release frees one', async () => {
+    await setConfig('cartoon_me', { portraits_per_30_days: 12 });
     const id = 'acc-' + uid();
     const results = await Promise.all(Array.from({ length: 30 }, () => takeSelfPortrait(env.DB, id)));
     expect(results.filter(Boolean)).toHaveLength(12);
@@ -108,6 +125,7 @@ describe('Cartoon Me', () => {
   });
 
   it('counts the whole window, and forgets use older than 30 days', async () => {
+    await setConfig('cartoon_me', { portraits_per_30_days: 12 });
     const id = 'acc-' + uid();
     const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
     const put = (n: number) => env.DB.prepare('INSERT INTO counters(key, window, count) VALUES(?, ?, 12)').bind(`self:${id}:${day(n)}`, day(n)).run();

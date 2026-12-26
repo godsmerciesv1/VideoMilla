@@ -28,7 +28,7 @@ import { handleBalance, handleSession } from './routes/session';
  */
 async function route(req: Request, env: Env, auth: Auth, path: string): Promise<Response> {
   if (path === '/v1/balance' && req.method === 'GET') return handleBalance(env, auth);
-  if (path === '/v1/config' && req.method === 'GET') return handleConfig(env);
+  if (path === '/v1/config' && req.method === 'GET') return handleConfig(env, auth.platform);
   if (path === '/v1/report' && req.method === 'POST') return handleReport(req, env, auth);
   if (path === '/v1/structure' && req.method === 'POST') return handleStructure(req, env, auth);
   if (path === '/v1/assist' && req.method === 'POST') return handleAssist(req, env, auth);
