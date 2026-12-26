@@ -490,7 +490,7 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | Gate | State | Latest safe point | Needs |
 | --- | --- | --- | --- |
 | G3, G5, G13 | Passed | - | - |
-| G15 Android render | **Run once, failed** (D-234); retest pending | Before more renderer work | The new test APK on the Redmi A5 |
+| G15 Android render | **Main checks passed** (D-237). Open: background run not confirmed; background sound and colour grade not tested | Before release | One Home-button confirmation, then a later APK with sound and grade |
 | G1 browser render | **Not run, overdue** | Was before `a2` | The Mediabunny bundle (`p7a`, can be brought forward) and the phone |
 | G2 style and character | Not run, overdue | Was before `wb` | Workers AI and the owner's judgement |
 | G8 video providers | Not run, overdue | Was before `wd` | Provider keys and money |
@@ -507,4 +507,4 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | D-234 | **G15 first run on the Redmi A5 failed.** (1) Captions and zoom or pan appeared only on the first segment of each group of three: Media3 gives effects the time within the group, and the code treated it as time within the segment. (2) Clip segments had no end point, so a longer clip ran in full and pushed the sound out of step. Both fixed. Passed on the phone: beeps matched picture changes (captions and long videos), Latin, Thai, Bengali and Korean captions drew correctly, ABI arm64-v8a, hardware encoder present. Not measured: render speed, background and resume, the other seven scripts | Owner's videos and screenshots |
 | D-235 | **No monthly Cartoon Me limit.** Config `cartoon_me.portraits_per_30_days` can bring one back. Changes D-230 and blueprint Section 55.2 | Owner: the user pays for each portrait |
 | D-236 | **Cartoon Me has one switch per platform:** `cartoon_me_enabled` (Android, on only after Google approves) and `cartoon_me_web_enabled` (web, on at launch once the adult check passes with the real models). Each app receives only its own | Owner decision |
-
+| D-237 | **G15 second run on the Redmi A5:** all 11 writing systems draw captions; every picture moves; beeps and picture changes within 25 ms; the clip is cut to length (15.06 s); a closed app resumed with 9 of 10 groups done; render speed 0.56x real time for 33 s and 90 s (limit 6x, target 3x). ABI arm64-v8a, hardware encoder. Urdu is drawn with the phone's font, not yet Noto Nastaliq (`p7a`). Readability by native speakers is G7 | Owner's videos and screenshots, APK from 2c67b7c |
