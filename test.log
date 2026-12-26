@@ -1,0 +1,622 @@
+Resolving dependencies...
+Downloading packages...
+  android_file_picker 2.1.3 (2.4.1 available)
+  archive 4.6.0 (4.8.0 available)
+  cli_util 0.4.2 (0.6.2 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  dbus 0.8.0 (0.8.1 available)
+  file_picker 13.3.2 (13.6.3 available)
+  file_picker_darwin 2.4.2 (2.7.1 available)
+  file_picker_linux 2.0.3 (2.1.0 available)
+  file_picker_platform_interface 4.2.0 (4.5.0 available)
+  file_picker_web 4.2.0 (4.4.0 available)
+  google_sign_in_android 7.2.18 (7.2.20 available)
+  google_sign_in_ios 6.4.0 (6.4.1 available)
+  html 0.15.7 (0.15.8 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  image 4.12.0 (4.14.0 available)
+  image_picker_android 0.8.13+25 (0.8.13+26 available)
+  image_picker_ios 0.8.13+15 (0.8.13+16 available)
+  in_app_purchase 3.3.1 (3.3.2 available)
+  in_app_purchase_storekit 0.4.17 (0.4.17+1 available)
+  jni 1.1.2 (1.3.0 available)
+  jni_flutter 1.0.4+1 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  objective_c 9.6.3 (9.6.4 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  petitparser 7.1.0 (7.4.0 available)
+  phosphoricons_flutter 1.1.0 (1.1.1 available)
+  sqflite 2.4.5 (2.4.8 available)
+  sqflite_android 2.4.5 (2.4.8 available)
+  sqflite_common 2.5.15 (2.5.19 available)
+  sqflite_darwin 2.4.5 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4+1 available)
+  synchronized 3.6.1 (3.6.1+3 available)
+  test_api 0.7.12 (0.7.16 available)
+  url_launcher_android 6.3.33 (6.3.35 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  video_player_android 2.12.2 (2.13.0 available)
+  video_player_avfoundation 2.12.3 (2.12.6 available)
+  windows_file_picker 2.0.1 (2.2.0 available)
+  xml 7.1.0 (7.4.0 available)
+Got dependencies!
+46 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/web_render_plan_test.dart: segments are grouped by three, in order, with their motion curves and no curve for clips
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/web_render_plan_test.dart: size, captions, style, direction, font and grade are carried over
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/web_render_plan_test.dart: right-to-left languages are Arabic, Hebrew and Urdu, including regional codes
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/web_render_plan_test.dart: the grade filter lists only what changes, and is none for an unchanged grade
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/web_render_plan_test.dart: a background sound is included only when chosen and downloaded; its volume is a fraction
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/web_render_plan_test.dart: the files a set of groups needs are listed, and the audio files separately
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board the summary counts shots, approvals and what is left to make
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board a picture is made, saved under the shot, and locks the shape
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board a landscape project asks for a landscape picture
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board nothing is made until the cast in the shot is approved
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board asking again while it is being made does nothing; unknown shots are refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board making it again gives a new request key and removes approval
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board a refused picture is reported and can be tried again
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board a problem that may pass is retried, then left for the person to retry
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board approve, unapprove and approve all
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board generate all counts what it queued and what is waiting for the cast
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: shot board narration and description edits
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate it starts with the AI pick: one shot in three
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate the slider walks through the zones, and the confirmations are needed in the red
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate moving the slider keeps the best shots and adds the next best
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a shot without an approved picture cannot be chosen
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate toggling adds and removes a shot
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate zero shots means pan and zoom only: nothing is charged
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate submitting sends the pictures, saves the clips and starts waiting
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a choice that still needs confirming is not sent
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate not enough credits sends nothing and saves nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a ready clip is downloaded, saved, then acknowledged
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate keep and reject
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate making a rejected clip again is a new request for that one shot
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a failed clip is reported for its shot
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a lip-sync failure turns the shot into a voice-over on a moving picture
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a download that fails is tried again at the next poll
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate a waiting clip is picked up again after the app is reopened
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate talking shots the character speaks first and the clip is lip-synced to that audio
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/shot_animate_test.dart: animate talking shots if the voice cannot be made the shot plays as a voice-over on a moving picture
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: grouping segments are grouped three at a time
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: grouping paths are resolved, clips have no motion and stills carry their curve
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: grouping right-to-left is set from the language and the spec validates
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: grouping segments that are not back to back are refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: grouping an empty spec is refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: audio sequence voices are placed at their time and gaps are filled with silence
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: audio sequence a voice that runs past its room is cut there
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: audio sequence the silence lengths are collected so the files can be made
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: audio sequence two voices at the same moment are refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: audio sequence no audio at all is one silence per group
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: captions a caption across two segments is split into local times
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: background sound a user file fades out only in the last group
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: background sound a library track uses the cached reference
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: background sound no sound, or a library track that is not cached, gives none
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: validate reports lengths that do not add up
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: validate an odd size is reported
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: colour grade matrix no grade is the identity
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: colour grade matrix saturation 0 makes every row the luma weights
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: colour grade matrix contrast scales around mid grey
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: colour grade matrix a full hue turn changes nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: colour grade matrix a tint is a small offset, and a bad tint is ignored
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: wav and mp3 length silence has the length asked for
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: wav and mp3 length bytes that are not a wav give null
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: wav and mp3 length mp3 frames are counted, with or without an id3 tag
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_render_spec_test.dart: wav and mp3 length junk gives null
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: clip credits 2 credits per second
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: clip credits talking clip: larger of 6 and 2 per started second
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: previewCost affordable
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: previewCost short
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: projectEstimate matches the blueprint examples 15 s, 3 shots, 1 character, 1 animated = 17
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: projectEstimate matches the blueprint examples 30 s = 34
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: projectEstimate matches the blueprint examples 45 s = 47
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: projectEstimate matches the blueprint examples 60 s = 60
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: projectEstimate matches the blueprint examples 90 s = 73
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: projectEstimate matches the blueprint examples 45 s all animated = 107
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: smallestCoveringPack picks the smallest that covers
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: smallestCoveringPack none covers: the largest
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: smallestCoveringPack no packs
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: regionalPriceOk above the floor
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/ledger_math_test.dart: regionalPriceOk below the floor
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: structure parseStructure turns the Worker answer into characters, scenes and shots
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: structure the request uses the Worker field names, and a blank brief is left out
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: structure an out-of-credit answer is a credits error carrying the code
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: image a picture goes up as multipart with a meta field and numbered references, and comes back as bytes
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: image more than four references are cut to four, and a landscape picture asks for 16:9
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: image a flagged output is moderation with its own code, so the app can show the right message
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: image an answer with no picture is invalid output
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: image the reference check sends the picture and the mode, and reads the verdict
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: clips clipStateFromWire covers every state the Worker uses
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: clips submit sends the project, aspect and language the Worker needs; a talking clip sends audio, not seconds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: clips status maps states and turns a failure into a clip error carrying the reason
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: clips more than fifteen keys are asked for in groups
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: clips a download is saved through the store and its reference is returned; ack posts the key
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: credits, assist, report balance and config are parsed from the Worker answers
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: credits, assist, report ideas, script, character and summary use the right kinds, and parse their results
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: credits, assist, report every improvement has a distinct Worker name
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/registry_scan_test.dart: the Android registry never builds a web checkout
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: credits, assist, report an empty script answer is invalid output
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/registry_scan_test.dart: the web registry never builds Play Billing or any Android-only code
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: credits, assist, report a report posts its kind and reference
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/registry_scan_test.dart: no Android file imports a web-only library, and no web file imports dart:io
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: remote config a good answer is used and cached; offline later uses the cache; with no cache the defaults apply
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: remote config update required is not hidden by the cache
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: web checkout creating a checkout opens it, and confirm reports the credit once the balance rises
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/registry_scan_test.dart: core stays free of platform libraries
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: web checkout if the credit never shows, confirm says it is still processing; an unknown checkout fails
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: web checkout a checkout that cannot be opened is an error, and a malformed answer is invalid output
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sign-in a good code signs in: the account is parsed with the Worker field names and the flag is set
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sign-in a wrong code is badCode and does not mark the device signed in; a link token uses the same route
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sign-in requesting an email sends the language and a trimmed referral code only when there is one
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sign-in Google: no source or a cancelled sign-in is an error; a token is posted as id_token
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sign-in account() reads signed-out and signed-in answers and keeps the device flag in step
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sign-in sign out clears the flag; delete clears the stored device; devices and removal use the Worker names
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: referral the summary uses the Worker field names; the share text carries the code and the home page only
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: referral applying a code posts it trimmed
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: models read the Worker field names AccountState and ReferralState accept the Worker names and the older names
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sounds the library reads a list or an object, caches it, and falls back to the cache offline
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sounds a track is downloaded once with progress, saved through the store, and then served from the cache
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sounds an unknown track is an error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/adapters_test.dart: sounds a picked file is kept on the device; empty or oversized files and a cancelled pick are handled
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: Cartoon Me four self-mode portraits from the one photo, which is not stored
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: Cartoon Me a refusal makes nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: Cartoon Me not offered outside the cartoon styles
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: a reference is not even read when the person chooses Stop
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: templates bad entries are skipped and the fields are read
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: templates the Child template is only offered in the four cartoon styles
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: cast add from a template and from nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: cast at most six characters
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: cast children and teenagers are refused in a style that is not a cartoon
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: cast changing how a character looks withdraws approval, changing the name does not
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: cast swapping the template after approval resets the sheet
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: cast voice, references and removal
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: sheets four portraits are made, saved in their places, and can then be approved
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: sheets a sheet cannot be approved before it exists
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: sheets one portrait can be made again on its own
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: sheets a refused portrait is reported for that portrait only
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: sheets a character deleted while its portrait waited is ignored
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: sheets references of the character are sent with the request
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: reference pictures a clean picture is kept
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: reference pictures at most four
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: reference pictures a face, a refusal, a failed check and a bad file are all thrown away
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: reference pictures removing one deletes its file
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/character_reference_test.dart: reference pictures it can start from saved references
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: products lists the packs the store knows, with the store price
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: products an unavailable store is an offline error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: buying purchase opens the store sheet for that product
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: buying an unavailable store refuses
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase is verified by the server, completed, and reported as credited
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase one already credited is completed too, with no new credits
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase a pending payment is not completed
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase a server failure is not completed, so Google keeps it for the next restore
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase an unexpected server answer is a failure that cannot be retried
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase the same token twice in one delivery is sent once
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase a failing local completion does not undo the credit
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: a paid purchase two different purchases are both verified
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: other states canceled, pending and error are reported without calling the server
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: other states a purchase with no token is ignored
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/billing_adapter_test.dart: restore asks the store, and is quiet when the store is unavailable
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: a kept clip wins over the shot length; a still stretches to its audio
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: narration is placed at the start of its segment and voices never overlap
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: captions follow the spoken text, timed in video time
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: a rejected clip is ignored and the picture is used
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: a shot with neither picture nor clip is skipped
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: shots are placed in shot order whatever order they arrive in
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: a talking clip plays the character line audio at the segment start
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: narration then lines play one after another inside a segment
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: landscape size, language, caption style, grade and sound are carried over
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: the plan survives a JSON round trip
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: still motion curves zoom in goes from 1.00 to 1.12
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: still motion curves zoom out goes from 1.12 to 1.00
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: still motion curves pans hold 1.10 and move 4% each way, reversed for panRight
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: still motion curves hold does not move and animate falls back to a zoom in
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/render_plan_test.dart: still motion curves progress is clamped
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: projects, scenes, shots, characters, clips, series, jobs projects are saved, read, listed newest first, and deleted
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: projects, scenes, shots, characters, clips, series, jobs shots come back in order and belong to their project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: projects, scenes, shots, characters, clips, series, jobs scenes, characters, clips, series and the job queue round-trip
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: projects, scenes, shots, characters, clips, series, jobs deleting a project removes all of its data and media, and nothing of another project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: media and settings media is stored under an opaque reference, sized, read and deleted
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: media and settings settings are read and written
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: schema versions a new store records its version; a store at an older version is migrated once
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: schema versions data written by a newer version is never touched: the store runs in memory instead
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: schema versions a record written by a newer model version is refused as corrupt, not guessed at
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: trouble an unreadable record raises corrupt for that record; lists skip it and keep the rest
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: trouble if the engine cannot open, the store works in memory and says so
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: trouble if a write fails later, the store switches to memory and the write still succeeds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/backend_project_store_test.dart: trouble a storage-full error is shown to the person, not hidden by the fallback
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: icons only back and chevron mirror, and only right to left
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: probe follows the encoder
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a render writes the spec, keeps the service alive, reports progress and returns the video
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: the spec file holds the resolved paths and the output path
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a native error becomes a render failure with its code
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: the Android 15 timeout is reported and keeps the checkpoints
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: missing media stops the render before it starts
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: media that is not on disk (store in memory) is reported
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: too little free space is a storage error, and no encoder is a render error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: an unchanged video resumes from the first missing checkpoint
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a changed video throws the old checkpoints away
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a second render while one runs is refused, and cancel stops the first and clears its pieces
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a video that is already finished is reused when the service finished it while the app was closed
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a video that is already finished is reused after a normal success too (re-rendering the same video is free)
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a video that is already finished is NOT reused when a picture was regenerated under the same name
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: a video that is already finished is NOT reused when the video changed, and the old one is removed
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/native_renderer_test.dart: the finished video is stored under the project, so deleting the project deletes it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: icons a directional icon is flipped in right to left and not in left to right
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: icons an icon button is a 48 point target with its label
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: buttons a primary button taps, is at least 48 high, and has a spoken label
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: buttons disabled and loading buttons ignore taps
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: buttons Enter on a focused button presses it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: buttons destructive and secondary buttons draw in the right colours
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: voices lists the configured standard and studio voices, with the studio price
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: voices a language with no voice list gets one implicit standard voice and no studio voice
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: voices the base language is used for a regional locale, and an empty config still works
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: buttons the spinner stands still under Reduce Motion
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: synthesize sends the right fields, saves the audio through the store, and returns its measured length
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: synthesize the implicit default voice sends no voice, a preview says so, and a plain call sends no charge
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states a card shows label, value and chevron, and taps
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: synthesize a missing, broken or undecodable audio answer is invalid output, never a silent video
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/cloud_voice_test.dart: synthesize server errors keep their code: purchase required is a credits error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states a card without a tap handler is not a button; a card with a child shows the child
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states a row taps; a destructive row draws its label in the error colour
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states chips keep their label and tone colours
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states a section header is upper case
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states an empty state shows its words and its action
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: cards, rows, chips, headers, empty states hairlines are one physical pixel, never under half a point
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: errors every error message key has its own words
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: errors a banner error shows its words and a Retry that works
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: errors a banner without a retry handler has no Retry
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: errors a decision error gets the card with Retry and Report
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: errors a retriable invalid-output error shows nothing: it is retried silently
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: navigation bar and bottom bar the nav bar shows the large title, and a back button only when asked
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: navigation bar and bottom bar the wordmark replaces the title on Home
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: navigation bar and bottom bar the nav bar makes room for the top safe area
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: navigation bar and bottom bar the bottom bar holds the button, and leaves with its border when the keyboard opens
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: navigation bar and bottom bar the bottom bar adds the bottom safe area
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: mapWorkerError (decision D-120: the code decides, not only the status) moderation and flagged output are both moderation, with the code kept
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: mapWorkerError (decision D-120: the code decides, not only the status) 402 codes are credits
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: mapWorkerError (decision D-120: the code decides, not only the status) busy-like codes are busy and retriable, whatever the status
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: mapWorkerError (decision D-120: the code decides, not only the status) a bad sign-in code is badCode; invalid model output is retriable
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: mapWorkerError (decision D-120: the code decides, not only the status) other 5xx are offline and retriable; other 4xx are not retriable
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: mapWorkerError (decision D-120: the code decides, not only the status) 426 means update required
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: requests every call carries the device credential, the app version and the idempotency key
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: requests a trailing slash on the base address is harmless, and query values are encoded
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: requests an empty base address fails clearly instead of calling a wrong address
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: requests an answer that is not a JSON object is invalid output
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: 401 a device that never signed in is registered again, once, and the call succeeds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: 401 a device that was signed in raises sessionEnded and never gets a new wallet
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: 401 a second 401 after registering again gives up
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: retries a keyed paid call retries a 500 twice, waiting 2 s then 8 s, and then succeeds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: text field typing reaches the controller, the hint goes away, and the footer follows the text
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: retries a call without a key is not repeated, because repeating could do the work twice
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: retries a dropped connection is offline after the retries are used
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: retries a busy or flagged answer is never retried
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: retries 409 in_progress waits and asks again
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: retries 426 is not retried and is recognised
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: downloadBytes a dropped connection resumes with a Range request instead of starting again
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: text field the length limit and the error line work
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: downloadBytes if the server ignores the range and sends everything, the download restarts cleanly
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: downloadBytes a short download is an error, not a silently broken file
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: downloadBytes an error answer is mapped by its code, and progress is reported
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: registerAnonymousDevice returns the credential the server issued, sending no credential of its own
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/worker_client_test.dart: registerAnonymousDevice a rate limit or a broken answer is an error, never a made-up device
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: text field a multiline field grows with its text and stays inside its card
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: sheets and confirmation a sheet opens with its content and closes on a scrim tap with no answer
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: sheets and confirmation Escape closes a sheet, and popping with a value answers it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: sheets and confirmation a sheet that is not dismissible ignores Escape and the scrim
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: sheets and confirmation under Reduce Motion the sheet is there at once
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: sheets and confirmation a sheet on a wide screen is no wider than 560
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: sheets and confirmation a confirmation answers true on confirm and false on cancel or dismiss
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: code field typing six digits completes once, and the boxes show the digits
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: code field pasted text keeps only digits and stops at six
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: recommended count for 1 to 15 shots
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: half rounded up for 1 to 15 shots
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: zones (blueprint worked examples) n = 6: green to 2, amber 3, red 4 to 6
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: code field deleting a digit and filling it again completes again
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: zones (blueprint worked examples) n = 9: green to 3, amber 4 to 5, red 6 to 9
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: zones (blueprint worked examples) n = 15: green to 5, amber 6 to 8, red 9 to 15
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: zones (blueprint worked examples) n = 1: one shot is green
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: confirming all needs three or more shots
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: warnings by zone
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: autoSelect first shot, then ties go to the earlier shot, result in shot order
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: autoSelect picks the recommended count
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: autoSelect an empty list selects nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan two shots of 5 s: green, 20 credits, 10 seconds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan three shots: amber
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan four shots: red and needs confirmation
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan all shots need the extra confirmation
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan unknown ids are ignored
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan a talking shot is billed by its audio
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/animation_planner_test.dart: plan a line longer than 8 s is not a talking shot
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: code field the digits run left to right even in a right-to-left layout
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: every component together light, left to right, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: every component together light, right to left, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: every component together dark, left to right, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: every component together dark, right to left, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: source rules for widgets/ there are widget files to scan
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4a_test.dart: source rules for widgets/ no raw colours, font sizes, left or right insets, or Material and Cupertino
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: the key is projectId:shotId:kind:attempt
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: a job is saved as running before it runs
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: at most 3 picture jobs run at once
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: portraits share the picture limit
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: at most 2 clip jobs run at once, independent of pictures
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: a retriable failure is retried after 2 s then 8 s with the same key
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: after the retries it is left for the user as failedRetriable
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: a non-retriable failure stops at once
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: an unexpected error is terminal
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: asking twice for the same key runs the job once
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: a user retry uses the next attempt number, so it is a new paid request
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: after a crash, unfinished jobs resume with the same key and finished ones are dropped
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/job_queue_test.dart: updates are announced
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/image_prep_test.dart: prepareReference a wide picture is shrunk so its longest side is 512 and saved as a JPEG
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/image_prep_test.dart: prepareReference a tall picture is limited by its height
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/image_prep_test.dart: prepareReference a small picture is not enlarged
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/image_prep_test.dart: prepareReference metadata is dropped: a picture carrying camera data comes out without it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/image_prep_test.dart: prepareReference bytes that are not a picture are refused, not passed on
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/image_prep_test.dart: thumbnail is 360 on its longest side by default, or the size asked for
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: animation warning card green says the video will look complete and asks nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: animation warning card amber lists what heavier use means, without a confirmation
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: empty and blank text give no captions
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: two sentences share the time in proportion
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: time follows the number of characters
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: rounding never leaves a gap and the last ends at the total
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: a decimal point is not a sentence end
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: closing quotes stay with their sentence
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: graphemes, not code units, decide the weight
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: sentence marks of other scripts Japanese and full-width marks
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: sentence marks of other scripts Arabic question mark
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: sentence marks of other scripts Devanagari danda
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: sentence marks of other scripts Urdu full stop
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: sentence marks of other scripts Armenian full stop
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: line limits no line is longer than the limit and no caption has more than two lines
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: line limits a 40-character word is cut at the limit
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: line limits text without spaces is wrapped by characters
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: line limits CJK languages use 16 characters, others 32
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/caption_splitter_test.dart: every split is contiguous and ends at the total
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: animation warning card red needs a confirmation that states shots and credits
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: animation warning card every shot also needs the tick before the button works
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: reference rights warning Accept answers true
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: reference rights warning Stop answers false
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: a report carries the chosen reason
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: script check 10 to 450 words, brackets not counted
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: script check a script that is too short or too long is not sent
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: analyze stores scenes, shots and characters and updates the project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: analyze a retriable failure keeps the request key, a finished one moves on
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: analyze a refusal (moderation) is terminal: the next try uses a new key
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: analyze a new analysis discards old pictures but keeps a character with the same name
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: children in a style that is not a cartoon the question lists the cartoon styles and the minors
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: children in a style that is not a cartoon switching to a cartoon style applies it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: the sign-in sheet sends a code, then signs in with it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: children in a style that is not a cartoon hiding them removes the children from the shots and the narrator speaks their words
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4c_test.dart: palette colours are read from hex; bad entries are skipped
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing editing narration clears its audio and says nothing about the picture
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing editing the description of a shot with a picture offers a new picture
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing shot length stays between 3 and 10 seconds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing add, delete and move keep the numbering in order
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing no more than 15 shots, and a shot needs a scene and a description
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing a shot moved into another scene joins that scene
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing deleting a scene deletes its shots
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/scene_provider_test.dart: editing renaming a scene is saved
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: safe keys are accepted and unsafe ones refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: an unsafe key never touches the disk
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: put, get, exists, size and delete
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: writing replaces and leaves no partial file behind
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: keys can be listed by prefix, including nested ones
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: an empty folder lists nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/media_files_test.dart: a leftover .part file is not listed
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/export_archive_test.dart: only approved shots are exported, in shot order, with their audio and a script
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/export_archive_test.dart: a missing or empty media file is skipped, and a project with nothing approved still gives a script
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: wallet reads the balance, and a failed read keeps the last one
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: wallet refreshes that overlap share one read
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: wallet preview says what is short and which pack covers it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: report sends a report and ignores a second tap while sending
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: report a failed report says so
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: samples reads the manifest and skips bad entries
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: samples a failed or empty manifest gives an empty list
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: samples "Make one like this" opens a project with the sample settings and spends nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: assist ideas come back with the free count
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: assist a call that costs credits reports the charge; each call has its own key
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: assist an improved script can be put into the project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: assist a failure keeps the earlier results and shows the error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: CreditPack display price reads the price the Worker sends
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: assist does nothing without an open project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: referral normalizes and checks the code before asking the server
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: CreditPack display price a missing or malformed price is no price, and never breaks the pack
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: referral applies a good code and reloads the standing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: CreditPack display price the price survives a round trip and takes part in equality
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: referral a refused code shows the error; share text is neutral
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth checks the address and the code before asking the server
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: CreditPack display price the config reads the web prices
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth email then code signs in
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth a code cannot be checked before an email was asked for
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth resend opens after 30 seconds
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth a wrong code shows the error and stays signed out
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth requireSignIn waits for the sign-in and answers true
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth closing the sheet answers false
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth a device signed out elsewhere opens sign-in with the message, no new wallet
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: formatPrice dollars from cents
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth sign out, delete and devices
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: formatPrice follows the language
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: auth load reads the account; an anonymous device stays anonymous
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/pack_price_test.dart: formatPrice a currency with no decimals is not divided
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: sound lists the library and marks what is already on the device
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: sound choosing a track downloads it first, keeps the volume, and works offline later
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: sound a failed download leaves the choice alone and shows the error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: sound preview gives a reference to play
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: sound the person's own file, volume limits and none
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: voice loads voices and filters by tier
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: voice studio voice costs 1 credit per 9 seconds, at least 2
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: voice the narrator is saved in the project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: voice a preview is a free sample, with the studio flag of the voice
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase Android lists the store packs smallest first, with the store price
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase purchases switched off on the server
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase a signed-out person is sent to sign-in and nothing is bought
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase a purchase follows the store updates to credited and refreshes the balance
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase canceled, failed and a second tap while one is running
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase restore asks the store again, and the failure of it is harmless
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase the web lists the Polar packs without a price and starts a checkout
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase the web pack card shows the price Polar will charge, in the person's language
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase back from the checkout after a restart: the saved balance shows the credit arrived
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase back from the checkout, the credit has not arrived: still processing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_a_test.dart: purchase the service itself can report the credit or a cancel
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: narration only: the narrator reads it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: a shot with no words needs no audio
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: an animated shot with one short line is a talking shot in that character voice
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: the same shot, not animated, is a voice-over
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: a line longer than 8 seconds is a voice-over even when animated
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: exactly 8 seconds still lip-syncs
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: a line whose length is not known yet is assumed to fit
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: after a lip-sync failure the shot becomes a voice-over
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: narration plus a line is a voice-over, narration first
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: two lines are a voice-over in order, each in its own voice
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: a character without a voice falls back to the narrator voice
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: an unknown speaker is read by the narrator and flagged
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/dialogue_planner_test.dart: plans come back in shot order
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: the first call registers a device, and later calls reuse it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: many calls at once register only one device
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: the credential survives a new instance over the same storage
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: a failed registration is not remembered, so the next call tries again
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: the signed-in flag is stored, and clear forgets the device and the flag
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: a signed-in device that lost its credential does not quietly become a new wallet
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: an unreadable stored credential is treated as missing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/kv_identity_test.dart: replaceDevice stores the new credential
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: switch and segmented control a switch reports the opposite value, is a 48 point target, and can be disabled
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: switch and segmented control a segmented control answers with the tapped value, also the chosen one
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: switch and segmented control a segmented control has two to four segments
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: snackbar shows a message and closes itself after its time
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: snackbar a new message replaces the old one, and a tap closes it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: snackbar an action runs and closes the message
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: snackbar it sits above the safe area and any bottom bar
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: loading a determinate bar fills to its value and says so
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: loading an unknown value moves, and stands still under Reduce Motion
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: loading the spinner has a spoken label
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider a tap on the track sets the nearest step
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider dragging follows the finger and stops at the ends
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider in a right-to-left layout the start is on the right
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider the keyboard moves it: arrows, Page, Home and End
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider right to left swaps the arrows
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider screen readers hear the value with the zone and can increase and decrease
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider a zone slider shows the zone icon and the Recommended mark; a plain one shows neither
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider each zone has its own icon and colour
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: slider a slider with nothing to choose, or switched off, does not move or crash
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: status chip every shot and clip state has its own words and an icon
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: shot card shows the number, status, motion and cost, and reads them as one label
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: shot card an animated shot says Animated; a working one shows a spinner
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: shot card the picture area follows the video shape
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: shot card a broken picture shows a mark, not a crash
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: character sheet four labelled portraits, a redo on each, and a voice row
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: character sheet Approve waits until all four portraits are ready
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: character sheet an approved character shows Approved and cannot be redone
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: progress panel shows done of total, the step, and Cancel
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: progress panel nothing to count yet shows a moving bar and no Cancel when none is given
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: video preview shows the time, plays and pauses
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: video preview autoplay starts at once; a caption is drawn over the picture
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: video preview tapping the scrub bar seeks, and the screen reader can skip
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: video preview a video that cannot play shows the message, not a black box
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: video preview the player is let go when the preview goes, and replaced when the address changes
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: balance chip, pack card, referral card the balance is formatted, says what it is, and taps
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: balance chip, pack card, referral card owing credits shows a warning mark and says so; unread shows a dash
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: balance chip, pack card, referral card a pack shows credits, price and the final-sale line
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: balance chip, pack card, referral card the best-fit pack is marked; a busy pack ignores taps; no price shows credits alone
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: balance chip, pack card, referral card the referral card shows the code left to right with its counts, and Copy and Share work
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: balance chip, pack card, referral card before the code is known the card waits and the buttons are off
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: sound picker starts on None with the rights notice, and no volume
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: sound picker Library opens the tracks; choosing one downloads it, closes the sheet and shows the volume
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: sound picker a preview fetches the track and hands it to the player
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: sound picker My audio file picks the person's file; None clears it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: sound picker a failed download shows the error in the sheet and keeps it open
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: every p4b component together light, left to right, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: every p4b component together light, right to left, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: every p4b component together dark, left to right, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/widgets_p4b_test.dart: every p4b component together dark, right to left, 200% text, a 320 point screen: no overflow
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: foreground service host keepAlive and release drive the service, and only timeouts come through
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: the notification words come from the app when it supplies them
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service free space comes from the phone
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service a project size adds up only that project's files
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service a store running in memory has no file sizes
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service the gallery name is stamped with the time
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service saving copies the real file path to the gallery
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service saving a file that is not there, or a gallery that refuses, is a clear error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service sharing passes the file and a type guessed from its name
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service deleting a project deletes its store data and its render pieces
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_files_test.dart: file service the pictures and audio export is stored with the project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider renders the pictures it has, keeps the device awake and lets go
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider the sound choice goes into the plan
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider a device that cannot render is told so and offered the export
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider too little free space stops it before it starts
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider nothing to render is an error, not an empty video
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider a failed render offers the export and still lets the device go
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider an unexpected exception becomes a render error
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider a second start while one runs does nothing; cancel ends it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider the system ending background work shows a resume prompt
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: render provider save and share use the finished video
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: joining plans each episode starts where the one before ended
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: joining plans one sound can be laid under the whole joined video; none means none
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: joining plans nothing to join, or a different size, is refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series a series is made from a project with its approved characters
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series a new episode inherits the bible and copies the cast at no cost
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series the summary is edited by hand or by the AI, at most 150 words
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series locations are saved and a series can be deleted
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series compile joins the episodes into one render, for free
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series compile takes one background sound for the whole video
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series deleting a series also deletes its compiled video folder, and leaves the episodes
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: series compile with nothing finished, or a render failure, says so
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: app scope builds every provider and loads the first screen's data
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: app scope the web build has the web checkout and no store billing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: app scope a bad part does not stop the rest from loading
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: app scope signing in refreshes the wallet
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_p3b_b_test.dart: app scope a signed-out device in the wallet read opens sign-in
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: theme starts on the phone setting, saves a choice, and loads it back
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: theme an unknown saved value falls back to the phone setting
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: language there are 20 languages and three are right to left
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: language phone language tags map to supported languages
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: language the app language follows the phone until one is chosen, and the choice is kept
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: language an unsupported language is refused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: language a phone language change is picked up
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: flags costs and switches come from the server, with the blueprint numbers before that
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: flags only English is offered until the server says otherwise
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: flags a failed fetch keeps the last good copy and reports the problem
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: flags an update-required answer is flagged
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: projects list create saves at once and lists it, sorted newest first by default
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: projects list sizes are shown, and a size that cannot be read counts as empty
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: projects list delete removes the project
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: projects list a copy has its own files and keeps paid clips
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: projects list a copy without pictures can change shape
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: projects list copying a project that does not exist gives nothing
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: open project create, edit and save
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: open project opening a project that does not exist says so
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: open project autosave happens after a pause
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: open project the shape cannot change once it is locked
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: open project a style change is applied, or a copy is offered when pictures exist
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/providers_basic_test.dart: open project a failed save keeps the edits and reports it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: render bridge events are parsed from the channel maps
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: render bridge unknown or malformed events are ignored
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: render bridge the method calls use the agreed names and arguments
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: keystore identity only text is stored, and keys are listed by prefix
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: keystore identity the credential is registered once and then reused
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: keystore identity a signed-in device that lost its credential is sent to sign-in, not given a new wallet
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service the phone speaks first, the file is stored and its length is read
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service a chosen device voice is used by name
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service a studio voice goes to the cloud with the charge length
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service a cloud voice chosen by id goes to the cloud
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service Hebrew, Bengali and Urdu always use the cloud
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service a language the phone has no voice for uses the cloud
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/referral_math_test.dart: bonus is 10% rounded down
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/referral_math_test.dart: only packs of 90 or more qualify
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/referral_math_test.dart: caps inside both caps
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/referral_math_test.dart: caps the 21st referral is not paid
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/referral_math_test.dart: caps bonus credit cap
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/referral_math_test.dart: referrer share is paid after 14 days
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service a failing, hanging, throwing or non-wav engine falls back to the cloud
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service a preview is sent to the cloud as a preview when the phone cannot do it
+✅ /home/runner/work/VideoMilla/VideoMilla/app/test/android_adapters_test.dart: voice service voices lists the phone voices first, then the cloud ones
+::endgroup::
+
+🎉 566 tests passed.
