@@ -126,8 +126,8 @@ class _HarnessState extends State<_Harness> {
     return RenderSpec(width: 720, height: 1280, segments: segments, audioEvents: audio, captions: captions, totalMs: at);
   }
 
-  Future<void> _run(String label, String project, Future<RenderSpec> Function() build) async {
-    if (_busy) return;
+  Future<bool> _run(String label, String project, Future<RenderSpec> Function() build) async {
+    if (_busy) return false;
     setState(() => _busy = true);
     try {
       final spec = await build();
@@ -144,11 +144,39 @@ class _HarnessState extends State<_Harness> {
       if ((firstDone ?? 0) > 0) _say('$label resumed: $firstDone groups were already done');
       await _bridge.saveToGallery('${_dir.path}/${result.path.replaceAll('/', '_')}', 'g15_$project.mp4');
       _say('$label saved to the gallery as g15_$project.mp4');
+      return true;
     } on Object catch (e) {
       _say('$label FAILED: $e');
+      return false;
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  // A new name every time, so tests 1 to 3 always render from scratch and the time is real.
+  String _fresh(String name) => '$name-${DateTime.now().millisecondsSinceEpoch}';
+
+  Future<void> _clipTest() async {
+    final done = <File>[
+      await for (final f in _dir.list())
+        if (f is File && f.path.split('/').last.startsWith('captions-') && f.path.endsWith('_render.mp4')) f,
+    ]..sort((a, b) => a.path.compareTo(b.path));
+    if (done.isEmpty) {
+      _say('Run test 1 first');
+      return;
+    }
+    // Only 6 s of the 33 s captions video is asked for: the result must be 15 s long.
+    final ref = done.last.path.split('/').last;
+    await _run('Clip', _fresh('clip'), () => _spec(3, clipRef: ref, clipMs: 6000));
+  }
+
+  // Keeps one name until its video is finished AND shown here, so a closed app can carry on.
+  Future<void> _resumeTest() async {
+    final marker = File('${_dir.path}/resume.txt');
+    final name = await marker.exists() ? await marker.readAsString() : _fresh('resume');
+    await marker.writeAsString(name, flush: true);
+    final ok = await _run('Close-the-app', name, () => _spec(30));
+    if (ok) await marker.delete();
   }
 
   Widget _button(String label, VoidCallback onTap) => GestureDetector(
@@ -168,13 +196,10 @@ class _HarnessState extends State<_Harness> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: <Widget>[
-              _button('1. Captions test (33 s)', () => _run('Captions', 'captions', () => _spec(_scripts.length))),
-              _button('2. Long test (90 s)', () => _run('Long', 'long', () => _spec(30))),
-              _button('3. Clip test (run 1 first)', () => _run('Clip', 'clip', () async {
-                    const out = 'captions/render.mp4';
-                    if (!await File('${_dir.path}/captions_render.mp4').exists()) throw StateError('Run test 1 first');
-                    return _spec(3, clipRef: out, clipMs: 6000);
-                  })),
+                      _button('1. Captions test (33 s)', () => _run('Captions', _fresh('captions'), () => _spec(_scripts.length))),
+              _button('2. Long test (90 s)', () => _run('Long', _fresh('long'), () => _spec(30))),
+              _button('3. Clip test (run 1 first)', _clipTest),
+              _button('4. Close-the-app test (90 s)', _resumeTest),
               Text(_progress, style: const TextStyle(fontSize: 17, color: Color(0xFF111114))),
               for (final line in _log) Padding(padding: const EdgeInsets.only(top: 8), child: Text(line, style: const TextStyle(fontSize: 15, color: Color(0xFF111114)))),
             ],
