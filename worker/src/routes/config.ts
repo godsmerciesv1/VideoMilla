@@ -46,10 +46,15 @@ export async function cfg<T = unknown>(db: D1Database, key: string): Promise<T |
 }
 
 /** `GET /v1/config`: prices, packs, flags and languages. The apps never hard-code these. */
-export async function handleConfig(env: Env): Promise<Response> {
+export async function handleConfig(env: Env, platform: string): Promise<Response> {
   const all = await loadConfig(env.DB);
   const out: ConfigMap = { version: all.config_version ?? 0 };
   for (const k of CLIENT_KEYS) if (k in all) out[k] = all[k];
+  // Each app sees one Cartoon Me switch: the one for its own platform.
+  if (out.flags && typeof out.flags === 'object') {
+    const { cartoon_me_web_enabled: web, ...flags } = out.flags as Record<string, unknown>;
+    out.flags = platform === 'web' ? { ...flags, cartoon_me_enabled: web === true } : flags;
+  }
   // The web packs also carry the price Polar will charge, so the app can show it before the person taps Buy.
   const base = typeof all.polar_api_base === 'string' ? all.polar_api_base : 'https://api.polar.sh/v1';
   if ('packs_polar' in out) out.packs_polar = await addDisplayPrices(out.packs_polar, base, env.POLAR_ACCESS_TOKEN);

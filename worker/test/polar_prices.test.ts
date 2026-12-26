@@ -115,7 +115,7 @@ describe('GET /v1/config', () => {
     await setConfig('packs_play', [{ product_id: 'p25', credits: 25 }]);
     clearConfigCache();
     stubFetch({ prod_160: product(499), prod_350: product(999), prod_750: product(1999) });
-    const body = (await (await handleConfig(e('tok'))).json()) as Record<string, any>;
+    const body = (await (await handleConfig(e('tok'), 'web')).json()) as Record<string, any>;
     expect(body.packs_polar.map((p: any) => p.display_price.amount)).toEqual([499, 999, 1999]);
     expect(body.packs_polar[0].credits).toBe(160);
     expect(body.packs_play).toEqual([{ product_id: 'p25', credits: 25 }]);
@@ -124,7 +124,7 @@ describe('GET /v1/config', () => {
     await setConfig('packs_polar', packs3());
     clearConfigCache();
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('down'); }));
-    const body = (await (await handleConfig(e('tok'))).json()) as Record<string, any>;
+    const body = (await (await handleConfig(e('tok'), 'web')).json()) as Record<string, any>;
     expect(body.packs_polar).toHaveLength(3);
     expect(body.packs_polar[0].display_price).toBeUndefined();
   });
@@ -133,7 +133,7 @@ describe('GET /v1/config', () => {
     await setConfig('polar_api_base', 'https://sandbox-api.polar.sh/v1');
     clearConfigCache();
     const f = stubFetch({ prod_160: product(499) });
-    await handleConfig(e('tok'));
+    await handleConfig(e('tok'), 'web');
     expect((f.mock.calls[0] as [string])[0]).toContain('https://sandbox-api.polar.sh/v1/products/');
     await setConfig('polar_api_base', 'https://api.polar.sh/v1');
   });
@@ -141,7 +141,7 @@ describe('GET /v1/config', () => {
     await setConfig('packs_polar', []);
     clearConfigCache();
     const f = stubFetch({});
-    await handleConfig(e('tok'));
+    await handleConfig(e('tok'), 'web');
     expect(f).not.toHaveBeenCalled();
   });
 });

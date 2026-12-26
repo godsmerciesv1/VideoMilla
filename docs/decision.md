@@ -137,7 +137,7 @@ Where entries below replaced each other, this is what governs now.
 | L-21 | Found with the Polar price work: (a) field names are from Polar's docs, not a live call; confirm at G12. Polar's price may or may not include tax depending on the product's tax setting (`tax_behavior`), so the card may need a "plus tax" note, which I have not added; (b) the web price is shown in one currency, the first fixed one (US dollars when present); (c) the Worker's Polar token needs the `products:read` scope | Open |
 | L-22 | Found in p4a: (a) **G3 did not compile the pinned packages.** A package is only compiled once code imports it, so another pinned package could break the same way when first used (`video_player` in p4b, `wakelock_plus` and `package:web` in the web renderer, `in_app_purchase` on the web build). The check workflow must build the web app and a debug Android app as soon as `main.dart` exists (p6a), and until then each first import is tested in CI the same day; (b) nothing in p4a has been seen on a phone: the selection handle and menu, the sheet swipe, keyboard activation and the focus ring on the web, and the look of every widget are judged on your Redmi A5 (D-047); (c) the shell (p6a) must put `AppThemeScope` above `WidgetsApp` (D-226 e); (d) `phosphoricons_flutter` is an unofficial package (D-225) | Open |
 | L-23 | Found in p4b: (a) **Nothing yet turns a stored media reference into an address the player can open** (`file:` on Android, a `blob:` address from the stored bytes on the web) or plays an audio preview. The screens and the app shell (p5, p6a) must supply this resolver, and `networkUrl` with a `file:` address has not been tried on the phone; (b) `video_player`'s web part has not been compiled yet, the web build does that (p6a); (c) nothing in p4b has been seen on a phone: the slider by touch and with TalkBack, the snackbar position, the preview, and how the cards look are judged on your Redmi A5 (D-047); (d) the shot card's cost badge shows the number with a coin icon and no word; (e) the SoundPicker shows the file name of the person's own audio from its path | Open |
-| L-24 | `POST /image` accepts reference pictures without running a face check, so a changed app could send a photo of a real person straight to it. A blanket check would also reject the realistic cast portraits of Photoreal Story | Open: needs a design (for example, the server remembering which pictures it made) before launch |
+| L-24 | `POST /image` accepts reference pictures without running a face check, so a changed app could send a photo of a real person straight to it. A blanket check would also reject the realistic cast portraits of Photoreal Story | **Accepted risk** (owner, 2026-12-26): left as it is |
 | L-25 | Cartoon Me is unproven: (a) the face-count and age question has never been run against the real models; (b) the screen that picks the photo must delete the picker's cached copy (`p5a`); (c) not tried in a browser or on a phone | Open: (a) before the flag is turned on |
 | L-26 | Phone gates passed their latest safe point without being run: G1 (before `a2`), G15 (before `n1`), G8 (before `wd`). Both renderers and the video providers are unproven | Open |
 
@@ -490,10 +490,21 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | Gate | State | Latest safe point | Needs |
 | --- | --- | --- | --- |
 | G3, G5, G13 | Passed | - | - |
-| G15 Android render | **Not run, overdue** | Was before `n1` | A test APK and the Redmi A5 |
+| G15 Android render | **Run once, failed** (D-234); retest pending | Before more renderer work | The new test APK on the Redmi A5 |
 | G1 browser render | **Not run, overdue** | Was before `a2` | The Mediabunny bundle (`p7a`, can be brought forward) and the phone |
 | G2 style and character | Not run, overdue | Was before `wb` | Workers AI and the owner's judgement |
 | G8 video providers | Not run, overdue | Was before `wd` | Provider keys and money |
 | G6 ledger on real D1 | Local simulator only | Before deployment | A deployment (G4) |
 | G4, G7, G9 to G12, G14, G16 | Not run | As in the blueprint | Deployment and accounts |
+
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-233 | **G15 test APK built** (run 51898100555, branch `g15-spike`, commit 0becdfd). A throwaway harness (`lib/main_g15.dart`, not on `main`) drives the real Android renderer: captions in 11 scripts, a 90 s render, and a clip segment. Installed as a separate app id (`…videomilla.g15`). `.github/workflows/g15_apk.yml` is on `main` so it can be rebuilt by hand. It uses the phone's system fonts (bundled fonts arrive in `p7a`) and does not test background sound | Owner asked for G15 before more is built on the renderer. G15 stays **not passed** until run on the Redmi A5 |
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-234 | **G15 first run on the Redmi A5 failed.** (1) Captions and zoom or pan appeared only on the first segment of each group of three: Media3 gives effects the time within the group, and the code treated it as time within the segment. (2) Clip segments had no end point, so a longer clip ran in full and pushed the sound out of step. Both fixed. Passed on the phone: beeps matched picture changes (captions and long videos), Latin, Thai, Bengali and Korean captions drew correctly, ABI arm64-v8a, hardware encoder present. Not measured: render speed, background and resume, the other seven scripts | Owner's videos and screenshots |
+| D-235 | **No monthly Cartoon Me limit.** Config `cartoon_me.portraits_per_30_days` can bring one back. Changes D-230 and blueprint Section 55.2 | Owner: the user pays for each portrait |
+| D-236 | **Cartoon Me has one switch per platform:** `cartoon_me_enabled` (Android, on only after Google approves) and `cartoon_me_web_enabled` (web, on at launch once the adult check passes with the real models). Each app receives only its own | Owner decision |
 
