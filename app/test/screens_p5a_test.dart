@@ -1,0 +1,165 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:videomilla/app_scope.dart';
+import 'package:videomilla/core/models/app_config.dart';
+import 'package:videomilla/core/models/shot.dart';
+import 'package:videomilla/core/models/style_preset.dart';
+import 'package:videomilla/platform/platform_registry.dart';
+import 'package:videomilla/platform/shared/backend_project_store.dart';
+import 'package:videomilla/platform/shared/worker_client.dart';
+import 'package:videomilla/screens/animate_screen.dart';
+import 'package:videomilla/screens/app_nav.dart';
+import 'package:videomilla/screens/character_screen.dart';
+import 'package:videomilla/screens/home_screen.dart';
+import 'package:videomilla/screens/render_screen.dart';
+import 'package:videomilla/screens/scene_review_screen.dart';
+import 'package:videomilla/screens/script_screen.dart';
+import 'package:videomilla/screens/shot_board_screen.dart';
+import 'package:videomilla/screens/shot_detail_screen.dart';
+import 'package:videomilla/screens/style_screen.dart';
+
+import 'support/fakes.dart';
+import 'support/p3b_fakes.dart';
+import 'support/provider_support.dart';
+import 'support/widget_harness.dart';
+
+class _Nav implements AppNav {
+  final List<AppRoute> visited = <AppRoute>[];
+  @override
+  void go(AppRoute route, {String? id}) => visited.add(route);
+  @override
+  void back() {}
+}
+
+late FakeVoice _voice;
+
+AppProviders _app(BackendProjectStore store) {
+  _voice = FakeVoice(store);
+  return AppScope.create(AppScopeDeps(
+    services: PlatformServices(
+      platform: 'android',
+      client: WorkerClient(baseUrl: 'https://api.test', identity: FakeIdentity(), version: '1.0.0'),
+      identity: FakeIdentity(),
+      store: store,
+      structure: FakeStructure(),
+      image: FakeImages(),
+      voice: _voice,
+      clips: FakeClips(store),
+      render: FakeRender(),
+      renderHost: FakeHost(),
+      files: FakeFilesOnStore(store),
+      credits: FakeCredits(),
+      report: FakeReport(),
+      remoteConfig: FakeRemote()..config = const AppConfig(flags: <String, bool>{'purchases_enabled': true}),
+      assist: FakeAssist(),
+      auth: FakeAuth(),
+      referral: FakeReferral(),
+      sound: FakeSound(),
+      purchase: FakePurchase(),
+      webCheckout: null,
+      isStorageDegraded: () => false,
+    ),
+    siteBase: 'https://site.test',
+    styles: (id) async => StylePreset(id: id, name: 'x', styleText: 'x'),
+    fetchText: (u) async => '[]',
+    prepareReference: (b) async => b,
+  ));
+}
+
+Future<AppProviders> _seeded() async {
+  final store = await openStore();
+  await store.saveProject(mkProject(id: 'p1').copyWith(scriptText: 'one two three four five six seven eight nine ten', sceneIds: <String>['sc1']));
+  await store.saveShots('p1', <Shot>[
+    mkShot('s1', visual: 'a red hill', narration: 'Once.'),
+    mkShot('s2', order: 1, visual: 'a blue lake', narration: 'Twice.'),
+  ]);
+  final app = _app(store);
+  await app.current.open('p1');
+  return app;
+}
+
+Future<_Nav> _show(WidgetTester tester, AppProviders app, Widget screen, {Size size = const Size(390, 844), double textScale = 1}) async {
+  final nav = _Nav();
+  await pumpApp(tester, AppScope(app: app, child: AppNavScope(nav: nav, child: screen)), size: size, textScale: textScale);
+  for (var i = 0; i < 5; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  return nav;
+}
+
+void main() {
+  final screens = <String, Widget Function()>{
+    'home': () => const HomeScreen(),
+    'script': () => const ScriptScreen(),
+    'scenes': () => const SceneReviewScreen(),
+    'style': () => const StyleScreen(),
+    'cast': () => const CharacterScreen(),
+    'shots': () => const ShotBoardScreen(),
+    'shot detail': () => const ShotDetailScreen(shotId: 's1'),
+    'animate': () => const AnimateScreen(),
+    'render': () => const RenderScreen(),
+  };
+
+  for (final entry in screens.entries) {
+    for (final size in <Size>[const Size(360, 640), const Size(1200, 800)]) {
+      testWidgets('${entry.key} opens without errors at ${size.width.toInt()} wide', (tester) async {
+        final app = await _seeded();
+        await _show(tester, app, entry.value(), size: size);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await app.dispose();
+      });
+    }
+  }
+
+  testWidgets('home lists the project and New video opens the script screen', (tester) async {
+    final app = await _seeded();
+    final nav = await _show(tester, app, const HomeScreen());
+    expect(find.text('one two three four five six'), findsOneWidget);
+    await tester.tap(find.text('New video'));
+    await tester.pumpAndSettle();
+    expect(nav.visited, <AppRoute>[AppRoute.script]);
+    await app.dispose();
+  });
+
+  group('narration', () {
+    test('every shot gets a voice before rendering, and only once', () async {
+      final app = await _seeded();
+      expect(await app.narration.prepare(), isTrue);
+      expect(_voice.texts, <String>['Once.', 'Twice.']);
+      final shots = await app.deps.services.store.loadShots('p1');
+      expect(shots.every((s) => s.narrationAudioPath != null && s.narrationAudioMs == 2400), isTrue);
+      expect(await app.narration.prepare(), isTrue);
+      expect(_voice.texts, hasLength(2));
+      await app.dispose();
+    });
+
+    test('changing the narrator makes the voices again', () async {
+      final app = await _seeded();
+      await app.narration.prepare();
+      await app.characters.setNarratorVoice('another');
+      await app.narration.prepare();
+      expect(_voice.texts, hasLength(4));
+      await app.dispose();
+    });
+
+    test('a failed voice stops before the render', () async {
+      final app = await _seeded();
+      _voice.fails = true;
+      await app.narration.makeVideo(app.render);
+      expect(app.narration.view.value.error, isNotNull);
+      expect(app.render.view.value.resultPath, isNull);
+      await app.dispose();
+    });
+
+    test('the video made after preparing has the narration in it', () async {
+      final app = await _seeded();
+      final store = app.deps.services.store;
+      await store.saveShots('p1', <Shot>[for (final s in await store.loadShots('p1')) s.copyWith(imagePath: 'p1/${s.id}.jpg', approved: true)]);
+      await app.narration.makeVideo(app.render);
+      final render = app.deps.services.render as FakeRender;
+      expect(render.lastSpec!.audioEvents, hasLength(2));
+      await app.dispose();
+    });
+  });
+}

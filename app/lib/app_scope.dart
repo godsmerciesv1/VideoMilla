@@ -12,6 +12,7 @@ import 'package:videomilla/core/providers/current_project_provider.dart';
 import 'package:videomilla/core/providers/flags_provider.dart';
 import 'package:videomilla/core/providers/locale_provider.dart';
 import 'package:videomilla/core/providers/projects_provider.dart';
+import 'package:videomilla/core/providers/narration_provider.dart';
 import 'package:videomilla/core/providers/purchase_provider.dart';
 import 'package:videomilla/core/providers/reference_provider.dart';
 import 'package:videomilla/core/providers/referral_provider.dart';
@@ -25,6 +26,7 @@ import 'package:videomilla/core/providers/sound_provider.dart';
 import 'package:videomilla/core/providers/theme_provider.dart';
 import 'package:videomilla/core/providers/voice_provider.dart';
 import 'package:videomilla/core/providers/wallet_provider.dart';
+import 'package:videomilla/media_resolver.dart';
 import 'package:videomilla/platform/platform_registry.dart';
 
 /// What the app supplies from outside the core: things that need the Flutter engine or the network library.
@@ -37,6 +39,8 @@ class AppScopeDeps {
     required this.prepareReference,
     this.systemLanguageTag = 'en',
     this.characterTemplatesJson,
+    this.media,
+    this.pickers = const NoPickers(),
   });
 
   final PlatformServices services;
@@ -56,6 +60,10 @@ class AppScopeDeps {
 
   /// Reads the bundled character templates file. Null means the templates are left empty.
   final Future<String> Function()? characterTemplatesJson;
+
+  /// Shows stored pictures and clips. Null means pictures only, from the store.
+  final MediaResolver? media;
+  final InputPickers pickers;
 }
 
 /// Every provider and service the screens use, built once (blueprint F166). Screens and widgets reach it with
@@ -68,6 +76,7 @@ class AppProviders {
     final a = AppProviders._(deps);
     final s = a.services;
 
+    a.media = deps.media ?? StoreMediaResolver(s.store);
     a.theme = ThemeProvider(s.store);
     a.locale = LocaleProvider(s.store, systemLanguageTag: deps.systemLanguageTag);
     a.flags = FlagsProvider(s.remoteConfig);
@@ -113,6 +122,7 @@ class AppProviders {
     a.sound = SoundProvider(s.sound);
     a.voice = VoiceProvider(s.voice, a.current, a.flags);
     a.render = RenderProvider(s.store, s.render, s.renderHost, s.files, a.current, deps.styles);
+    a.narration = NarrationProvider(s.store, s.voice, a.current);
     a.report = ReportProvider(s.report);
     a.assist = AssistProvider(s.assist, a.current);
     a.series = SeriesProvider(s.store, s.assist, s.render, s.renderHost, s.files, deps.styles);
@@ -124,6 +134,10 @@ class AppProviders {
 
   final AppScopeDeps deps;
   final PlatformServices services;
+
+  late final MediaResolver media;
+  late final NarrationProvider narration;
+  InputPickers get pickers => deps.pickers;
 
   late final ThemeProvider theme;
   late final LocaleProvider locale;
@@ -228,6 +242,7 @@ class AppProviders {
     referral.dispose();
     sound.dispose();
     voice.dispose();
+    narration.dispose();
     report.dispose();
     assist.dispose();
     series.dispose();
