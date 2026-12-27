@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:videomilla/app_scope.dart';
 import 'package:videomilla/core/models/project.dart';
 import 'package:videomilla/core/models/style_preset.dart';
+import 'package:videomilla/core/providers/current_project_provider.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/screens/app_nav.dart';

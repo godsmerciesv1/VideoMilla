@@ -88,7 +88,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
     final project = app.current.project;
     final raw = await app.pickers.pickPicture();
     if (raw == null || project == null || !mounted) return;
-    await app.references.load(c.referencePaths);
+    app.references.load(c.referencePaths);
     if (!mounted) return;
     final outcome = await app.references.add(raw, projectId: project.id, confirmRights: () => showReferenceRights(context));
     if (outcome == ReferenceOutcome.added) {
