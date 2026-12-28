@@ -140,6 +140,8 @@ Where entries below replaced each other, this is what governs now.
 | L-24 | `POST /image` accepts reference pictures without running a face check, so a changed app could send a photo of a real person straight to it. A blanket check would also reject the realistic cast portraits of Photoreal Story | **Accepted risk** (owner, 2026-12-26): left as it is |
 | L-25 | Cartoon Me is unproven: (a) the face-count and age question has never been run against the real models; (b) the screen that picks the photo must delete the picker's cached copy (`p5a`); (c) not tried in a browser or on a phone | Open: (a) before the flag is turned on |
 | L-26 | Phone gates passed their latest safe point without being run: G1 (before `a2`), G15 (before `n1`), G8 (before `wd`). The web renderer and the video providers are unproven (G15 passed on 2026-12-26) | Open |
+| L-27 | Image mode (blueprint 5.1: add a picture and the AI describes it and drafts a script) is built nowhere: the Worker has no route for it, so the script screen offers no picture button | Open: needs a Worker `assist` kind with a vision model, then the button |
+| L-28 | For `p6a`: supply `InputPickers` (delete the picker's cached copy) and playable addresses for clips; implement `AppNav`; put `AppScope` above `WidgetsApp`; make Android's Back at the first screen send the app to the background while a video is being made | Open: `p6a` |
 
 ## Phase 2: Models (batch m1)
 
@@ -509,3 +511,12 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | D-236 | **Cartoon Me has one switch per platform:** `cartoon_me_enabled` (Android, on only after Google approves) and `cartoon_me_web_enabled` (web, on at launch once the adult check passes with the real models). Each app receives only its own | Owner decision |
 | D-237 | **G15 second run on the Redmi A5:** all 11 writing systems draw captions; every picture moves; beeps and picture changes within 25 ms; the clip is cut to length (15.06 s); a closed app resumed with 9 of 10 groups done; render speed 0.56x real time for 33 s and 90 s (limit 6x, target 3x). ABI arm64-v8a, hardware encoder. Urdu is drawn with the phone's font, not yet Noto Nastaliq (`p7a`). Readability by native speakers is G7 | Owner's videos and screenshots, APK from 2c67b7c |
 | D-238 | **G15 background run confirmed:** Home pressed at about 40% of a 90 s render; after two minutes it was finished, in 48.5 s (normal speed). Pressing Back closed the screen; the render screen (`p5a`) must keep the running video and show its progress on return | Owner's test |
+
+## Phase 8: create-flow screens (batch p5a)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-239 | **A narration step was missing and is added** (`core/providers/narration_provider.dart`). Nothing made the narrator's audio, so videos would have had no narration. `makeVideo` makes every missing or changed voice, then renders; a lip-synced line is never replaced; a studio voice is charged once per video length | Found while building the render screen; `p3b` had no part for it |
+| D-240 | `p5a` built: F204 to F212. Screens move through `AppNav` and get pictures and files through `MediaResolver` and `InputPickers` (`media_resolver.dart`), so they import no platform code. A redrawn picture keeps its file name, so screens drop the cached copy while it is made. Home reloads its lists each time it opens | Keeps the layering rule; `p6a` supplies the real parts |
+| D-241 | Differences from the blueprint in `p5a`: no captions on/off switch (the project model has only the three caption styles); the script screen has no picture button (L-27). Studio voice appears only once studio voices are configured (G7) | What the earlier layers support |
+
