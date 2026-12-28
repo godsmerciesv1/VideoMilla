@@ -1,6 +1,5 @@
-import 'dart:typed_data';
-
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:videomilla/core/models/account_state.dart';
 import 'package:videomilla/core/models/app_config.dart';

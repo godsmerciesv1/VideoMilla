@@ -16,7 +16,6 @@ import 'package:videomilla/widgets/bottom_action_bar.dart';
 import 'package:videomilla/widgets/error_state.dart';
 import 'package:videomilla/widgets/loading_indicator.dart';
 import 'package:videomilla/widgets/primary_button.dart';
-import 'package:videomilla/widgets/section_header.dart';
 import 'package:videomilla/widgets/segmented_control.dart';
 import 'package:videomilla/widgets/sound_picker.dart';
 
