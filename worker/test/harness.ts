@@ -11,7 +11,7 @@ export type Answer = (n: number, input: any) => unknown;
 
 export interface FakeAi {
   /** Answers per task. A function gets the 1-based call number for that task. Default is a good answer. */
-  answers: Partial<Record<'structure' | 'ideas' | 'script' | 'character' | 'summary' | 'vision' | 'image' | 'tts', Answer>>;
+  answers: Partial<Record<'structure' | 'ideas' | 'script' | 'character' | 'summary' | 'picture' | 'vision' | 'image' | 'tts', Answer>>;
   /** Make the guard / classifier say "unsafe" when the text contains this marker. */
   unsafeMarker: string;
   calls: Call[];
@@ -52,6 +52,7 @@ export function fakeAi(): FakeAi & { run: (model: string, input: any) => Promise
       else if (system.includes('Rewrite the script as asked')) task = 'script';
       else if (system.includes('Turn the sentence into')) task = 'character';
       else if (system.includes('Update the series summary')) task = 'summary';
+      else if (JSON.stringify(input).includes('script from this picture')) task = 'picture';
       else if (JSON.stringify(input).includes('reference picture')) task = 'vision';
       f.calls.push({ model, task, input: form ? { ...input, form } : input });
       const n = f.calls.filter((c) => c.task === task).length;
@@ -66,6 +67,7 @@ export function fakeAi(): FakeAi & { run: (model: string, input: any) => Promise
         case 'script': return content({ script: 'A better script that is long enough to pass the checks.' });
         case 'character': return content({ name: 'Mara', age_band: 'child', build: 'small', hair: 'braids', skin_tone: 'brown', outfit: 'coat', signature: 'lantern', expressions: ['smile'] });
         case 'summary': return content({ summary: 'Mara found the lantern and met Tom.' });
+        case 'picture': return content({ script: 'A small boat waits on a calm lake at dawn.' });
         case 'vision': return content({ face: false, explicit: false });
         case 'image': return { image: PNG_B64 };
         case 'tts': return MP3;

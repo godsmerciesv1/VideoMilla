@@ -110,6 +110,7 @@ class Project {
     this.aspectLocked = false,
     this.styleId = StyleId.storybook,
     this.captionStyle = CaptionStyle.bold,
+    this.captionsOn = true,
     this.targetLengthS = 30,
     this.brief = const Brief(),
     this.scriptText = '',
@@ -131,6 +132,7 @@ class Project {
         aspectLocked: readBool(json['aspectLocked']),
         styleId: styleIdFromWire(json['styleId']),
         captionStyle: enumFromName(CaptionStyle.values, json['captionStyle'], orElse: CaptionStyle.bold),
+        captionsOn: json['captionsOn'] != false,
         targetLengthS: readInt(json['targetLengthS'], 30),
         brief: Brief.fromJson(readMap(json['brief'])),
         scriptText: readString(json['scriptText']),
@@ -153,6 +155,9 @@ class Project {
   final bool aspectLocked;
   final StyleId styleId;
   final CaptionStyle captionStyle;
+
+  /// Whether captions are drawn into the video.
+  final bool captionsOn;
   final int targetLengthS;
   final Brief brief;
   final String scriptText;
@@ -172,6 +177,7 @@ class Project {
     bool? aspectLocked,
     StyleId? styleId,
     CaptionStyle? captionStyle,
+    bool? captionsOn,
     int? targetLengthS,
     Brief? brief,
     String? scriptText,
@@ -193,6 +199,7 @@ class Project {
         aspectLocked: aspectLocked ?? this.aspectLocked,
         styleId: styleId ?? this.styleId,
         captionStyle: captionStyle ?? this.captionStyle,
+        captionsOn: captionsOn ?? this.captionsOn,
         targetLengthS: targetLengthS ?? this.targetLengthS,
         brief: brief ?? this.brief,
         scriptText: scriptText ?? this.scriptText,
@@ -213,6 +220,7 @@ class Project {
         'aspectLocked': aspectLocked,
         'styleId': styleId.wire,
         'captionStyle': captionStyle.name,
+        'captionsOn': captionsOn,
         'targetLengthS': targetLengthS,
         'brief': brief.toJson(),
         'scriptText': scriptText,
@@ -235,6 +243,7 @@ class Project {
       other.aspectLocked == aspectLocked &&
       other.styleId == styleId &&
       other.captionStyle == captionStyle &&
+      other.captionsOn == captionsOn &&
       other.targetLengthS == targetLengthS &&
       other.brief == brief &&
       other.scriptText == scriptText &&
@@ -256,6 +265,7 @@ class Project {
         aspectLocked,
         styleId,
         captionStyle,
+        captionsOn,
         targetLengthS,
         brief,
         scriptText,

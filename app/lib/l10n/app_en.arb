@@ -356,5 +356,6 @@
   "renderExport": "Save the pictures and audio",
   "renderWatch": "Watch",
   "renderMake": "Make video",
-  "renderAgain": "Make again"
+  "renderAgain": "Make again",
+  "scriptFromPicture": "Start from a picture"
 }

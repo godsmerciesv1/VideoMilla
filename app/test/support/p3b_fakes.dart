@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'dart:async';
 
 import 'package:videomilla/core/models/account_state.dart';
@@ -59,6 +61,15 @@ class FakeReport implements ReportService {
 }
 
 class FakeAssist implements AssistService {
+  final List<Uint8List> pictures = <Uint8List>[];
+
+  @override
+  Future<AssistResult<String>> scriptFromPicture({required Uint8List image, required String language, required String projectId, required String key, int? targetLengthS}) async {
+    _check(key);
+    pictures.add(image);
+    return AssistResult<String>(value: 'A script about the picture.', charged: charged, freeRemaining: freeRemaining);
+  }
+
   Object? failWith;
   int freeRemaining = 2;
   int charged = 0;
@@ -308,6 +319,11 @@ class FakeRender implements RenderService {
 }
 
 class FakeHost implements RenderHost {
+  int sentAway = 0;
+
+  @override
+  Future<void> moveToBackground() async => sentAway++;
+
   int kept = 0;
   int released = 0;
   final StreamController<void> timeoutController = StreamController<void>.broadcast();

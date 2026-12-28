@@ -15,6 +15,9 @@ import 'package:videomilla/platform/android/render_bridge.dart';
 import 'support/fakes.dart';
 
 class _Bridge implements RenderBridge {
+  @override
+  Future<void> moveToBackground() async {}
+
   final StreamController<RenderEvent> controller = StreamController<RenderEvent>.broadcast();
   int started = 0;
   int stopped = 0;

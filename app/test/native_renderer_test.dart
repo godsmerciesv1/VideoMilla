@@ -10,6 +10,9 @@ import 'package:videomilla/platform/android/native_renderer.dart';
 import 'package:videomilla/platform/android/render_bridge.dart';
 
 class FakeBridge implements RenderBridge {
+  @override
+  Future<void> moveToBackground() async {}
+
   final StreamController<RenderEvent> controller = StreamController<RenderEvent>.broadcast();
   int free = 1024 * 1024 * 1024;
   bool encoder = true;
@@ -52,6 +55,11 @@ class FakeBridge implements RenderBridge {
 }
 
 class FakeHost implements RenderHost {
+  int sentAway = 0;
+
+  @override
+  Future<void> moveToBackground() async => sentAway++;
+
   int kept = 0;
   int released = 0;
 

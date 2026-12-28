@@ -55,6 +55,9 @@ abstract interface class RenderHost {
   Future<void> keepAlive();
   Future<void> release();
 
+  /// Sends the app behind the others without closing it, so a video being made carries on. Nothing on the web.
+  Future<void> moveToBackground();
+
   /// Fires when the system ends the background work (Android 15 timeout). Progress is already checkpointed.
   Stream<void> get timeouts;
 }

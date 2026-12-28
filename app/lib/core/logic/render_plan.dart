@@ -110,7 +110,7 @@ RenderPlan buildRenderPlan({
     var offset = cursor;
     for (final p in pieces) {
       audio.add(AudioEvent(path: p.path, offsetMs: offset, durationMs: p.ms, kind: p.kind, characterId: p.who));
-      for (final c in splitCaptions(p.text, Duration(milliseconds: p.ms), maxCharsPerLine: captionMax)) {
+      for (final c in project.captionsOn ? splitCaptions(p.text, Duration(milliseconds: p.ms), maxCharsPerLine: captionMax) : const <Caption>[]) {
         captions.add(Caption(startMs: offset + c.startMs, endMs: offset + c.endMs, text: c.text));
       }
       offset += p.ms;

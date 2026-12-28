@@ -6,6 +6,9 @@ import 'package:videomilla/platform/android/render_bridge.dart';
 /// Keeps rendering alive in the background (blueprint F137): starts and stops the Android foreground service
 /// through the bridge, and passes on the Android 15 timeout. The service itself is Kotlin (`RenderForegroundService`).
 class ForegroundServiceHost implements RenderHost {
+  @override
+  Future<void> moveToBackground() => _bridge.moveToBackground();
+
   ForegroundServiceHost(this._bridge, {this.texts});
 
   final RenderBridge _bridge;

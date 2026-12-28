@@ -28,6 +28,9 @@ const List<String> _probeCodecs = <String>['avc1.640028', 'avc1.4d0028', 'avc1.4
 ///
 /// Unproven until gate G1 (speed, caption shaping, encoders on the Redmi A5).
 class WebRenderer implements RenderService, RenderHost {
+  @override
+  Future<void> moveToBackground() async {} // a browser tab cannot be sent away, and leaving it is warned about
+
   WebRenderer(
     this._store,
     this._checkpoints, {

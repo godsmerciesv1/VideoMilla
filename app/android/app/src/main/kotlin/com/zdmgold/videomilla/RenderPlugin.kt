@@ -32,7 +32,7 @@ object RenderEvents {
  * The bridge to Dart (blueprint F140). Channel `videomilla/render` takes the calls below; `videomilla/render/progress`
  * carries the events. The names and shapes are the contract in app/lib/platform/android/render_bridge.dart.
  */
-class RenderPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
+class RenderPlugin(private val moveToBack: () -> Unit = {}) : FlutterPlugin, MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
     private lateinit var context: Context
     private lateinit var methods: MethodChannel
     private lateinit var events: EventChannel
@@ -69,6 +69,10 @@ class RenderPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, EventChanne
                     .putExtra(RenderForegroundService.EXTRA_RENDERING, call.argument<String>("rendering")),
                 result,
             )
+            "moveToBack" -> {
+                moveToBack()
+                result.success(null)
+            }
             "stopService" -> {
                 context.stopService(Intent(context, RenderForegroundService::class.java))
                 result.success(null)

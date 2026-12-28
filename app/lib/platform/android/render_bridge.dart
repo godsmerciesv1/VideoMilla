@@ -80,6 +80,8 @@ abstract interface class RenderBridge {
   Future<void> startRender(String specPath);
   Future<void> cancel();
 
+  Future<void> moveToBackground();
+
   /// Copies an MP4 into the gallery through MediaStore (no storage permission) and returns its display name.
   Future<String> saveToGallery(String path, String displayName);
 
@@ -121,6 +123,9 @@ class MethodChannelRenderBridge implements RenderBridge {
 
   @override
   Future<void> startRender(String specPath) => _methods.invokeMethod<void>('startRender', <String, Object?>{'specPath': specPath});
+
+  @override
+  Future<void> moveToBackground() => _methods.invokeMethod<void>('moveToBack');
 
   @override
   Future<void> cancel() => _methods.invokeMethod<void>('cancel');

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/models/character_profile.dart';
 import 'package:videomilla/core/models/json_helpers.dart';
@@ -68,6 +71,27 @@ class AssistAdapter implements AssistService {
         'project_id': projectId,
         'target_length_s': ?targetLengthS,
         if (tone != null && tone.trim().isNotEmpty) 'tone': tone.trim(),
+      },
+      key,
+    );
+    return _text(json);
+  }
+
+  @override
+  Future<AssistResult<String>> scriptFromPicture({
+    required Uint8List image,
+    required String language,
+    required String projectId,
+    required String key,
+    int? targetLengthS,
+  }) async {
+    final json = await _call(
+      <String, dynamic>{
+        'kind': 'picture',
+        'image': base64Encode(image),
+        'language': language,
+        'project_id': projectId,
+        'target_length_s': ?targetLengthS,
       },
       key,
     );

@@ -45,6 +45,15 @@ abstract interface class AssistService {
     String? tone,
   });
 
+  /// Image mode: a script written from one prepared picture. The server refuses real faces.
+  Future<AssistResult<String>> scriptFromPicture({
+    required Uint8List image,
+    required String language,
+    required String projectId,
+    required String key,
+    int? targetLengthS,
+  });
+
   /// A sentence becomes a full profile.
   Future<AssistResult<CharacterProfile>> buildCharacter(
     String sentence, {

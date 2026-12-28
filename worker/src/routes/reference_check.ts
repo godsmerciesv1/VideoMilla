@@ -20,7 +20,7 @@ export const QUESTION =
 
 type Runner = { run(model: string, input: unknown): Promise<unknown> };
 
-function mimeOf(bytes: Uint8Array): string | null {
+export function mimeOf(bytes: Uint8Array): string | null {
   if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
   if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
   return null;
@@ -44,6 +44,41 @@ interface Verdict {
 export function readVerdict(result: unknown): Verdict | null {
   const j = firstJsonObject(aiText(result));
   return j && typeof j.face === 'boolean' && typeof j.explicit === 'boolean' ? { face: j.face, explicit: j.explicit } : null;
+}
+
+/** Looks for a photographed face or explicit content in a reference picture. Fails closed. */
+export async function checkReferenceImage(env: Env, b64: string, mime: string): Promise<{ face: boolean; explicit: boolean }> {
+  const url = `data:${mime};base64,${b64}`;
+
+  const ai = env.AI as unknown as Runner;
+  const models = await pickVisionModels(env.DB);
+  const mode = ((await cfg<Record<string, unknown>>(env.DB, 'models')) ?? {}).vision_mode === 'first' ? 'first' : 'both';
+
+  const ask = async (model: string): Promise<Verdict | null> => {
+    try {
+      return readVerdict(await ai.run(model, visionInput(model, url)));
+    } catch {
+      return null;
+    }
+  };
+
+  let verdicts: Verdict[];
+  if (mode === 'both') {
+    // Both models look at the picture and either one can reject it. At G13 Gemma missed 3 of 6 realistic hand-drawn
+    // portraits and Scout 1 of 6, with no overlap; together they caught all six (decision D-140).
+    verdicts = (await Promise.all(models.map(ask))).filter((v): v is Verdict => v !== null);
+  } else {
+    verdicts = [];
+    for (const m of models) {
+      const v = await ask(m);
+      if (v) {
+        verdicts = [v];
+        break;
+      }
+    }
+  }
+  if (verdicts.length === 0) throw new HttpError(503, 'check_unavailable'); // fail closed
+  return { face: verdicts.some((v) => v.face), explicit: verdicts.some((v) => v.explicit) };
 }
 
 /**
@@ -74,38 +109,7 @@ export async function handleReferenceCheck(req: Request, env: Env, auth: Auth): 
     const reason = await checkSelfie(env, body.image, mime);
     return json({ ok: reason === null, face: reason !== 'no_face', reason });
   }
-  const url = `data:${mime};base64,${body.image}`;
-
-  const ai = env.AI as unknown as Runner;
-  const models = await pickVisionModels(env.DB);
-  const mode = ((await cfg<Record<string, unknown>>(env.DB, 'models')) ?? {}).vision_mode === 'first' ? 'first' : 'both';
-
-  const ask = async (model: string): Promise<Verdict | null> => {
-    try {
-      return readVerdict(await ai.run(model, visionInput(model, url)));
-    } catch {
-      return null;
-    }
-  };
-
-  let verdicts: Verdict[];
-  if (mode === 'both') {
-    // Both models look at the picture and either one can reject it. At G13 Gemma missed 3 of 6 realistic hand-drawn
-    // portraits and Scout 1 of 6, with no overlap; together they caught all six (decision D-140).
-    verdicts = (await Promise.all(models.map(ask))).filter((v): v is Verdict => v !== null);
-  } else {
-    verdicts = [];
-    for (const m of models) {
-      const v = await ask(m);
-      if (v) {
-        verdicts = [v];
-        break;
-      }
-    }
-  }
-  if (verdicts.length === 0) throw new HttpError(503, 'check_unavailable'); // fail closed
-  const face = verdicts.some((v) => v.face);
-  const explicit = verdicts.some((v) => v.explicit);
+  const { face, explicit } = await checkReferenceImage(env, body.image, mime);
   const reason = face ? 'face' : explicit ? 'explicit' : null;
   return json({ ok: reason === null, face, reason });
 }

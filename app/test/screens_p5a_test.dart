@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:videomilla/app_scope.dart';
 import 'package:videomilla/core/models/app_config.dart';
 import 'package:videomilla/core/models/shot.dart';
 import 'package:videomilla/core/models/style_preset.dart';
+import 'package:videomilla/core/providers/narration_provider.dart';
 import 'package:videomilla/platform/platform_registry.dart';
 import 'package:videomilla/platform/shared/backend_project_store.dart';
 import 'package:videomilla/platform/shared/worker_client.dart';
@@ -129,6 +131,46 @@ void main() {
     expect(nav.visited, <AppRoute>[AppRoute.script]);
     await _close(tester, app);
   }, timeout: const Timeout(Duration(seconds: 30)));
+
+  testWidgets('Back on Home leaves the app running while voices or a video are being made', (tester) async {
+    final app = await _seeded();
+    await _show(tester, app, const HomeScreen());
+    final host = app.deps.services.renderHost as FakeHost;
+    app.narration.view.value = const NarrationStatus(busy: true);
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(host.sentAway, 1);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    await _close(tester, app);
+  }, timeout: const Timeout(Duration(seconds: 30)));
+
+  group('picture and captions', () {
+    test('a picture is not sent when the person stops at the warning', () async {
+      final app = await _seeded();
+      final assist = app.deps.services.assist as FakeAssist;
+      expect(await app.assist.draftFromPicture(Uint8List(3), prepare: (b) async => b, confirmRights: () async => false), isNull);
+      expect(assist.pictures, isEmpty);
+      await app.dispose();
+    });
+
+    test('the script written from a picture becomes the project script', () async {
+      final app = await _seeded();
+      await app.assist.draftFromPicture(Uint8List(3), prepare: (b) async => b, confirmRights: () async => true);
+      expect(app.current.project!.scriptText, 'A script about the picture.');
+      await app.dispose();
+    });
+
+    test('with captions off the video has none', () async {
+      final app = await _seeded();
+      final store = app.deps.services.store;
+      await store.saveShots('p1', <Shot>[for (final s in await store.loadShots('p1')) s.copyWith(imagePath: 'p1/${s.id}.jpg', approved: true)]);
+      app.current.update((p) => p.copyWith(captionsOn: false));
+      await app.narration.makeVideo(app.render);
+      expect((app.deps.services.render as FakeRender).lastSpec!.captions, isEmpty);
+      await app.dispose();
+    });
+  });
 
   group('narration', () {
     test('every shot gets a voice before rendering, and only once', () async {

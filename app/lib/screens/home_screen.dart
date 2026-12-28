@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:videomilla/app_scope.dart';
 import 'package:videomilla/core/models/project.dart';
+import 'package:videomilla/core/providers/render_provider.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/core/tokens/icons.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
@@ -97,12 +98,20 @@ class _HomeScreenState extends State<HomeScreen> {
     final t = AppTheme.of(context);
     final nav = AppNavScope.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[app.projects.view, app.series.view, app.wallet.view]),
+      listenable: Listenable.merge(<Listenable>[app.projects.view, app.series.view, app.wallet.view, app.render.view, app.narration.view]),
       builder: (context, _) {
         final projects = app.projects.view.value.projects;
         final series = app.series.view.value.series;
         final wallet = app.wallet.view.value.state;
-        return ScreenScaffold(
+        final stage = app.render.view.value.stage;
+        final making = app.narration.view.value.busy || stage == RenderStage.checking || stage == RenderStage.rendering;
+        // Back on the first screen closes the app. While a video is being made it only sends the app away.
+        return PopScope<Object?>(
+          canPop: !making,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) app.deps.services.renderHost.moveToBackground();
+          },
+          child: ScreenScaffold(
           title: l.appName,
           wordmark: true,
           canGoBack: false,
@@ -132,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ]),
           bottomBar: BottomActionBar(primary: PrimaryButton(label: l.homeNew, icon: AppIconAlias.create, onPressed: () => _create(context))),
-        );
+        ));
       },
     );
   }

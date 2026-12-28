@@ -101,6 +101,22 @@ class AssistProvider {
         (v, c) => v.copyWith(character: c),
       );
 
+  /// Image mode (blueprint 5.1): the rights warning, then the picture is shrunk and a script written from it
+  /// becomes the project's script. Returns null when stopped or refused. The picture is not kept.
+  Future<String?> draftFromPicture(
+    Uint8List raw, {
+    required Future<Uint8List> Function(Uint8List raw) prepare,
+    required Future<bool> Function() confirmRights,
+  }) async {
+    if (!await confirmRights()) return null;
+    final script = await _run<String>(
+      (p, key) async => _service.scriptFromPicture(image: await prepare(raw), language: p.contentLanguage, projectId: p.id, key: key, targetLengthS: p.targetLengthS),
+      (v, text) => v.copyWith(script: text),
+    );
+    if (script != null) useScript(script);
+    return script;
+  }
+
   /// Puts an accepted improved script into the project.
   bool useScript(String script) => _current.update((p) => p.copyWith(scriptText: script));
 

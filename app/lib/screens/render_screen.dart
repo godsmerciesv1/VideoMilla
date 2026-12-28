@@ -105,8 +105,11 @@ class _RenderScreenState extends State<RenderScreen> {
                   AppSwitch(value: app.voice.view.value.studio, onChanged: app.voice.setStudio, label: l.renderStudio),
                 ]),
               if (project != null) ...<Widget>[
-                SectionHeader(l.scriptCaptions),
-                SegmentedControl<CaptionStyle>(
+                Row(children: <Widget>[
+                  Expanded(child: Text(l.scriptCaptions, style: t.text.title2)),
+                  AppSwitch(value: project.captionsOn, onChanged: (on) => app.current.update((x) => x.copyWith(captionsOn: on)), label: l.scriptCaptions),
+                ]),
+                if (project.captionsOn) SegmentedControl<CaptionStyle>(
                   semanticLabel: l.scriptCaptions,
                   selected: project.captionStyle,
                   segments: <Segment<CaptionStyle>>[

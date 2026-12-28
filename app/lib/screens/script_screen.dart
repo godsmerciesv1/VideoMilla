@@ -22,6 +22,7 @@ import 'package:videomilla/widgets/error_state.dart';
 import 'package:videomilla/widgets/language_sheet.dart';
 import 'package:videomilla/widgets/pack_sheet.dart';
 import 'package:videomilla/widgets/primary_button.dart';
+import 'package:videomilla/widgets/reference_warning.dart';
 import 'package:videomilla/widgets/section_header.dart';
 import 'package:videomilla/widgets/segmented_control.dart';
 
@@ -76,6 +77,24 @@ class _ScriptScreenState extends State<ScriptScreen> {
     if (app.assist.view.value.freeRemaining == 0 && !await confirmCost(context, app, l.scriptFromIdea, 1)) return;
     final script = await app.assist.improve(ScriptImprovement.expand);
     if (script != null) app.assist.useScript(script);
+  }
+
+  Future<void> _fromPicture() async {
+    final app = _app!;
+    final l = AppLocalizations.of(context);
+    if (!app.wallet.view.value.state.everPurchased) return _packs();
+    if (app.assist.view.value.freeRemaining == 0 && !await confirmCost(context, app, l.scriptFromPicture, 1)) return;
+    final raw = await app.pickers.pickPicture();
+    if (raw == null || !mounted) return;
+    await app.assist.draftFromPicture(raw, prepare: app.deps.prepareReference, confirmRights: () => showReferenceRights(context));
+    if (!mounted) return;
+    final refusal = switch (app.assist.view.value.error?.detail) {
+      'picture_face' => l.castRefFace,
+      'picture_explicit' => l.castRefRefused,
+      'invalid_image' => l.castRefNotImage,
+      _ => null,
+    };
+    if (refusal != null) showAppSnackbar(context, refusal, tone: SnackbarTone.error);
   }
 
   Future<void> _packs() {
@@ -133,6 +152,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
               SizedBox(height: t.space.s8),
               SecondaryButton(label: l.scriptFromIdea, onPressed: app.assist.view.value.busy ? null : _fromIdea),
             ],
+            AppRow(label: l.scriptFromPicture, leading: AppIconAlias.create, onTap: _fromPicture),
             AppRow(label: l.scriptImport, leading: AppIconAlias.download, onTap: _import),
             AppRow(
               label: l.assistTitle,
