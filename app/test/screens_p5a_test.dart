@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:videomilla/app_scope.dart';
@@ -87,6 +89,13 @@ Future<_Nav> _show(WidgetTester tester, AppProviders app, Widget screen, {Size s
   return nav;
 }
 
+// Awaiting the app's shutdown inside a widget test never returns, so it is started and then pumped.
+Future<void> _close(WidgetTester tester, AppProviders app) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  unawaited(app.dispose());
+  await tester.pump(const Duration(seconds: 2));
+}
+
 void main() {
   final screens = <String, Widget Function()>{
     'home': () => const HomeScreen(),
@@ -106,9 +115,8 @@ void main() {
         final app = await _seeded();
         await _show(tester, app, entry.value(), size: size);
         expect(tester.takeException(), isNull);
-        await tester.pumpWidget(const SizedBox.shrink());
-        await app.dispose();
-      });
+        await _close(tester, app);
+      }, timeout: const Timeout(Duration(seconds: 30)));
     }
   }
 
@@ -119,8 +127,8 @@ void main() {
     await tester.tap(find.text('New video'));
     await tester.pumpAndSettle();
     expect(nav.visited, <AppRoute>[AppRoute.script]);
-    await app.dispose();
-  });
+    await _close(tester, app);
+  }, timeout: const Timeout(Duration(seconds: 30)));
 
   group('narration', () {
     test('every shot gets a voice before rendering, and only once', () async {

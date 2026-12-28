@@ -19,8 +19,26 @@ import 'package:videomilla/widgets/section_header.dart';
 import 'package:videomilla/widgets/series_card.dart';
 
 /// Home (blueprint F204): samples, series, projects and New video.
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _loaded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loaded) return;
+    _loaded = true;
+    // Read again every time Home is opened, so new and changed projects show.
+    final app = AppScope.of(context);
+    app.projects.load();
+    app.series.load();
+  }
 
   Future<void> _create(BuildContext context) async {
     final app = AppScope.of(context);
