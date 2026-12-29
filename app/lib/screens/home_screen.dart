@@ -140,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Padding(
                   padding: EdgeInsetsDirectional.only(bottom: t.space.s8),
                   child: Row(children: <Widget>[
-                    Expanded(child: AppCard(label: titleOf(p, l), leading: AppIconAlias.play, onTap: () => _open(context, p.id))),
+                    Expanded(child: AppCard(label: HomeScreen.titleOf(p, l), leading: AppIconAlias.play, onTap: () => _open(context, p.id))),
                     AppIconButton(icon: AppIconAlias.delete, label: l.homeMore, onTap: () => _more(context, p)),
                   ]),
                 ),
