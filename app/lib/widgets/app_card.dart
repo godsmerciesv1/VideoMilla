@@ -46,8 +46,17 @@ class AppCard extends StatelessWidget {
     return Row(
       children: <Widget>[
         if (leading != null) ...<Widget>[AppIconTile(leading!), SizedBox(width: t.space.s16)],
-        Expanded(child: Text(label, style: t.text.title2)),
-        if (value != null) ...<Widget>[SizedBox(width: t.space.s8), Text(value!, style: t.text.callout)],
+        // The second line sits under the title, so long text wraps instead of running off the screen.
+        Expanded(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(label, style: t.text.title2),
+              if (value != null) Text(value!, style: t.text.callout),
+            ],
+          ),
+        ),
         if (chevron) ...<Widget>[SizedBox(width: t.space.s8), AppIcon(AppIconAlias.chevron, size: AppIconSizes.rowTrailing, color: t.colors.textTertiary)],
       ],
     );

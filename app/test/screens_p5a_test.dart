@@ -31,6 +31,8 @@ import 'package:videomilla/screens/store_screen.dart';
 import 'package:videomilla/screens/style_screen.dart';
 import 'package:videomilla/screens/wallet_screen.dart';
 import 'package:videomilla/screens/welcome_screen.dart';
+import 'package:videomilla/widgets/app_card.dart';
+import 'package:videomilla/widgets/app_row.dart';
 
 import 'support/fakes.dart';
 import 'support/p3b_fakes.dart';
@@ -185,6 +187,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(await app.deps.services.store.readMeta(welcomeSeenKey), '1');
     await _close(tester, app);
+  }, timeout: const Timeout(Duration(seconds: 30)));
+
+  testWidgets('long text in a card or row wraps on a narrow phone with large text', (tester) async {
+    final long = 'a very long line of words ' * 8;
+    await pumpApp(
+      tester,
+      SingleChildScrollView(child: Column(children: <Widget>[AppCard(label: long, value: long), AppRow(label: 'Short', value: long, onTap: () {})])),
+      size: const Size(320, 640),
+      textScale: 2,
+    );
+    expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(seconds: 30)));
 
   group('picture and captions', () {

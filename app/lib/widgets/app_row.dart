@@ -39,7 +39,7 @@ class AppRow extends StatelessWidget {
               SizedBox(width: t.space.s16),
             ],
             Expanded(child: Text(label, style: t.text.title2.copyWith(color: tone, fontWeight: FontWeight.w600))),
-            if (value != null) ...<Widget>[SizedBox(width: t.space.s8), Text(value!, style: t.text.callout)],
+            if (value != null) ...<Widget>[SizedBox(width: t.space.s8), Flexible(child: Text(value!, style: t.text.callout, textAlign: TextAlign.end))],
             if (chevron && onTap != null) ...<Widget>[SizedBox(width: t.space.s8), AppIcon(AppIconAlias.chevron, size: AppIconSizes.rowTrailing, color: t.colors.textTertiary)],
           ],
         ),
