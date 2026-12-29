@@ -81,3 +81,19 @@ class NoPickers implements InputPickers {
   @override
   Future<String?> pickTextFile() async => null;
 }
+
+/// Leaving the app: opening a web page or mail link, and sharing a line of text. `main.dart` supplies the real one.
+abstract class Outbound {
+  Future<void> open(Uri uri);
+  Future<void> shareText(String text);
+}
+
+class NoOutbound implements Outbound {
+  const NoOutbound();
+
+  @override
+  Future<void> open(Uri uri) async {}
+
+  @override
+  Future<void> shareText(String text) async {}
+}

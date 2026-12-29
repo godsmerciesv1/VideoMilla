@@ -146,6 +146,8 @@ class FakeReferral implements ReferralService {
 }
 
 class FakeAuth implements AuthService {
+  final List<String> tokens = <String>[];
+
   bool attested = false;
 
   @override
@@ -186,6 +188,7 @@ class FakeAuth implements AuthService {
   @override
   Future<AccountState> verifyToken(String token) async {
     _check();
+    tokens.add(token);
     return current = _in;
   }
 

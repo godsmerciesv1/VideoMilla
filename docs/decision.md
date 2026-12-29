@@ -141,7 +141,7 @@ Where entries below replaced each other, this is what governs now.
 | L-25 | Cartoon Me is unproven: (a) the face-count and age question has never been run against the real models; (b) the screen that picks the photo must delete the picker's cached copy (`p5a`); (c) not tried in a browser or on a phone | Open: (a) before the flag is turned on |
 | L-26 | Phone gates passed their latest safe point without being run: G1 (before `a2`), G15 (before `n1`), G8 (before `wd`). The web renderer and the video providers are unproven (G15 passed on 2026-12-26) | Open |
 | L-27 | Image mode (blueprint 5.1: add a picture and the AI describes it and drafts a script) is built nowhere: the Worker has no route for it, so the script screen offers no picture button | **Closed** by D-242 |
-| L-28 | For `p6a`: supply `InputPickers` (delete the picker's cached copy) and playable addresses for clips; implement `AppNav`; put `AppScope` above `WidgetsApp` | Open: `p6a` (Back is done by D-244) |
+| L-28 | For `p6a`: supply `InputPickers` (delete the picker's cached copy), `Outbound` (open links, share text) and playable addresses for clips; open `welcome` until `welcome_seen` is set; give `LoginScreen` the `token` and `email` from the link, then clear them from the address bar; implement `AppNav`; put `AppScope` above `WidgetsApp` | Open: `p6a` (Back is done by D-244) |
 
 ## Phase 2: Models (batch m1)
 
@@ -522,4 +522,11 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | D-242 | **Picture to script is built** (`POST /assist` kind `picture`, app button "Start from a picture"). The rights warning first; the server refuses photographed faces and explicit pictures, writes the script with a vision model, moderates it, and never stores the picture. Three free per project then 1 credit, like the other helpers. The picture is not also kept as a reference | Blueprint 5.1. Owner: fix before `p5b`. The model's writing is not yet tried for real (G7) |
 | D-243 | **Captions can be switched off** (`Project.captionsOn`, on by default; switch on the render screen) | Blueprint F212, T-VOI-09 |
 | D-244 | **Back on Home while voices or a video are being made sends the app to the background** instead of closing it (Android `moveTaskToBack`). Not yet tried on a phone | Owner's G15 test showed Back closing the screen. Replaces the `p6a` note in D-238 and D-241 |
+
+## Phase 9: library, wallet and account screens (batch p5b)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-245 | `p5b` built: F213 to F220, F313, F314. The sign-in link now carries the email in its fragment, so the page can say "Signing in as ..." before the one tap (D-166). The fragment is never sent to a server | The link had only the token |
+| D-246 | A default caption style is kept on the device and applied to new videos. Licences are listed by the app itself (Flutter's licence page is Material). The series screen carries the background sound row for the joined video (D-224) | Blueprint F216, F217, F219 |
 

@@ -7,6 +7,7 @@ import 'package:videomilla/core/tokens/icons.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
 import 'package:videomilla/screens/app_nav.dart';
 import 'package:videomilla/screens/screen_scaffold.dart';
+import 'package:videomilla/screens/settings_screen.dart';
 import 'package:videomilla/widgets/app_card.dart';
 import 'package:videomilla/widgets/app_icon.dart';
 import 'package:videomilla/widgets/app_row.dart';
@@ -45,7 +46,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final app = AppScope.of(context);
     final nav = AppNavScope.of(context);
     final project = await app.projects.create(language: app.locale.view.value.contentLanguage);
-    if (await app.current.open(project.id)) nav.go(AppRoute.script);
+    final chosen = await app.deps.services.store.readMeta(captionDefaultKey);
+    if (!await app.current.open(project.id)) return;
+    final style = CaptionStyle.values.where((c) => c.name == chosen).firstOrNull;
+    if (style != null) app.current.update((p) => p.copyWith(captionStyle: style));
+    nav.go(AppRoute.script);
   }
 
   Future<void> _open(BuildContext context, String id) async {

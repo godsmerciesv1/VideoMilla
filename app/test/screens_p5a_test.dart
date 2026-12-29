@@ -11,16 +11,26 @@ import 'package:videomilla/core/providers/narration_provider.dart';
 import 'package:videomilla/platform/platform_registry.dart';
 import 'package:videomilla/platform/shared/backend_project_store.dart';
 import 'package:videomilla/platform/shared/worker_client.dart';
+import 'package:videomilla/screens/about_legal_screen.dart';
+import 'package:videomilla/screens/account_screen.dart';
 import 'package:videomilla/screens/animate_screen.dart';
 import 'package:videomilla/screens/app_nav.dart';
 import 'package:videomilla/screens/character_screen.dart';
 import 'package:videomilla/screens/home_screen.dart';
+import 'package:videomilla/screens/login_screen.dart';
+import 'package:videomilla/screens/preview_screen.dart';
 import 'package:videomilla/screens/render_screen.dart';
 import 'package:videomilla/screens/scene_review_screen.dart';
 import 'package:videomilla/screens/script_screen.dart';
+import 'package:videomilla/screens/series_screen.dart';
+import 'package:videomilla/screens/settings_screen.dart';
 import 'package:videomilla/screens/shot_board_screen.dart';
 import 'package:videomilla/screens/shot_detail_screen.dart';
+import 'package:videomilla/screens/storage_screen.dart';
+import 'package:videomilla/screens/store_screen.dart';
 import 'package:videomilla/screens/style_screen.dart';
+import 'package:videomilla/screens/wallet_screen.dart';
+import 'package:videomilla/screens/welcome_screen.dart';
 
 import 'support/fakes.dart';
 import 'support/p3b_fakes.dart';
@@ -109,6 +119,16 @@ void main() {
     'shot detail': () => const ShotDetailScreen(shotId: 's1'),
     'animate': () => const AnimateScreen(),
     'render': () => const RenderScreen(),
+    'preview': () => const PreviewScreen(),
+    'store': () => const StoreScreen(),
+    'wallet': () => const WalletScreen(),
+    'settings': () => const SettingsScreen(),
+    'about': () => const AboutLegalScreen(),
+    'storage': () => const StorageScreen(),
+    'series': () => const SeriesScreen(seriesId: 'none'),
+    'welcome': () => const WelcomeScreen(),
+    'account': () => const AccountScreen(),
+    'login': () => const LoginScreen(token: 't', email: 'a@b.co'),
   };
 
   for (final entry in screens.entries) {
@@ -142,6 +162,28 @@ void main() {
     await tester.pump();
     expect(host.sentAway, 1);
     expect(find.byType(HomeScreen), findsOneWidget);
+    await _close(tester, app);
+  }, timeout: const Timeout(Duration(seconds: 30)));
+
+  testWidgets('the email link says who is signing in and waits for a tap', (tester) async {
+    final app = await _seeded();
+    final nav = await _show(tester, app, const LoginScreen(token: 'tok', email: 'a@b.co'));
+    expect(find.text('Signing in as a@b.co'), findsOneWidget);
+    final auth = app.deps.services.auth as FakeAuth;
+    expect(auth.tokens, isEmpty);
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(auth.tokens, <String>['tok']);
+    expect(nav.visited, <AppRoute>[AppRoute.home]);
+    await _close(tester, app);
+  }, timeout: const Timeout(Duration(seconds: 30)));
+
+  testWidgets('the welcome cards are remembered', (tester) async {
+    final app = await _seeded();
+    await _show(tester, app, const WelcomeScreen());
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(await app.deps.services.store.readMeta(welcomeSeenKey), '1');
     await _close(tester, app);
   }, timeout: const Timeout(Duration(seconds: 30)));
 

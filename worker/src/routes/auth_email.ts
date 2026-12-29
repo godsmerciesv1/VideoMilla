@@ -90,7 +90,7 @@ export async function handleEmailRequest(req: Request, env: Env, _auth: Auth): P
       .bind(id, email, await hashValue(token, env.PEPPER), await hashValue(`${email}:${code}`, env.PEPPER), referral, now + limits.codeTtlS),
   ]);
 
-  const message = renderLoginEmail({ to: email, language: normalizeLanguage(body.language), code, link: `${env.APP_ORIGIN}/#/auth?token=${token}` });
+  const message = renderLoginEmail({ to: email, language: normalizeLanguage(body.language), code, link: `${env.APP_ORIGIN}/#/auth?token=${token}&email=${encodeURIComponent(email)}` });
   try {
     await sendLoginEmail(env, message);
   } catch (e) {

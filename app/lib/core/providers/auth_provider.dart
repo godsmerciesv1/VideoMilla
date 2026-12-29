@@ -183,6 +183,9 @@ class AuthProvider {
   }
 
   /// This device gets a fresh anonymous wallet; the account is untouched.
+  /// The magic link's token, after the person has tapped to confirm (decision D-166).
+  Future<bool> verifyToken(String token) => _signIn(() => _service.verifyToken(token));
+
   Future<bool> signOut() async {
     try {
       await _service.signOut();

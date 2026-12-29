@@ -41,6 +41,7 @@ class AppScopeDeps {
     this.characterTemplatesJson,
     this.media,
     this.pickers = const NoPickers(),
+    this.outbound = const NoOutbound(),
   });
 
   final PlatformServices services;
@@ -64,6 +65,7 @@ class AppScopeDeps {
   /// Shows stored pictures and clips. Null means pictures only, from the store.
   final MediaResolver? media;
   final InputPickers pickers;
+  final Outbound outbound;
 }
 
 /// Every provider and service the screens use, built once (blueprint F166). Screens and widgets reach it with
@@ -138,6 +140,7 @@ class AppProviders {
   late final MediaResolver media;
   late final NarrationProvider narration;
   InputPickers get pickers => deps.pickers;
+  Outbound get outbound => deps.outbound;
 
   late final ThemeProvider theme;
   late final LocaleProvider locale;
