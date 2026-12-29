@@ -24,6 +24,13 @@ import 'package:videomilla/widgets/series_card.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  /// A project's name, or its first words.
+  static String titleOf(Project p, AppLocalizations l) {
+    if (p.title.trim().isNotEmpty) return p.title.trim();
+    final words = p.scriptText.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(6).join(' ');
+    return words.isEmpty ? l.homeUntitled : words;
+  }
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -88,12 +95,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ]),
     );
-  }
-
-  static String titleOf(Project p, AppLocalizations l) {
-    if (p.title.trim().isNotEmpty) return p.title.trim();
-    final words = p.scriptText.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(6).join(' ');
-    return words.isEmpty ? l.homeUntitled : words;
   }
 
   @override

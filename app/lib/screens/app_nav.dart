@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-enum AppRoute { home, script, scenes, style, cast, shots, shotDetail, animate, render, preview, store, wallet, settings, about, storage, series }
+enum AppRoute { home, script, scenes, style, cast, shots, shotDetail, animate, render, preview, store, wallet, settings, about, storage, series, account, login }
 
 /// How screens move about. The router (p6a) implements it, so screens do not depend on the router.
 abstract class AppNav {

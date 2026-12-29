@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:videomilla/app_scope.dart';
-import 'package:videomilla/core/providers/render_provider.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/core/tokens/icons.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
