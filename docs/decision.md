@@ -530,3 +530,4 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | D-245 | `p5b` built: F213 to F220, F313, F314. The sign-in link now carries the email in its fragment, so the page can say "Signing in as ..." before the one tap (D-166). The fragment is never sent to a server | The link had only the token |
 | D-246 | A default caption style is kept on the device and applied to new videos. Licences are listed by the app itself (Flutter's licence page is Material). The series screen carries the background sound row for the joined video (D-224) | Blueprint F216, F217, F219 |
 
+| D-247 | **Long text in cards and list rows overflowed the screen** (`AppCard`, `AppRow` kept their second text on one line). Now it wraps; covered by a test at 320 wide and double text size. Affected the welcome, scene review, cast, series and ideas lists | Found by the new welcome screen tests |
