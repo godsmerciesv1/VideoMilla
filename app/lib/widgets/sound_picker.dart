@@ -21,10 +21,13 @@ typedef PreviewPlayback = Future<void> Function(String mediaRef);
 /// The "Background sound" control on the Render step (blueprint F310): None, a library track or the person's own
 /// file, then the volume. It costs nothing, nothing is uploaded, and the notice about audio rights is always shown.
 class SoundPicker extends StatelessWidget {
-  const SoundPicker({super.key, required this.provider, this.playPreview});
+  const SoundPicker({super.key, required this.provider, this.playPreview, this.stopPreview});
 
   final SoundProvider provider;
   final PreviewPlayback? playPreview;
+
+  /// Called when the library closes, so a preview does not keep playing.
+  final VoidCallback? stopPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -58,13 +61,13 @@ class SoundPicker extends StatelessWidget {
                   case SoundSource.none:
                     provider.chooseNone();
                   case SoundSource.library:
-                    showSoundLibrary(context, provider, playPreview: playPreview);
+                    showSoundLibrary(context, provider, playPreview: playPreview, stopPreview: stopPreview);
                   case SoundSource.user:
                     provider.chooseUserFile();
                 }
               },
             ),
-            if (c.source == SoundSource.library) AppRow(label: track?.title ?? (c.trackId ?? ''), value: _kind(l, track), leading: AppIconAlias.music, onTap: () => showSoundLibrary(context, provider, playPreview: playPreview)),
+            if (c.source == SoundSource.library) AppRow(label: track?.title ?? (c.trackId ?? ''), value: _kind(l, track), leading: AppIconAlias.music, onTap: () => showSoundLibrary(context, provider, playPreview: playPreview, stopPreview: stopPreview)),
             if (c.source == SoundSource.user) AppRow(label: (c.userPath ?? '').split('/').last, leading: AppIconAlias.upload, chevron: false),
             Padding(padding: EdgeInsetsDirectional.only(top: t.space.s8, start: t.space.s8, end: t.space.s8), child: Text(l.soundRights, style: t.text.footnote)),
             if (c.source != SoundSource.none) ...<Widget>[
@@ -84,7 +87,7 @@ class SoundPicker extends StatelessWidget {
 
 /// The library sheet: every track with a preview button, its download progress, and a check on the chosen one.
 /// Choosing a track downloads it the first time (a few megabytes) and then works offline.
-Future<void> showSoundLibrary(BuildContext context, SoundProvider provider, {PreviewPlayback? playPreview}) {
+Future<void> showSoundLibrary(BuildContext context, SoundProvider provider, {PreviewPlayback? playPreview, VoidCallback? stopPreview}) {
   if (!provider.view.value.libraryLoaded) provider.loadLibrary();
   return showAppSheet<void>(
     context,
@@ -127,7 +130,7 @@ Future<void> showSoundLibrary(BuildContext context, SoundProvider provider, {Pre
         );
       },
     ),
-  );
+  ).whenComplete(() => stopPreview?.call());
 }
 
 class _TrackRow extends StatelessWidget {

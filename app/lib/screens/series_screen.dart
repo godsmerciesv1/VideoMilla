@@ -125,7 +125,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 },
               ),
             SectionHeader(l.seriesCompile),
-            SoundPicker(provider: app.sound),
+            SoundPicker(provider: app.sound, playPreview: app.deps.soundPreview?.play, stopPreview: app.deps.soundPreview?.stop),
             if (fraction != null) AppProgressBar(value: fraction, semanticLabel: l.seriesCompile),
             SecondaryButton(label: l.seriesCompile, onPressed: v.busy || series.episodeIds.isEmpty ? null : () => app.series.compile(series.id, sound: app.sound.view.value.choice)),
             if (compiled != null) ...<Widget>[

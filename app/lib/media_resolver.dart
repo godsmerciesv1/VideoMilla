@@ -18,10 +18,13 @@ abstract class MediaResolver {
 /// Pictures come straight from the project store. Playable addresses differ per platform, so `main.dart` supplies
 /// [playable].
 class StoreMediaResolver implements MediaResolver {
-  StoreMediaResolver(this._store, {this.playable});
+  StoreMediaResolver(this._store, {this.playable, this.onEvict});
 
   final ProjectStore _store;
   final Future<Uri?> Function(String ref)? playable;
+
+  /// Tells the platform to drop a playable address it made for a reference.
+  final void Function(String ref)? onEvict;
 
   @override
   ImageProvider? image(String? ref) => ref == null || ref.isEmpty ? null : StoreImage(_store, ref);
@@ -30,6 +33,7 @@ class StoreMediaResolver implements MediaResolver {
   void evict(String? ref) {
     final provider = image(ref);
     if (provider != null) provider.evict();
+    if (ref != null && ref.isNotEmpty) onEvict?.call(ref);
   }
 
   @override

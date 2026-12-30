@@ -1,5 +1,6 @@
 # Light check. Manual only (no push trigger, ever: blueprint Section 12).
-# No app build, no signing. Each job skips itself until its folder exists.
+# The android and web jobs build the app to catch what analysis cannot (packages that do not compile); no release
+# signing. Each job skips itself until its folder exists.
 # Logs (and the Dart lockfile) are published to the branches ci-logs-app / ci-logs-worker
 # so results can be read without downloading artifacts.
 name: check
@@ -10,7 +11,7 @@ on:
         description: 'What to check'
         type: choice
         default: all
-        options: [all, repo, app, worker, android]
+        options: [all, repo, app, worker, android, web]
 jobs:
   repo:
     if: ${{ inputs.scope == 'all' || inputs.scope == 'repo' }}
@@ -109,7 +110,7 @@ jobs:
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-worker
 
   android:
-    # Compiles the Kotlin (and the Android build of the plugins) before the Android build files of batch n3 exist.
+    # Builds an installable preview APK (debug-signed) before the Android build files of batch n3 exist.
     # The Gradle skeleton is generated in a scratch folder by `flutter create` and copied in WITHOUT overwriting
     # the committed files; nothing generated is committed. Same approach the G3 toolchain run used.
     if: ${{ inputs.scope == 'all' || inputs.scope == 'android' }}
@@ -131,7 +132,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Compile Kotlin
+      - name: Build the preview APK
         if: steps.detect.outputs.present == 'true'
         shell: bash
         run: |
@@ -140,16 +141,35 @@ jobs:
           (cd app && flutter pub get) 2>&1 | tee ci-out/android_pub_get.log
           flutter create --org com.zdmgold --project-name videomilla --platforms android /tmp/skel 2>&1 | tee ci-out/android_create.log
           cp -rn /tmp/skel/android/. app/android/
-          ls app/android/app/ | tee ci-out/android_files.log
-          GRADLE_FILE=$(ls app/android/app/build.gradle.kts app/android/app/build.gradle 2>/dev/null | head -1 || true)
-          echo "gradle file: $GRADLE_FILE" | tee -a ci-out/android_files.log
-          if [[ "$GRADLE_FILE" == *.kts ]]; then
-            printf '\ndependencies {\n    implementation("androidx.media3:media3-transformer:1.11.1")\n    implementation("androidx.media3:media3-effect:1.11.1")\n    implementation("androidx.media3:media3-common:1.11.1")\n}\n' >> "$GRADLE_FILE"
-          else
-            printf '\ndependencies {\n    implementation "androidx.media3:media3-transformer:1.11.1"\n    implementation "androidx.media3:media3-effect:1.11.1"\n    implementation "androidx.media3:media3-common:1.11.1"\n}\n' >> "$GRADLE_FILE"
-          fi
-          cd app/android
-          ./gradlew :app:compileDebugKotlin -x :app:compileFlutterBuildDebug --no-daemon --stacktrace 2>&1 | tee ../../ci-out/android_compile.log
+          python3 - <<'PY'
+          import pathlib, re
+          g = pathlib.Path('app/android/app/build.gradle.kts')
+          s = g.read_text()
+          s, n = re.subn(r'applicationId = "com\.zdmgold\.videomilla"', 'applicationId = "com.zdmgold.videomilla.preview"', s)
+          assert n == 1, 'applicationId not found'
+          s += '\ndependencies {\n' + ''.join(f'    implementation("androidx.media3:media3-{m}:1.11.1")\n' for m in ('transformer', 'effect', 'common')) + '}\n'
+          g.write_text(s)
+          m = pathlib.Path('app/android/app/src/main/AndroidManifest.xml')
+          s = m.read_text()
+          perms = ''.join(f'    <uses-permission android:name="android.permission.{p}"/>\n' for p in ('INTERNET', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_MEDIA_PROCESSING', 'POST_NOTIFICATIONS'))
+          # Android 11 and later hide other apps unless they are asked for: the device voice engine, email and browser.
+          queries = ('    <queries>\n        <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>\n'
+                     '        <intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="mailto"/></intent>\n'
+                     '        <intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent>\n    </queries>\n')
+          service = '        <service android:name=".RenderForegroundService" android:foregroundServiceType="mediaProcessing" android:exported="false"/>\n'
+          assert '<application' in s and '</application>' in s
+          s = s.replace('<application', perms + queries + '    <application', 1).replace('</application>', service + '    </application>', 1)
+          assert 'android:label="videomilla"' in s
+          m.write_text(s.replace('android:label="videomilla"', 'android:label="VideoMilla preview"'))
+          PY
+          cd app
+          flutter build apk --release --target-platform android-arm,android-arm64 2>&1 | tee ../ci-out/android_compile.log
+      - uses: actions/upload-artifact@v4
+        if: steps.detect.outputs.present == 'true'
+        with:
+          name: videomilla-preview-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
       - name: Publish logs
         if: always() && steps.detect.outputs.present == 'true'
         env:
@@ -163,3 +183,50 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "android check logs for ${{ github.sha }}" || true
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-android
+
+  web:
+    # Builds the web app. The build is put on the branch ci-web-preview so it can be opened in a browser and
+    # checked; nothing is deployed.
+    if: ${{ inputs.scope == 'all' || inputs.scope == 'web' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: app/pubspec.yaml
+      - name: Build the web app
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p ci-out
+          flutter create --org com.zdmgold --project-name videomilla --platforms web /tmp/skel 2>&1 | tee ci-out/web_create.log
+          cp -rn /tmp/skel/web/. app/web/
+          cd app
+          flutter pub get 2>&1 | tee ../ci-out/web_pub_get.log
+          # CanvasKit is served by the app itself: the page's security policy allows no outside scripts.
+          flutter build web --release --no-web-resources-cdn 2>&1 | tee ../ci-out/web_build.log
+      - name: Publish logs and the build
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          publish() {
+            cd "$1"
+            git init -q -b "$2"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -q -m "$2 for ${{ github.sha }}" || true
+            git push -f "$REMOTE" "$2"
+            cd "$GITHUB_WORKSPACE"
+          }
+          mkdir -p ci-out
+          echo "commit ${{ github.sha }}" > ci-out/source.txt
+          publish ci-out ci-logs-web
+          if [ -f app/build/web/main.dart.js ]; then
+            echo "commit ${{ github.sha }}" > app/build/web/source.txt
+            publish app/build/web ci-web-preview
+          fi

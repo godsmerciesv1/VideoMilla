@@ -66,8 +66,14 @@ class _ScriptScreenState extends State<ScriptScreen> {
   int _words(Project p) => ScriptInput(kind: ScriptKind.script, text: _text.text, language: p.contentLanguage).wordCount;
 
   Future<void> _import() async {
-    final text = await _app!.pickers.pickTextFile();
-    if (text != null) _app!.current.update((p) => p.copyWith(scriptText: text));
+    final app = _app!;
+    final l = AppLocalizations.of(context);
+    try {
+      final text = await app.pickers.pickTextFile();
+      if (text != null) app.current.update((p) => p.copyWith(scriptText: text));
+    } on Object {
+      if (mounted) showAppSnackbar(context, l.scriptImportFailed, tone: SnackbarTone.error);
+    }
   }
 
   Future<void> _fromIdea() async {

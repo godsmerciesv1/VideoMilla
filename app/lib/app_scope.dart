@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:videomilla/sound_preview.dart';
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/logic/job_queue.dart';
 import 'package:videomilla/core/models/generation_job.dart';
@@ -42,6 +43,7 @@ class AppScopeDeps {
     this.media,
     this.pickers = const NoPickers(),
     this.outbound = const NoOutbound(),
+    this.soundPreview,
   });
 
   final PlatformServices services;
@@ -66,6 +68,9 @@ class AppScopeDeps {
   final MediaResolver? media;
   final InputPickers pickers;
   final Outbound outbound;
+
+  /// Plays a library track before it is chosen. Null leaves the preview silent.
+  final SoundPreview? soundPreview;
 }
 
 /// Every provider and service the screens use, built once (blueprint F166). Screens and widgets reach it with

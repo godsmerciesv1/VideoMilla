@@ -119,7 +119,7 @@ class _RenderScreenState extends State<RenderScreen> {
                   onChanged: (c) => app.current.update((x) => x.copyWith(captionStyle: c)),
                 ),
               ],
-              SoundPicker(provider: app.sound),
+              SoundPicker(provider: app.sound, playPreview: app.deps.soundPreview?.play, stopPreview: app.deps.soundPreview?.stop),
               if (done) Text(l.renderDone, style: t.text.title2),
               if (r.timedOut) Text(l.renderTimedOut, style: t.text.callout),
               if (n.error != null) ErrorState(error: n.error!),
