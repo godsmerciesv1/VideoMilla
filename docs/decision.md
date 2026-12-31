@@ -32,6 +32,8 @@ Where entries below replaced each other, this is what governs now.
 | Cartoon Me | D-230 and D-231 |
 | Gates | The table "Gates today" at the end of this file |
 | Per-address session limit | D-144 (config `session_per_hour`, default 1000). D-109's "make it config" is done |
+| Cartoon Me, pictures, captions (D-233 to D-247) | See the decision rows: two Cartoon Me switches, no monthly limit, picture-to-script and a captions switch built |
+| App shell (D-248 to D-255) | `p6a` built: the app starts on Android and web, returns to the last screen after a reload, and CI builds both |
 
 ## Phase 0: Pre-build
 
@@ -142,6 +144,9 @@ Where entries below replaced each other, this is what governs now.
 | L-26 | Phone gates passed their latest safe point without being run: G1 (before `a2`), G15 (before `n1`), G8 (before `wd`). The web renderer and the video providers are unproven (G15 passed on 2026-12-26) | Open |
 | L-27 | Image mode (blueprint 5.1: add a picture and the AI describes it and drafts a script) is built nowhere: the Worker has no route for it, so the script screen offers no picture button | **Closed** by D-242 |
 | L-28 | For `p6a`: supply `InputPickers` (delete the picker's cached copy), `Outbound` (open links, share text) and playable addresses for clips; open `welcome` until `welcome_seen` is set; give `LoginScreen` the `token` and `email` from the link, then clear them from the address bar; implement `AppNav`; put `AppScope` above `WidgetsApp` | Open: `p6a` (Back is done by D-244) |
+| L-29 | **The Android signing key has not been made.** The owner asked for it with the alias and passwords they supplied, and the Base64 text to paste into GitHub secrets (promised in the first session) | Before `n3` | Open |
+| L-30 | The website's "Open the web app" button leads to an address with nothing published (seen by the owner on the phone). The designed sequence publishes the web app at the end; publishing a preview sooner is the owner's choice | Owner's decision | Open |
+| L-31 | Settings offers 20 app languages but only English strings exist until `p6c`/`p6d`, so choosing another changes the label and not the text | `p6d` | Open |
 
 ## Phase 2: Models (batch m1)
 
@@ -531,3 +536,24 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 | D-246 | A default caption style is kept on the device and applied to new videos. Licences are listed by the app itself (Flutter's licence page is Material). The series screen carries the background sound row for the joined video (D-224) | Blueprint F216, F217, F219 |
 
 | D-247 | **Long text in cards and list rows overflowed the screen** (`AppCard`, `AppRow` kept their second text on one line). Now it wraps; covered by a test at 320 wide and double text size. Affected the welcome, scene review, cast, series and ideas lists | Found by the new welcome screen tests |
+
+### Results not recorded earlier
+
+- `p5a` on `3e6e989`: analyzer clean, 589 app tests, 528 Worker tests, Kotlin compiles. Its three gaps fixed on `f5fc70b`: 593 app, 532 Worker.
+- `p5b` on `a1ac56f`: analyzer clean, 616 app tests, 532 Worker tests, Kotlin compiles.
+
+## Phase 9: startup, app frame and router (batch p6a), and the owner's phone test (2026-12-31)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-248 | `p6a` built: `main.dart`, `app_shell.dart`, `router.dart`. The frame also connects what earlier batches left unconnected: the sign-in sheet on request, the storage warning, the "please update" page, the sound preview, and playable addresses, pickers, links and sharing per platform (`platform/shell.dart`) | L-28. F221 to F223 |
+| D-249 | An address from outside that carries a secret, or is answered with another screen, **replaces** the browser history entry | Found in a real browser: Back got stuck on the sign-in page |
+| D-250 | CI builds a preview APK (`com.zdmgold.videomilla.preview`, debug-signed) and the web app (`--no-web-resources-cdn`, because the page's security policy allows no outside scripts). The manifest entries the preview needs, including the `<queries>` for the device voice engine, mail and browser, must be carried into `n3` | L-22: the analyzer does not compile packages |
+| D-251 | The screens open above Home are saved on the device and restored after a reload or a process restart. A restored preview opens the render screen instead | Owner asked why it was unfixed. Test T-INS-10 |
+| D-252 | The wordmark is set in Inter at weight 800, not Instrument Serif | Owner asked for more weight; Instrument Serif has a single weight. The website still uses it |
+| D-253 | The brief fields offer tappable suggestions; the script screen says "Use 10 to 450 words" while Analyze is disabled; "Phone setting" is now "Auto"; rows line up with fields; Android draws edge to edge so the strip behind the phone's buttons takes the app's colour (**not yet seen on a phone**) | Owner's screenshots |
+| D-254 | `child-safety.html`, `delete-account.html` and `refunds.html` built now (from `p7b`) | They were live dead links, linked from the app and the site |
+| D-255 | The Terms' line on reference pictures now matches the app's warning and states the user's responsibility | D-114 said the Terms would say so |
+
+Result on `c580a07`: analyzer clean, 645 app tests, Worker tests pass, preview APK and web build succeed. In Chromium: reload keeps the script and settings screens.
+
