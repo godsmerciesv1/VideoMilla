@@ -166,7 +166,7 @@ class _Frame extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       // The router is listened to so that a store which fails part way shows its warning on the next screen.
-      listenable: Listenable.merge(<Listenable>[app.flags.updateRequired, app.projects.view, router]),
+      listenable: Listenable.merge(<Listenable>[app.flags.updateRequired, router]),
       builder: (context, _) {
         final t = AppTheme.of(context);
         final l = AppLocalizations.of(context);

@@ -27,7 +27,7 @@ class WebShell implements ShellPlatform {
   Future<Uri?> _make(String ref) async {
     final bytes = await _store.readMedia(ref);
     if (bytes == null) {
-      _urls.remove(ref);
+      unawaited(_urls.remove(ref));
       return null;
     }
     final blob = web.Blob(<JSAny>[bytes.toJS].toJS);
