@@ -58,6 +58,7 @@ class _WalletScreenState extends State<WalletScreen> {
               ),
             SectionHeader(l.packsTitle),
             const PackList(),
+            SizedBox(height: t.space.s16),
             AppRow(label: l.accountTitle, leading: AppIconAlias.link, onTap: () => AppNavScope.of(context).go(AppRoute.account)),
           ]),
         );

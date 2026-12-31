@@ -92,14 +92,7 @@ class AppText {
       caption: _style(12, FontWeight.w500, 1.3, c.textTertiary),
       button: _style(17, FontWeight.w600, 1.2, c.accentInk, letterSpacing: -0.1),
       mono: _style(28, FontWeight.w600, 1.2, c.textPrimary, family: monoFamily, letterSpacing: 2),
-      brand: TextStyle(
-        fontFamily: brandFamily,
-        fontSize: 34,
-        fontWeight: FontWeight.w400,
-        height: 1.1,
-        color: c.textPrimary,
-        letterSpacing: -0.4,
-      ),
+      brand: _style(34, FontWeight.w800, 1.1, c.textPrimary, letterSpacing: -0.8),
     );
   }
 }

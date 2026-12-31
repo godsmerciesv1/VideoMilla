@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:videomilla/last_place.dart';
 import 'package:videomilla/router.dart';
 import 'package:videomilla/screens/app_nav.dart';
 
@@ -27,6 +28,38 @@ void main() {
       expect(AppLocation.parse(Uri.parse('/series')).route, AppRoute.home);
       expect(AppLocation.parse(Uri.parse('/nothing/here')).route, AppRoute.home);
       expect(AppLocation.parse(Uri.parse('/')).route, AppRoute.home);
+    });
+  });
+
+  group('the last place', () {
+    const shots = <AppLocation>[AppLocation(AppRoute.home), AppLocation(AppRoute.scenes), AppLocation(AppRoute.shots)];
+    List<AppRoute> back(AppLocation initial, {bool projectOpen = true, List<AppLocation> stack = shots}) =>
+        <AppRoute>[for (final at in LastPlace.decode(LastPlace.encode(stack, 'p1')).restoreFor(initial, projectOpen: projectOpen)) at.route];
+
+    test('comes back on a fresh start and on a reload of the same address', () {
+      expect(LastPlace.decode(LastPlace.encode(shots, 'p1')).projectId, 'p1');
+      expect(back(const AppLocation(AppRoute.home)), <AppRoute>[AppRoute.scenes, AppRoute.shots]);
+      expect(back(const AppLocation(AppRoute.shots)), <AppRoute>[AppRoute.scenes, AppRoute.shots]);
+    });
+
+    test('gives way to a link or another address, and drops screens of a deleted project', () {
+      expect(back(AppLocation.parse(Uri.parse('/auth?token=t'))), isEmpty);
+      expect(back(const AppLocation(AppRoute.settings)), isEmpty);
+      expect(back(const AppLocation(AppRoute.home), projectOpen: false), isEmpty);
+    });
+
+    test('never restores sign-in, and turns a preview into the screen that makes the video', () {
+      expect(back(const AppLocation(AppRoute.home), stack: const <AppLocation>[AppLocation(AppRoute.login)]), isEmpty);
+      expect(
+        back(const AppLocation(AppRoute.home), stack: const <AppLocation>[AppLocation(AppRoute.render), AppLocation(AppRoute.preview)]),
+        <AppRoute>[AppRoute.render],
+      );
+      expect(LastPlace.decode('not json').stack, isEmpty);
+    });
+
+    test('restored screens sit above Home', () {
+      final r = AppRouter(openProjectId: () => 'p1', restore: const <AppLocation>[AppLocation(AppRoute.scenes), AppLocation(AppRoute.shots)]);
+      expect(routes(r), <AppRoute>[AppRoute.home, AppRoute.scenes, AppRoute.shots]);
     });
   });
 

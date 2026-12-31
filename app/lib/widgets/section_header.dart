@@ -13,7 +13,7 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppTheme.of(context);
     return Padding(
-      padding: EdgeInsetsDirectional.only(start: t.space.s16, end: t.space.s16, top: t.space.s24, bottom: t.space.s8),
+      padding: EdgeInsetsDirectional.only(start: t.space.s4, end: t.space.s4, top: t.space.s24, bottom: t.space.s8),
       child: Semantics(header: true, child: Text(text.toUpperCase(), style: t.text.footnote.copyWith(fontWeight: FontWeight.w700, letterSpacing: _tracking))),
     );
   }

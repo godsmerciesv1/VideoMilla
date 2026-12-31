@@ -19,6 +19,9 @@ class AppRow extends StatelessWidget {
   /// Draws the label and icon in the error colour (delete, sign out).
   final bool destructive;
 
+  /// The most of the screen's width a value may take.
+  static const double _valueShare = 0.38;
+
   @override
   Widget build(BuildContext context) {
     final t = AppTheme.of(context);
@@ -30,7 +33,7 @@ class AppRow extends StatelessWidget {
       focusRadius: t.radii.tile,
       builder: (context, pressed) => Container(
         constraints: BoxConstraints(minHeight: t.space.minTarget + t.space.s8),
-        padding: EdgeInsetsDirectional.symmetric(horizontal: t.space.s16, vertical: t.space.s8),
+        padding: EdgeInsetsDirectional.symmetric(horizontal: t.space.s4, vertical: t.space.s8),
         decoration: BoxDecoration(color: pressed ? t.colors.bgTertiary : null, borderRadius: BorderRadius.circular(t.radii.tile)),
         child: Row(
           children: <Widget>[
@@ -39,7 +42,13 @@ class AppRow extends StatelessWidget {
               SizedBox(width: t.space.s16),
             ],
             Expanded(child: Text(label, style: t.text.title2.copyWith(color: tone, fontWeight: FontWeight.w600))),
-            if (value != null) ...<Widget>[SizedBox(width: t.space.s8), Flexible(child: Text(value!, style: t.text.callout, textAlign: TextAlign.end))],
+            if (value != null) ...<Widget>[
+              SizedBox(width: t.space.s8),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * _valueShare),
+                child: Text(value!, style: t.text.callout, textAlign: TextAlign.end),
+              ),
+            ],
             if (chevron && onTap != null) ...<Widget>[SizedBox(width: t.space.s8), AppIcon(AppIconAlias.chevron, size: AppIconSizes.rowTrailing, color: t.colors.textTertiary)],
           ],
         ),

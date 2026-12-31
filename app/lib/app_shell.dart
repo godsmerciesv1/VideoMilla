@@ -123,7 +123,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
               statusBarColor: theme.colors.bgPrimary,
               statusBarIconBrightness: icons,
               statusBarBrightness: brightness,
-              systemNavigationBarColor: theme.colors.bgPrimary,
+              systemNavigationBarColor: const Color(0x00000000),
+              systemNavigationBarDividerColor: const Color(0x00000000),
+              systemNavigationBarContrastEnforced: false,
               systemNavigationBarIconBrightness: icons,
             ),
             child: AppThemeScope(

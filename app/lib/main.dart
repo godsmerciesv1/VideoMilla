@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:videomilla/app_scope.dart';
@@ -8,6 +9,7 @@ import 'package:videomilla/app_shell.dart';
 import 'package:videomilla/core/config/app_constants.dart';
 import 'package:videomilla/core/theme/app_theme.dart';
 import 'package:videomilla/l10n/app_localizations.dart';
+import 'package:videomilla/last_place.dart';
 import 'package:videomilla/media_resolver.dart';
 import 'package:videomilla/platform/platform_registry.dart';
 import 'package:videomilla/platform/shared/app_assets.dart';
@@ -25,6 +27,7 @@ void main() {
   runZonedGuarded(() {
     WidgetsFlutterBinding.ensureInitialized();
     GlobalErrorHandler.install();
+    if (!kIsWeb) unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
     runApp(const AppRoot());
   }, (error, stack) {
     debugPrint('Uncaught error: $error');
@@ -89,17 +92,36 @@ Future<_Booted> _boot() async {
     seen = null;
   }
   final initial = AppLocation.parse(Uri.parse(WidgetsBinding.instance.platformDispatcher.defaultRouteName));
+  LastPlace last;
+  try {
+    last = LastPlace.decode(await services.store.readMeta(LastPlace.metaKey));
+  } on Object {
+    last = const LastPlace();
+  }
+  final projectId = last.projectId;
+  final projectOpen = projectId != null && await ready.current.open(projectId);
   final router = AppRouter(
     openProjectId: () => ready.current.project?.id,
     initial: initial,
+    restore: last.restoreFor(initial, projectOpen: projectOpen),
     showWelcome: seen != '1',
     onCheckoutReturn: (id) => unawaited(ready.purchase.confirmReturn(id)),
   );
+  // Remembered after every change of screen.
+  router.addListener(() => unawaited(_remember(services, LastPlace.encode(router.stack, ready.current.project?.id))));
   unawaited(ready.start().then((_) async {
     final checkout = initial.checkoutId;
     if (checkout != null) await ready.purchase.confirmReturn(checkout);
   }));
   return _Booted(ready, router, shell);
+}
+
+Future<void> _remember(PlatformServices services, String place) async {
+  try {
+    await services.store.writeMeta(LastPlace.metaKey, place);
+  } on Object {
+    // Losing the place only means starting at Home next time.
+  }
 }
 
 class AppRoot extends StatefulWidget {

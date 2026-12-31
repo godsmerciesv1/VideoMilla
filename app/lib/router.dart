@@ -107,6 +107,7 @@ class AppRouter extends RouterDelegate<AppLocation> with ChangeNotifier, PopNavi
     required this._openProjectId,
     AppLocation initial = const AppLocation(AppRoute.home),
     bool showWelcome = false,
+    List<AppLocation> restore = const <AppLocation>[],
     this.onCheckoutReturn,
     this._screens = screenFor,
   }) {
@@ -114,7 +115,9 @@ class AppRouter extends RouterDelegate<AppLocation> with ChangeNotifier, PopNavi
       _stack.add(_entry(const AppLocation(AppRoute.welcome)));
     } else {
       _stack.add(_entry(const AppLocation(AppRoute.home)));
-      if (initial.route != AppRoute.home && initial.route != AppRoute.welcome && !projectRoutes.contains(initial.route)) {
+      if (restore.isNotEmpty) {
+        _stack.addAll(restore.map(_entry));
+      } else if (initial.route != AppRoute.home && initial.route != AppRoute.welcome && !projectRoutes.contains(initial.route)) {
         _stack.add(_entry(initial));
       }
     }
@@ -199,7 +202,9 @@ class AppRouter extends RouterDelegate<AppLocation> with ChangeNotifier, PopNavi
     // The address the router itself reported for the screen on show: nothing to do.
     final top = _stack.last.location;
     if (!configuration.fromLink && top.route == configuration.route && top.id == configuration.id) return Future<void>.value();
-    _open(configuration);
+    // Welcome is shown once. The browser's Back past Home must not bring it up again.
+    final again = configuration.route == AppRoute.welcome && _stack.first.location.route != AppRoute.welcome;
+    _open(again ? const AppLocation(AppRoute.home) : configuration);
     _replaceAddress = configuration.fromLink || currentConfiguration.toUri() != configuration.toUri();
     notifyListeners();
     final checkout = configuration.checkoutId;

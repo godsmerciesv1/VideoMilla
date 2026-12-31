@@ -154,6 +154,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
             ),
             SizedBox(height: t.space.s4),
             Text(l.scriptCount(words, (words / 2.5).ceil()), style: t.text.footnote),
+            if (!ready) Text(l.scriptWordRange(AppConstants.minWords, AppConstants.maxWords), style: t.text.footnote.copyWith(color: t.colors.warning)),
             if (words >= _ideaWords && words < AppConstants.minWords) ...<Widget>[
               SizedBox(height: t.space.s8),
               SecondaryButton(label: l.scriptFromIdea, onPressed: app.assist.view.value.busy ? null : _fromIdea),
