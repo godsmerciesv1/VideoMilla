@@ -132,6 +132,17 @@ class AppRouter extends RouterDelegate<AppLocation> with ChangeNotifier, PopNavi
   final List<_Entry> _stack = <_Entry>[];
   int _serial = 0;
 
+  bool _replaceAddress = false;
+
+  /// True once after an address from outside was answered with a different screen, or carried a secret. The
+  /// address is then replaced in the browser's history, not added to; otherwise Back would return to it, be
+  /// redirected again, and never get past it.
+  bool takeAddressReplacement() {
+    final replace = _replaceAddress;
+    _replaceAddress = false;
+    return replace;
+  }
+
   List<AppLocation> get stack => <AppLocation>[for (final e in _stack) e.location];
 
   _Entry _entry(AppLocation at) => _Entry(_serial++, at, projectRoutes.contains(at.route) ? _openProjectId() : null);
@@ -189,6 +200,7 @@ class AppRouter extends RouterDelegate<AppLocation> with ChangeNotifier, PopNavi
     final top = _stack.last.location;
     if (!configuration.fromLink && top.route == configuration.route && top.id == configuration.id) return Future<void>.value();
     _open(configuration);
+    _replaceAddress = configuration.fromLink || currentConfiguration.toUri() != configuration.toUri();
     notifyListeners();
     final checkout = configuration.checkoutId;
     if (checkout != null) onCheckoutReturn?.call(checkout);
@@ -249,4 +261,16 @@ class AppRouteParser extends RouteInformationParser<AppLocation> {
 
   @override
   RouteInformation restoreRouteInformation(AppLocation configuration) => RouteInformation(uri: configuration.toUri());
+}
+
+/// The browser's address as the router sees it.
+class AppAddresses extends PlatformRouteInformationProvider {
+  AppAddresses(this._router) : super(initialRouteInformation: RouteInformation(uri: _router.currentConfiguration.toUri()));
+
+  final AppRouter _router;
+
+  @override
+  void routerReportsNewRouteInformation(RouteInformation routeInformation, {RouteInformationReportingType type = RouteInformationReportingType.none}) {
+    super.routerReportsNewRouteInformation(routeInformation, type: _router.takeAddressReplacement() ? RouteInformationReportingType.neglect : type);
+  }
 }

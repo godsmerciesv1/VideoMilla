@@ -80,6 +80,20 @@ void main() {
       expect(routes(r), <AppRoute>[AppRoute.home, AppRoute.series, AppRoute.script]);
     });
 
+    test('a redirected or secret address is replaced in the history, an ordinary one is not', () async {
+      final r = router();
+      await r.setNewRoutePath(AppLocation.parse(Uri.parse('/auth?token=t')));
+      expect(r.takeAddressReplacement(), isTrue);
+      expect(r.takeAddressReplacement(), isFalse);
+      await r.setNewRoutePath(AppLocation.parse(Uri.parse('/scenes')));
+      expect(routes(r), <AppRoute>[AppRoute.home]);
+      expect(r.takeAddressReplacement(), isTrue);
+      await r.setNewRoutePath(AppLocation.parse(Uri.parse('/settings')));
+      expect(r.takeAddressReplacement(), isFalse);
+      r.back();
+      expect(r.takeAddressReplacement(), isFalse);
+    });
+
     test('a checkout return while running is passed on once', () async {
       final seen = <String>[];
       final r = router()..onCheckoutReturn = seen.add;

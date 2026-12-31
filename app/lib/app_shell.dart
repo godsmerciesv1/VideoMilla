@@ -41,8 +41,7 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
-  late final PlatformRouteInformationProvider _addresses =
-      PlatformRouteInformationProvider(initialRouteInformation: RouteInformation(uri: widget.router.currentConfiguration.toUri()));
+  late final AppAddresses _addresses = AppAddresses(widget.router);
   final RootBackButtonDispatcher _back = RootBackButtonDispatcher();
   bool _sheetOpen = false;
   RenderStage _stage = RenderStage.idle;
