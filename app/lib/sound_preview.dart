@@ -1,5 +1,4 @@
 import 'package:videomilla/widgets/preview_player.dart';
-import 'package:videomilla/widgets/video_preview.dart';
 
 /// Plays one stored sound at a time for the library's preview buttons.
 class SoundPreview {

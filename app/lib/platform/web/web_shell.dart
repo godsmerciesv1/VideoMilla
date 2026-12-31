@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
@@ -36,9 +37,12 @@ class WebShell implements ShellPlatform {
   @override
   void forget(String ref) {
     final old = _urls.remove(ref);
-    old?.then((url) {
-      if (url != null) web.URL.revokeObjectURL(url.toString());
-    });
+    if (old != null) unawaited(_revoke(old));
+  }
+
+  Future<void> _revoke(Future<Uri?> address) async {
+    final url = await address;
+    if (url != null) web.URL.revokeObjectURL(url.toString());
   }
 
   @override

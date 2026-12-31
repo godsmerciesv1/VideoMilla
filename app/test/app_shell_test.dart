@@ -16,6 +16,7 @@ import 'package:videomilla/screens/welcome_screen.dart';
 import 'package:videomilla/widgets/auth_sheet.dart';
 
 import 'support/app_fixture.dart';
+import 'support/p3b_fakes.dart';
 import 'support/provider_support.dart';
 
 final AppLocalizations en = lookupAppLocalizations(const Locale('en'));

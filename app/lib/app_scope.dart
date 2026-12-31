@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:videomilla/sound_preview.dart';
 import 'package:videomilla/core/errors/app_error.dart';
 import 'package:videomilla/core/logic/job_queue.dart';
 import 'package:videomilla/core/models/generation_job.dart';
@@ -29,6 +28,8 @@ import 'package:videomilla/core/providers/voice_provider.dart';
 import 'package:videomilla/core/providers/wallet_provider.dart';
 import 'package:videomilla/media_resolver.dart';
 import 'package:videomilla/platform/platform_registry.dart';
+import 'package:videomilla/sound_preview.dart';
+
 
 /// What the app supplies from outside the core: things that need the Flutter engine or the network library.
 class AppScopeDeps {

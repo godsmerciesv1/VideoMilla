@@ -104,13 +104,12 @@ Widget screenFor(AppLocation at) => switch (at.route) {
 /// and the screens themselves all move through. The first screen for a new person is Welcome.
 class AppRouter extends RouterDelegate<AppLocation> with ChangeNotifier, PopNavigatorRouterDelegateMixin<AppLocation> implements AppNav {
   AppRouter({
-    required String? Function() openProjectId,
+    required this._openProjectId,
     AppLocation initial = const AppLocation(AppRoute.home),
     bool showWelcome = false,
     this.onCheckoutReturn,
-    Widget Function(AppLocation at) screens = screenFor,
-  })  : _openProjectId = openProjectId,
-        _screens = screens {
+    this._screens = screenFor,
+  }) {
     if (showWelcome && !initial.fromLink) {
       _stack.add(_entry(const AppLocation(AppRoute.welcome)));
     } else {
