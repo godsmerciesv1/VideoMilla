@@ -52,6 +52,14 @@ with sync_playwright() as p:
 
     def tap(label, wait=1500):
         box = page.evaluate(FIND, label)
+        # Scroll a button that is below the fold into view.
+        for _ in range(8):
+            if not box or 60 < box[1] < 830:
+                break
+            page.mouse.move(195, 450)
+            page.mouse.wheel(0, 400)
+            page.wait_for_timeout(700)
+            box = page.evaluate(FIND, label)
         if not box:
             print('NOT FOUND:', label)
             return False
@@ -94,7 +102,36 @@ with sync_playwright() as p:
         page.wait_for_timeout(2000)
     page.wait_for_timeout(3000)
     show('5_after_analyze')
-    ok = bool(page.evaluate(FIND, 'Scene'))
-    print('RESULT', 'scenes on screen' if ok else 'no scenes on screen')
+    def pictures(count, step):
+        """Waits for picture answers, at most three minutes."""
+        for _ in range(90):
+            if sum('/image' in a for a in answers) >= count:
+                break
+            page.wait_for_timeout(2000)
+        page.wait_for_timeout(4000)
+        show(step)
+
+    tap('Continue', 3000)
+    show('6_style')
+    tap('Continue', 4000)
+    show('7_cast')
+    if tap('Draw portraits', 2500):
+        tap('Use credits', 3000)
+        pictures(4, '8_portraits')
+        for _ in range(6):
+            page.mouse.move(195, 450)
+            page.mouse.wheel(0, 500)
+            page.wait_for_timeout(300)
+        tap('Approve', 3000)
+        show('9_approved')
+    tap('Continue', 5000)
+    show('10_shots')
+    if tap('Make the pictures', 2500):
+        tap('Use credits', 3000)
+        pictures(3, '11_pictures')
+        page.wait_for_timeout(30000)
+        show('12_pictures_later')
+    ok = bool(page.evaluate(FIND, 'Approve'))
+    print('RESULT', 'pictures ready to approve' if ok else 'did not reach approval')
     browser.close()
     sys.exit(0 if ok else 1)
