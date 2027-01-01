@@ -1,0 +1,31 @@
+== 1_home: Credits balance: 0 / Settings / No videos yet / Start with a sentence or a script. / New video
+    POST /session -> 201 
+    GET /config -> 200 
+    GET /me -> 200 
+    GET /balance -> 200 
+== 2_wallet: Back / No credits / Support ID, 34JKP4P4 / Credit packs are not available right now. / Account
+    GET /balance -> 200 
+== 3_home_with_credits: Credits balance: 20 / Settings / No videos yet / Start with a sentence or a script. / New video
+    GET /config -> 200 
+    GET /balance -> 200 
+    GET /me -> 200 
+    GET /balance -> 200 
+== 4_script: Back / 33 words · about 14 s / Start from a picture / Import a text file / AI helpers / Video language, English / Shape / Tall 9:16 / Wide 16:9 / Length: 30 s / 15 s / 30 s / 60 s / 90 s
+== 5_after_analyze: Back / 2 free uses left in this project / A bright red kite flying erratically against a cloudy, windy sky on a  / The red kite soaring high above a quaint, peaceful village with cobble / The kite gliding past the face of an ancient, tall stone clock tower., / The red kite descending slowly into a lush, flower-filled garden., ... / Close up of the grandfather in a garden chair, eyes opening to see the / The grandfather looking at the red kite with a wide, happy smile., He  / Add shot / Add scene / Continue
+    POST /structure -> 200 
+== 6_style: Back / Vivid Storybook, Children allowed / Comic Book, Children allowed / Flat Vector Pop, Children allowed / Pastel Watercolor, Children allowed / Ink Noir / Cinematic / Photoreal Story / Realistic Scenes, No people / Continue
+== 7_cast: Back / Narrator voice / Add character / Grandfather, Elder · white, thin · light blue pajamas / Voice / Add reference picture / Draw portraits / Continue
+== 8_portraits: Back / Narrator voice / Add character / Grandfather, Elder · white, thin · light blue pajamas / Voice / Add reference picture / Portrait 1 / Redo portrait 1 / Portrait 2 / Redo portrait 2 / Portrait 3 / Redo portrait 3 / Portrait 4 / Redo portrait 4
+    POST /image -> 200 
+    POST /image -> 422 {"error":"moderation_blocked"}
+    POST /image -> 200 
+    POST /image -> 200 
+== 9_approved: Back / Narrator voice / Add character / Grandfather, Elder · white, thin · light blue pajamas / Voice / Add reference picture / Portrait 1 / Redo portrait 1 / Portrait 2 / Redo portrait 2 / Portrait 3 / Redo portrait 3 / Portrait 4 / Redo portrait 4
+== 10_shots: Back / 6 shots, 0 approved, 6 credits to go / Shot 1, Waiting, Animated / Shot 2, Waiting, Pan / zoom / Shot 3, Waiting, Pan / zoom / Shot 4, Waiting, Pan / zoom / Shot 5, Waiting, Animated / Shot 6, Waiting, Pan / zoom / Make the pictures
+== 11_pictures: Back / 6 shots, 0 approved, 2 credits to go / Shot 1, Ready to review, Animated / Shot 2, Ready to review, Pan / zoom / Approve / Approve / Shot 3, Ready to review, Pan / zoom / Shot 4, Ready to review, Pan / zoom / Approve / Approve / Shot 5, Waiting, Animated / Shot 6, Waiting, Pan / zoom / Make the pictures
+    POST /image -> 200 
+    POST /image -> 200 
+    POST /image -> 200 
+    POST /image -> 200 
+== 12_pictures_later: Back / 6 shots, 0 approved, 2 credits to go / Shot 1, Ready to review, Animated / Shot 2, Ready to review, Pan / zoom / Approve / Approve / Shot 3, Ready to review, Pan / zoom / Shot 4, Ready to review, Pan / zoom / Approve / Approve / Shot 5, Waiting, Animated / Shot 6, Waiting, Pan / zoom / Make the pictures
+RESULT pictures ready to approve
