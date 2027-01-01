@@ -1,0 +1,17 @@
+PASS the web app is allowed to call the server  [204]
+PASS a new device registers  [201]
+PASS balance is empty and has a Support ID  [200]
+PASS config is served without the spend caps  [200]
+PASS no analysis before credits  [(402, {'error': 'purchase_required'})]
+PASS an unsigned payment notice is refused  [401]
+PASS buying is switched off  [(403, {'error': 'purchases_disabled'})]
+PASS Google sign-in refuses  [(403, {'error': 'signin_disabled'})]
+PASS test credits arrive
+PASS a real script is analysed  [("The Red Kite's Journey", 3, 'shots')]
+PASS a real picture is made  [5]
+PASS it cost one credit  [9]
+PASS a new device registers  [201]
+PASS the last credit can be spent  [200]
+PASS an empty wallet is refused by the real database  [(402, {'error': 'insufficient_credits'})]
+PASS a narration preview is spoken  [3]
+0 failed

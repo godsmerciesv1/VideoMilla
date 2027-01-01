@@ -1,0 +1,26 @@
+
+ ⛅️ wrangler 4.158.0 (update available 4.177.0)
+───────────────────────────────────────────────
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+Total Upload: 201.38 KiB / gzip: 55.66 KiB
+Worker Startup Time: 1 ms
+Your Worker has access to the following bindings:
+Binding                                                           Resource                  
+env.CLIPS_KV (c9bd264c9944480a84604b9ab2f6de87)                   KV Namespace              
+env.CLIP_JOBS (inherited)                                         Queue                     
+env.DB (videomilla-db)                                            D1 Database               
+env.CLIPS (videomilla-clips)                                      R2 Bucket                 
+env.AI                                                            AI                        
+env.WEB_ORIGIN ("https://videomilla-app.pages.dev")               Environment Variable      
+env.APP_ORIGIN ("https://videomilla-app.pages.dev")               Environment Variable      
+env.SITE_ORIGIN ("https://videomilla.godsmerciesv1.work...")      Environment Variable      
+
+Uploaded videomilla-api (1.62 sec)
+Deployed videomilla-api triggers (1.01 sec)
+  https://videomilla-api.godsmerciesv1.workers.dev
+  schedule: */15 * * * *
+  schedule: 0 3 * * *
+  Producer for clip-jobs
+  Consumer for clip-jobs
+Current Version ID: 82bb1b68-bcb5-4b71-b331-9331a11cb8f8
