@@ -31,14 +31,14 @@ jobs:
         working-directory: worker
         run: |
           set -eo pipefail
-          npx wrangler d1 migrations apply videomilla-db --remote 2>&1 | tee ../ci-out/migrations.log
+          npx wrangler d1 migrations apply videomilla-db --remote --config wrangler.toml 2>&1 | tee ../ci-out/migrations.log
       - name: The server's own secret (made once, never changed)
         shell: bash
         working-directory: worker
         run: |
           set -eo pipefail
           # Changing it would sign every device out, so it is only set when we know it is absent.
-          if out=$(npx wrangler secret list 2>&1); then
+          if out=$(npx wrangler secret list --config wrangler.toml 2>&1); then
             present=$(echo "$out" | grep -c '"PEPPER"' || true)
           elif echo "$out" | grep -qiE 'not found|does not exist|10007'; then
             present=0
@@ -46,7 +46,7 @@ jobs:
             echo "$out"; echo "Cannot tell whether the secret exists, so nothing is changed."; exit 1
           fi
           if [ "$present" = 0 ]; then
-            openssl rand -hex 32 | npx wrangler secret put PEPPER 2>&1 | tee ../ci-out/secret.log
+            openssl rand -hex 32 | npx wrangler secret put PEPPER --config wrangler.toml 2>&1 | tee ../ci-out/secret.log
           else
             echo "already set" | tee ../ci-out/secret.log
           fi
@@ -55,7 +55,7 @@ jobs:
         working-directory: worker
         run: |
           set -eo pipefail
-          npx wrangler deploy 2>&1 | tee ../ci-out/deploy.log
+          npx wrangler deploy --config wrangler.toml 2>&1 | tee ../ci-out/deploy.log
       - name: Test the live server
         shell: bash
         working-directory: worker

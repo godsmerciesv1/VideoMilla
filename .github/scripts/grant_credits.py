@@ -23,7 +23,7 @@ def grant(support_id: str, credits: int) -> int:
         f"UPDATE wallets SET balance=balance+{credits}, ever_purchased=1 WHERE support_id='{support_id}' AND deleted=0;"
         f"SELECT balance {who};"
     )
-    out = subprocess.run(['npx', 'wrangler', 'd1', 'execute', 'videomilla-db', '--remote', '--json', '--command', sql],
+    out = subprocess.run(['npx', 'wrangler', 'd1', 'execute', 'videomilla-db', '--remote', '--json', '--config', 'wrangler.toml', '--command', sql],
                          capture_output=True, text=True)
     if out.returncode:
         raise SystemExit(out.stdout[-2000:] + out.stderr[-2000:])
