@@ -98,71 +98,67 @@ class _AppTextFieldState extends State<AppTextField> {
       if (widget.maxLength != null) LengthLimitingTextInputFormatter(widget.maxLength),
     ];
     final multiline = widget.maxLines != 1;
-    return Semantics(
-      textField: true,
-      label: widget.semanticLabel ?? widget.hint,
-      enabled: widget.enabled,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Opacity(
-            opacity: widget.enabled ? 1 : _disabledOpacity,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: widget.enabled ? _focus.requestFocus : null,
-              child: AnimatedContainer(
-                duration: motionDuration(context, const Duration(milliseconds: 150)),
-                constraints: BoxConstraints(minHeight: t.space.control),
-                padding: EdgeInsetsDirectional.symmetric(horizontal: t.space.s16, vertical: multiline ? t.space.s16 - t.space.s2 : t.space.s8 + t.space.s4),
-                alignment: AlignmentDirectional.centerStart,
-                decoration: BoxDecoration(
-                  color: t.colors.bgTertiary,
-                  borderRadius: BorderRadius.circular(t.radii.input),
-                  border: Border.all(color: borderColor, width: borderWidth),
-                ),
-                child: Stack(
-                  alignment: AlignmentDirectional.topStart,
-                  children: <Widget>[
-                    if (widget.hint != null)
-                      ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: widget.controller,
-                        builder: (context, v, _) => v.text.isEmpty ? IgnorePointer(child: Text(widget.hint!, style: t.text.body.copyWith(color: t.colors.textTertiary))) : const SizedBox.shrink(),
-                      ),
-                    EditableText(
-                      controller: widget.controller,
-                      focusNode: _focus,
-                      style: t.text.body,
-                      cursorColor: t.colors.accent,
-                      backgroundCursorColor: t.colors.textTertiary,
-                      selectionColor: t.colors.accent.withValues(alpha: _selectionAlpha),
-                      selectionControls: _controls,
-                      contextMenuBuilder: appContextMenuBuilder,
-                      minLines: widget.minLines,
-                      maxLines: widget.maxLines,
-                      keyboardType: widget.keyboardType ?? (multiline ? TextInputType.multiline : TextInputType.text),
-                      textInputAction: widget.textInputAction,
-                      textAlign: TextAlign.start,
-                      readOnly: !widget.enabled,
-                      autofocus: widget.autofocus,
-                      inputFormatters: formatters,
-                      onChanged: widget.onChanged,
-                      onSubmitted: widget.onSubmitted,
-                      onTapOutside: (_) => _focus.unfocus(),
+    // The editor is the one text field a screen reader sees. A second one around it took the browser's typing.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Opacity(
+          opacity: widget.enabled ? 1 : _disabledOpacity,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.enabled ? _focus.requestFocus : null,
+            child: AnimatedContainer(
+              duration: motionDuration(context, const Duration(milliseconds: 150)),
+              constraints: BoxConstraints(minHeight: t.space.control),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: t.space.s16, vertical: multiline ? t.space.s16 - t.space.s2 : t.space.s8 + t.space.s4),
+              alignment: AlignmentDirectional.centerStart,
+              decoration: BoxDecoration(
+                color: t.colors.bgTertiary,
+                borderRadius: BorderRadius.circular(t.radii.input),
+                border: Border.all(color: borderColor, width: borderWidth),
+              ),
+              child: Stack(
+                alignment: AlignmentDirectional.topStart,
+                children: <Widget>[
+                  if (widget.hint != null)
+                    ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: widget.controller,
+                      builder: (context, v, _) => v.text.isEmpty ? IgnorePointer(child: ExcludeSemantics(child: Text(widget.hint!, style: t.text.body.copyWith(color: t.colors.textTertiary)))) : const SizedBox.shrink(),
                     ),
-                  ],
-                ),
+                  Semantics(label: widget.semanticLabel ?? widget.hint, enabled: widget.enabled, child: EditableText(
+                    controller: widget.controller,
+                    focusNode: _focus,
+                    style: t.text.body,
+                    cursorColor: t.colors.accent,
+                    backgroundCursorColor: t.colors.textTertiary,
+                    selectionColor: t.colors.accent.withValues(alpha: _selectionAlpha),
+                    selectionControls: _controls,
+                    contextMenuBuilder: appContextMenuBuilder,
+                    minLines: widget.minLines,
+                    maxLines: widget.maxLines,
+                    keyboardType: widget.keyboardType ?? (multiline ? TextInputType.multiline : TextInputType.text),
+                    textInputAction: widget.textInputAction,
+                    textAlign: TextAlign.start,
+                    readOnly: !widget.enabled,
+                    autofocus: widget.autofocus,
+                    inputFormatters: formatters,
+                    onChanged: widget.onChanged,
+                    onSubmitted: widget.onSubmitted,
+                    onTapOutside: (_) => _focus.unfocus(),
+                  )),
+                ],
               ),
             ),
           ),
-          if (hasError) Padding(padding: EdgeInsetsDirectional.only(top: t.space.s4, start: t.space.s8), child: Text(widget.errorText!, style: t.text.footnote.copyWith(color: t.colors.error))),
-          if (widget.footerBuilder != null)
-            Padding(
-              padding: EdgeInsetsDirectional.only(top: t.space.s4, start: t.space.s8, end: t.space.s8),
-              child: ValueListenableBuilder<TextEditingValue>(valueListenable: widget.controller, builder: (context, v, _) => widget.footerBuilder!(context, v.text)),
-            ),
-        ],
-      ),
+        ),
+        if (hasError) Padding(padding: EdgeInsetsDirectional.only(top: t.space.s4, start: t.space.s8), child: Text(widget.errorText!, style: t.text.footnote.copyWith(color: t.colors.error))),
+        if (widget.footerBuilder != null)
+          Padding(
+            padding: EdgeInsetsDirectional.only(top: t.space.s4, start: t.space.s8, end: t.space.s8),
+            child: ValueListenableBuilder<TextEditingValue>(valueListenable: widget.controller, builder: (context, v, _) => widget.footerBuilder!(context, v.text)),
+          ),
+      ],
     );
   }
 }

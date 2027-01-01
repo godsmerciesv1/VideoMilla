@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -281,6 +282,16 @@ void main() {
       expect(c.text, 'Hello');
       expect(find.text('Your script'), findsNothing);
       expect(find.text('5 chars'), findsOneWidget);
+    });
+
+    testWidgets('a screen reader sees one text field, and it is the editor', (tester) async {
+      final handle = tester.ensureSemantics();
+      final c = TextEditingController();
+      await pumpApp(tester, Padding(padding: const EdgeInsets.all(16), child: AppTextField(controller: c, hint: 'Your script')));
+      expect(find.semantics.byFlag(SemanticsFlag.isTextField), findsOne);
+      final node = tester.getSemantics(find.byType(EditableText));
+      expect(node.label, 'Your script');
+      handle.dispose();
     });
 
     testWidgets('the length limit and the error line work', (tester) async {
