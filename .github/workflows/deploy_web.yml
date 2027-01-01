@@ -46,6 +46,7 @@ jobs:
       - name: Open the live address
         shell: bash
         run: |
+          set -o pipefail
           code=000
           for i in $(seq 1 30); do
             code=$(curl -s -o /tmp/page.html -w '%{http_code}' "$APP_URL/" || true)
@@ -58,8 +59,9 @@ jobs:
             echo "$f $(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$APP_URL/$f")" | tee -a ci-out/live.log
           done
           [ "$code" = 200 ] || exit 1
-          google-chrome --headless=new --no-sandbox --enable-unsafe-swiftshader --window-size=500,900 \
-            --virtual-time-budget=30000 --screenshot="$PWD/ci-out/live.png" "$APP_URL/" > ci-out/chrome.log 2>&1 || true
+          pip install -q playwright==1.55.0 && python3 -m playwright install --with-deps chromium > ci-out/playwright.log 2>&1
+          python3 .github/scripts/open_live.py "$APP_URL/" ci-out | tee ci-out/screen.log
+          exit "${PIPESTATUS[0]}"
       - name: Publish logs
         if: always()
         env:
