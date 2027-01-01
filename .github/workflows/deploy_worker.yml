@@ -1,0 +1,77 @@
+# Publishes the server: database migrations, then the Worker (blueprint F262). Manual only. Afterwards the live
+# server is tested with throw-away devices. Logs go to the branch ci-logs-server.
+name: deploy_worker
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and typecheck
+        shell: bash
+        working-directory: worker
+        run: |
+          set -eo pipefail
+          mkdir -p ../ci-out
+          npm ci > ../ci-out/npm.log 2>&1
+          npm run typecheck 2>&1 | tee ../ci-out/typecheck.log
+      - name: Database migrations
+        shell: bash
+        working-directory: worker
+        run: |
+          set -eo pipefail
+          npx wrangler d1 migrations apply videomilla-db --remote 2>&1 | tee ../ci-out/migrations.log
+      - name: The server's own secret (made once, never changed)
+        shell: bash
+        working-directory: worker
+        run: |
+          set -eo pipefail
+          # Changing it would sign every device out, so it is only set when we know it is absent.
+          if out=$(npx wrangler secret list 2>&1); then
+            present=$(echo "$out" | grep -c '"PEPPER"' || true)
+          elif echo "$out" | grep -qiE 'not found|does not exist|10007'; then
+            present=0
+          else
+            echo "$out"; echo "Cannot tell whether the secret exists, so nothing is changed."; exit 1
+          fi
+          if [ "$present" = 0 ]; then
+            openssl rand -hex 32 | npx wrangler secret put PEPPER 2>&1 | tee ../ci-out/secret.log
+          else
+            echo "already set" | tee ../ci-out/secret.log
+          fi
+      - name: Deploy
+        shell: bash
+        working-directory: worker
+        run: |
+          set -eo pipefail
+          npx wrangler deploy 2>&1 | tee ../ci-out/deploy.log
+      - name: Test the live server
+        shell: bash
+        working-directory: worker
+        run: |
+          set -o pipefail
+          sleep 30
+          python3 ../.github/scripts/live_test.py 2>&1 | tee ../ci-out/live.log
+      - name: Publish logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-out && cd ci-out
+          echo "commit ${{ github.sha }}" > source.txt
+          git init -q -b ci-logs-server
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "server logs for ${{ github.sha }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-server

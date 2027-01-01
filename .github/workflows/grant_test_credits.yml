@@ -1,0 +1,31 @@
+# Adds test credits to one wallet before purchases exist. Manual only; needs write access to the repository.
+name: grant_test_credits
+on:
+  workflow_dispatch:
+    inputs:
+      support_id:
+        description: The 8-character Support ID from the Wallet screen
+        required: true
+      credits:
+        description: How many (1 to 500)
+        required: true
+        default: "100"
+jobs:
+  grant:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SUPPORT_ID: ${{ inputs.support_id }}
+      CREDITS: ${{ inputs.credits }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: worker
+        run: |
+          npm ci > /dev/null 2>&1
+          python3 ../.github/scripts/grant_credits.py "$SUPPORT_ID" "$CREDITS"
