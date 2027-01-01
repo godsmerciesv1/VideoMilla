@@ -1,0 +1,41 @@
+# Drives the published web app against the live server, with test credits on its own throw-away wallet. Manual
+# only. Screenshots and the log go to the branch ci-logs-e2e.
+name: e2e_web
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Drive the app
+        shell: bash
+        working-directory: worker
+        run: |
+          set -o pipefail
+          mkdir -p ../ci-out
+          npm ci > ../ci-out/npm.log 2>&1
+          python3 -m venv /tmp/pw && /tmp/pw/bin/pip install -q playwright==1.55.0 > ../ci-out/pip.log 2>&1
+          /tmp/pw/bin/python ../.github/scripts/e2e_web.py "$GITHUB_WORKSPACE/ci-out" 2>&1 | tee ../ci-out/e2e.log
+      - name: Publish logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-out && cd ci-out
+          echo "commit ${{ github.sha }}" > source.txt
+          git init -q -b ci-logs-e2e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "e2e logs for ${{ github.sha }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-e2e
