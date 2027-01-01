@@ -145,8 +145,10 @@ Where entries below replaced each other, this is what governs now.
 | L-27 | Image mode (blueprint 5.1: add a picture and the AI describes it and drafts a script) is built nowhere: the Worker has no route for it, so the script screen offers no picture button | **Closed** by D-242 |
 | L-28 | For `p6a`: supply `InputPickers` (delete the picker's cached copy), `Outbound` (open links, share text) and playable addresses for clips; open `welcome` until `welcome_seen` is set; give `LoginScreen` the `token` and `email` from the link, then clear them from the address bar; implement `AppNav`; put `AppScope` above `WidgetsApp` | Open: `p6a` (Back is done by D-244) |
 | L-29 | **The Android signing key has not been made.** The owner asked for it with the alias and passwords they supplied, and the Base64 text to paste into GitHub secrets (promised in the first session) | Before `n3` | Open |
-| L-30 | The website's "Open the web app" button leads to an address with nothing published (seen by the owner on the phone). The designed sequence publishes the web app at the end; publishing a preview sooner is the owner's choice | Owner's decision | Open |
+| L-30 | The website's "Open the web app" button led nowhere. The owner asked for the web app to be published now (it is the first thing users are offered, before the store release) | Closed | Closed: published, D-256 |
 | L-31 | Settings offers 20 app languages but only English strings exist until `p6c`/`p6d`, so choosing another changes the label and not the text | `p6d` | Open |
+| L-32 | **The published web app cannot make videos yet.** It needs the server deployed, the $5 Workers plan, Polar products (buying), a domain and Brevo (email sign-in), Google sign-in IDs, the video provider key, and the renderer's library from `p7a` (gate G1 unrun) | Before real users | Open |
+| L-33 | The app on `videomilla-app.pages.dev` cannot read `/samples/` or `/sounds/` from the website: `_headers` (`p7b`) must allow its origin | `p7b` | Open |
 
 ## Phase 2: Models (batch m1)
 
@@ -557,3 +559,12 @@ G13 re-run done (D-139); G5 done (D-137). Worker batches done: wa, wb, wc, wd. N
 
 Result on `c580a07`: analyzer clean, 645 app tests, Worker tests pass, preview APK and web build succeed. In Chromium: reload keeps the script and settings screens.
 
+## Web app published early, and the website's button (2026-12-31)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-256 | The web app is published to the Pages project `videomilla-app` (`https://videomilla-app.pages.dev`) by the manual workflow `deploy_web.yml` (F263, brought forward). It opens the live address in the runner's Chrome and saves a screenshot to `ci-logs-deploy`. `API_BASE` points at the server's future address, so the app has no server until it is deployed | Owner: this is the first thing users are offered. Replaces the earlier agreement to publish at the end |
+| D-257 | The web app has its own icons and manifest (the website's play mark) instead of Flutter's template ones (F261, partly brought forward) | It is public now |
+| D-258 | Website: the wordmark is heavy Inter like the app's; "Open the web app" is a full-width film-frame button with a play disc, in three places on the home page | Owner's request |
+
+Result: `deploy_web` on `1ad96a8` succeeded; the live app showed its Welcome screen after about 4 seconds.
