@@ -9,7 +9,8 @@ LABELS = """[...document.querySelectorAll('flt-semantics')]
   .filter(Boolean)"""
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    # The runner's own Chrome: Playwright's bundled browser does not install on every runner image.
+    browser = p.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader'])
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     errors = []
     page.on('console', lambda m: errors.append(f'{m.type}: {m.text[:300]}') if m.type in ('error', 'warning') else None)

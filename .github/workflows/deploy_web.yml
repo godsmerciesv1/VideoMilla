@@ -59,8 +59,8 @@ jobs:
             echo "$f $(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$APP_URL/$f")" | tee -a ci-out/live.log
           done
           [ "$code" = 200 ] || exit 1
-          pip install -q playwright==1.55.0 && python3 -m playwright install --with-deps chromium > ci-out/playwright.log 2>&1
-          python3 .github/scripts/open_live.py "$APP_URL/" ci-out | tee ci-out/screen.log
+          python3 -m venv /tmp/pw && /tmp/pw/bin/pip install -q playwright==1.55.0 > ci-out/playwright.log 2>&1
+          /tmp/pw/bin/python .github/scripts/open_live.py "$APP_URL/" ci-out | tee ci-out/screen.log
           exit "${PIPESTATUS[0]}"
       - name: Publish logs
         if: always()
