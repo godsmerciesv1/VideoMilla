@@ -149,6 +149,8 @@ Where entries below replaced each other, this is what governs now.
 | L-31 | Settings offers 20 app languages but only English strings exist until `p6c`/`p6d`, so choosing another changes the label and not the text | `p6d` | Open |
 | L-32 | **The published web app cannot make videos yet.** It needs the server deployed, the $5 Workers plan, Polar products (buying), a domain and Brevo (email sign-in), Google sign-in IDs, the video provider key, and the renderer's library from `p7a` (gate G1 unrun) | Before real users | Open |
 | L-33 | The app on `videomilla-app.pages.dev` cannot read `/samples/` or `/sounds/` from the website: `_headers` (`p7b`) must allow its origin | `p7b` | Open |
+| L-34 | One of four portraits of an ordinary elderly character was refused (`moderation_blocked`) in the live journey: a likely false block. Which moderation layer refused it is not yet known; redoing it costs nothing extra | Before real users (rerun G5 with portrait prompts) | Open |
+| L-35 | Server is on the free plan. The live tests did not hit the CPU limit; the daily free AI allowance is shared by everyone using the public app | Before real users | Open |
 
 ## Phase 2: Models (batch m1)
 
@@ -568,3 +570,15 @@ Result on `c580a07`: analyzer clean, 645 app tests, Worker tests pass, preview A
 | D-258 | Website: the wordmark is heavy Inter like the app's; "Open the web app" is a full-width film-frame button with a play disc, in three places on the home page | Owner's request |
 
 Result: `deploy_web` on `1ad96a8` succeeded; the live app showed its Welcome screen after about 4 seconds.
+
+## Server deployed on the free plan (2027-01-02)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D-259 | The server is live at `https://videomilla-api.godsmerciesv1.workers.dev` (manual `deploy_worker.yml`, F262): migrations, `PEPPER` made once and never changed, deploy, then `live_test.py` against it. Every wrangler command names `--config wrangler.toml` | Owner's request. Without it wrangler picked the website's `wrangler.jsonc` from the repository root |
+| D-260 | `grant_test_credits.yml` adds test credits by Support ID, recorded as a purchase with channel `test`. Buying, Google sign-in and email sign-in stay off | Testing before Polar exists |
+| D-261 | `e2e_web.yml` drives the published app against the live server up to shot pictures | First real client to server runs |
+| D-262 | The text field exposes one semantics node | With a screen reader on, web typing went nowhere |
+| D-263 | A failed portrait is marked and explained | It showed as an empty tile with no reason |
+
+Results: live test 16 of 16 on the real database, including an empty wallet refused (`insufficient_credits`), so that error text is confirmed on real D1 (G6, partly). The web journey went from script to analysis, cast portraits and four shot pictures. `cf369a9`: analyzer clean, 647 app tests.
