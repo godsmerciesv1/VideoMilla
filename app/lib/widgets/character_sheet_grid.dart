@@ -65,6 +65,11 @@ class CharacterSheetGrid extends StatelessWidget {
             ],
           ),
         ],
+        // An empty tile alone says nothing: why approval is not possible, and what to do about it.
+        if (!profile.approved && portraits.any((p) => p.failed && !p.busy)) ...<Widget>[
+          SizedBox(height: t.space.s8),
+          Semantics(liveRegion: true, child: Text(l.portraitFailed, style: t.text.footnote.copyWith(color: t.colors.error))),
+        ],
         SizedBox(height: t.space.s16),
         AppRow(label: l.charVoice, value: voiceName ?? l.charVoiceChoose, onTap: onPickVoice),
         SizedBox(height: t.space.s8),

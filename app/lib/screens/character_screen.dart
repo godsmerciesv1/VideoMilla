@@ -191,7 +191,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
     final busy = sheet?.pending.contains(i) ?? false;
     // A redrawn portrait keeps its file name, so the old picture is forgotten while the new one is made.
     if (busy) app.media.evict(ref);
-    return PortraitSlot(image: busy ? null : app.media.image(ref), busy: busy);
+    return PortraitSlot(image: busy ? null : app.media.image(ref), busy: busy, failed: sheet?.failed.containsKey(i) ?? false);
   }
 }
 

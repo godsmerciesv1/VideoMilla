@@ -82,6 +82,7 @@
   "charVoice": "Voice",
   "charVoiceChoose": "Choose a voice",
   "portraitRedo": "Redo portrait {number}",
+  "portraitFailed": "A portrait couldn't be made, and you weren't charged for it. Tap its round arrow to try again.",
   "portraitLabel": "Portrait {number}",
   "progressShots": "{done} of {total} shots",
   "previewPlay": "Play",

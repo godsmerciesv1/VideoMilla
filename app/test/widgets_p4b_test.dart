@@ -398,6 +398,12 @@ void main() {
       expect(find.text('Warm'), findsOneWidget);
     });
 
+    testWidgets('a failed portrait says so, and that nothing was charged', (tester) async {
+      final portraits = four()..[1] = const PortraitSlot(failed: true);
+      await pumpApp(tester, SingleChildScrollView(child: Padding(padding: const EdgeInsets.all(16), child: CharacterSheetGrid(profile: mkChar('m', name: 'Mara'), portraits: portraits, onRegenerate: (_) {}))));
+      expect(find.textContaining("weren't charged"), findsOneWidget);
+    });
+
     testWidgets('an approved character shows Approved and cannot be redone', (tester) async {
       await pumpApp(tester, SingleChildScrollView(child: Padding(padding: const EdgeInsets.all(16), child: CharacterSheetGrid(profile: mkChar('m', name: 'Mara', approved: true), portraits: four(), onRegenerate: (_) {}))));
       expect(find.text('Approved'), findsOneWidget);
