@@ -1,0 +1,9 @@
+on screen after about 4 s
+labels: From words to video, Write a script, approve the pictures, c / Samples are examples, Each one shows the real mix of a few a / Credits never expire, You pay only for what you make. / Get started
+warning: [.WebGL-0xbc03ebd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0xbc03ebd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0xbc03ebd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0xbc03ebd400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+error: Access to fetch at 'https://videomilla.godsmerciesv1.workers.dev/samples/manifest.json' from origin 'https://videomilla-app.pages.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+failed: https://videomilla.godsmerciesv1.workers.dev/samples/manifest.json
+error: Failed to load resource: net::ERR_FAILED
